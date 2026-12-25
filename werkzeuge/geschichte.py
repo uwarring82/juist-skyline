@@ -163,8 +163,8 @@ FL = {  # Klickflächen auf bilder/modell.png (2100 × 840)
  'seezeichen': ('1160,560 1205,500 1245,455 1285,465 1320,560 1270,610 1165,585', 1250, 545),
  'wasserturm': ('1375,365 1395,225 1430,212 1470,230 1485,350 1440,375', 1430, 290), 'flugplatz': ('1530,480 1585,400 1650,375 1765,440 1835,515 1800,570 1530,505', 1660, 470)}
 NAMEN = {o[0]: o[1] for o in ORTE}; nummer = {o[0]: i for i, o in enumerate(ORTE, 1)}
-def karte(ort='Der Name „Juist“', nur_bild=False):
-    ziel, name = '', {**NAMEN, 'name': ort}
+def karte(ort='Der Name „Juist“', nur_bild=False, ziel=''):
+    name = {**NAMEN, 'name': ort}
     fl = ''.join(f'<a href="{ziel}#{k}" aria-label="{e(name[k])}"><title>{e(name[k])}</title><polygon points="{p}"/><circle cx="{x}" cy="{y}" r="25"/><text x="{x}" y="{y}">{nummer[k]}</text></a>' for k, (p, x, y) in FL.items())
     li = ''.join(f'<li><a href="{ziel}#{o[0]}"><b>{i}</b>{e(name[o[0]])}</a></li>' for i, o in enumerate(ORTE, 1))
     liste = '' if nur_bild else f'<ol>{li}</ol>'
@@ -211,7 +211,7 @@ def zeitleiste(o):
     def spuele():
         nonlocal leer
         r = ''
-        if leer: r = f'<div class="jahrzehnt leer"><h3>{leer[0]}er' + (f' bis {leer[-1]}er' if len(leer) > 1 else '') + '</h3><p>Noch kein freies oder verlinkbares Bild gefunden.</p></div>'
+        if leer: r = f'<div class="jahrzehnt leer"><h3>{leer[0]}er' + (f' bis {leer[-1]}er' if len(leer) > 1 else '') + '</h3><p>Für diesen Zeitraum fehlt noch ein Bild.</p></div>'
         leer = []
         return r
     for d in range(AB[k], 2030, 10):
@@ -222,19 +222,49 @@ def zeitleiste(o):
     rest = [l for l in LINKS.get(k, []) if l[0] is None]
     if rest: zeilen += '<p class="klein">Außerdem: ' + ', '.join(f'<a href="{e(Q[s][1])}">{e(t)}</a>' for _, t, s in rest) + '.</p>'
     titel = 'Insel und Ort' if k == 'name' else n
-    return f'<section id="{k}" class="ort"><h2>{e(titel)}</h2><p><a href="sehenswertes.html#{k}">Geschichte und Quellen</a></p>{zeilen}</section>'
+    return f'<section id="{k}" class="ort"><div class="archivtitel"><h2 tabindex="-1">{e(titel)}</h2><a href="sehenswertes.html#{k}">Zum Ort im Modell →</a></div>{zeilen}</section>'
 
+buehne = (W / 'werkzeuge/buehne.html').read_text()
+start = (W / 'werkzeuge/start.html').read_text()
+startlinks = ('<div class="startlinks"><a href="anleitung.html">Zur Bauanleitung <span aria-hidden="true">→</span></a>'
+              '<a href="sehenswertes.html">Insel erkunden</a></div>')
+(W / 'quelle/seiten/index.html').write_text(start.format(anzahl=len(BILDER), buehne=buehne.format(
+    titel="Juist als Skyline", untertitel="1.803 Steine · 193 Schritte", startlinks=startlinks,
+    karte=karte(nur_bild=True, ziel="sehenswertes.html"))))
 vorlage = (W / 'werkzeuge/rundgang.html').read_text()
 (W / 'quelle/seiten/sehenswertes.html').write_text(vorlage.format(
-    karte=karte(nur_bild=True), orte='\n'.join(map(abschnitt, ORTE)),
+    buehne=buehne.format(titel="Juist im Modell", untertitel="Acht Orte aus 1.803 Steinen",
+                         karte=karte(nur_bild=True), startlinks=""), orte='\n'.join(map(abschnitt, ORTE)),
     motive='\n'.join(kachel(k, b) for k, b in motive.items()), quellen=quellen,
     nachweise="".join(bild(b, nur_text=True) for b in motive.values())))
-(W / 'quelle/seiten/zeitreise.html').write_text(f'''<!-- Zeitreise: Juist durch die Jahrzehnte | Bilder von Juist und den Bauwerken des Modells, nach Jahrzehnten geordnet. -->
+register = ''.join(f'<a href="#{k}"><span>{nummer[k]:02}</span>{"Insel und Ort" if k == "name" else e(n)}</a>' for k, n in NAMEN.items())
+(W / 'quelle/seiten/zeitreise.html').write_text(f'''<!-- Zeitreise: Juist durch die Jahrzehnte | Entdecke die Insel in historischen Karten, Gemälden und Fotografien. Acht Orte im Wandel der Zeit. -->
 <main id="inhalt" class="text">
-<h1>Juist durch die Jahrzehnte</h1>
-<p>Wie sahen die Bauwerke des Modells früher aus? Tippe auf eines und sieh dir die Bilder nach Jahrzehnten an. Hier stehen nur Bilder mit freier Lizenz oder abgelaufenem Urheberrecht. Auf andere Bilder verlinken wir nur.</p>
-{karte('Insel und Ort')}
-{''.join(map(zeitleiste, ORTE))}
+<header class="auftakt">
+<h1>Juist im Wandel</h1>
+<p>Wie sah das Kurhaus ohne Kuppel aus? Wie kamen die ersten Gäste an Land? Eine Zeitreise durch {len(BILDER)} Bilder, von der Karte um 1805 bis heute.</p>
+</header>
+<div class="leseraum">
+  <nav class="register" aria-label="Ort für die Zeitreise">
+    <strong>Orte im Modell</strong>
+    {register}
+  </nav>
+  <div class="alben">
+    {''.join(map(zeitleiste, ORTE))}
+    <details id="lage"><summary>Orte auf dem Modell finden</summary>{karte('Insel und Ort', nur_bild=True)}</details>
+    <p class="klein">Die Bilder stammen aus Wikimedia Commons und sind frei lizenziert oder gemeinfrei. Weitere Aufnahmen sind als externe Links aufgeführt.</p>
+  </div>
+</div>
+<dialog id="fotofenster" aria-label="Bildansicht">
+  <div class="bildleiste">
+    <button id="voriges" aria-label="Vorheriges Bild">←</button>
+    <span id="bildstand" aria-live="polite"></span>
+    <button id="naechstes" aria-label="Nächstes Bild">→</button>
+    <button id="zu" aria-label="Bildansicht schließen" autofocus>×</button>
+  </div>
+  <figure></figure>
+</dialog>
 </main>
+<script type="module" src="js/archiv.js"></script>
 ''')
 print(len(BILDER), 'Bilder,', len(Q), 'Quellen')

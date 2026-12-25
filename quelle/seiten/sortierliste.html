@@ -1,8 +1,30 @@
 <!-- Sortierliste: 1.803 Teile nach Abschnitten | Alle Teile des Juist-Modells nach Bauabschnitten sortiert, zum Abhaken. -->
 <main id="inhalt" class="text sorte">
-<h1>Sortierliste</h1>
-<p>Alle 1.803 Teile, sortiert nach Bauabschnitten. Hake ab, was bereitliegt. Die Häkchen bleiben auf diesem Gerät gespeichert.</p>
-<div class="knoepfe"><a class="knopf haupt" href="anleitung.html">Zur Bauanleitung</a><a class="knopf" download href="daten/sortierliste.csv">Sortierliste (CSV)</a><a class="knopf" href="teileliste.html">Teileliste mit Links zu Pick a Brick</a><button id="leeren">Häkchen entfernen</button></div>
-<div id="liste"><p>Liste wird geladen …</p></div>
+<header class="auftakt">
+  <h1>Sortierliste</h1>
+  <p>Lege die Teile für jeden der zwölf Bauabschnitte bereit. Hake eine Sorte ab, sobald du die angegebene Anzahl beisammen hast.</p>
+</header>
+<div class="listenleiste">
+  <div id="sortierstand" hidden>
+    <div>
+      <p role="status" id="standtext"></p>
+      <progress id="fortschritt" aria-label="Bereitgelegte Teile" value="0" max="1803"></progress>
+    </div>
+    <select id="gehezu" aria-label="Zu einem Bauabschnitt springen"><option value="">Zum Bauabschnitt</option></select>
+  </div>
+  <div class="listenlinks">
+    <a class="knopf" download href="daten/sortierliste.csv" aria-label="Sortierliste als CSV herunterladen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV</a>
+    <a class="knopf haupt" href="anleitung.html">Zur Bauanleitung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+</div>
+<div class="treffer">
+  <p id="speicher">Deine Häkchen werden in diesem Browser gespeichert.</p>
+  <button type="button" id="leeren" class="entfernen" disabled>Häkchen entfernen</button>
+</div>
+<div id="liste">
+  <p>Liste wird geladen …</p>
+  <noscript>Zum Abhaken brauchst du JavaScript. Alle Teile stehen auch in der CSV-Datei.</noscript>
+</div>
+<p class="listennotiz">Dir fehlen noch Teile? In der <a href="teileliste.html">Teileliste</a> findest du alle Elementnummern und Links zu Pick a Brick.</p>
 </main>
 <script type="module" src="js/sortierliste.js"></script>

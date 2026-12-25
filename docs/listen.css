@@ -1,0 +1,145 @@
+/* Bedienelemente für die beiden Materiallisten */
+:is(.teileliste,.sortierliste) main {
+  --bildbreite:60px;
+  --bildabstand:14px;
+  --listenrand:clamp(12px,1.8vw,25px);
+  --bildgrund:color-mix(in srgb,var(--tinte) 7%,var(--karte));
+}
+:is(.teileliste,.sortierliste) main [hidden] {display:none}
+.listenleiste,.listenlinks,#suchfelder,#sortierstand,.treffer,.gruppenkopf {display:flex;align-items:center;gap:12px}
+.listenleiste {
+  position:sticky;top:0;z-index:2;
+  flex-wrap:wrap;justify-content:space-between;
+  padding:16px 0;background:var(--grund);border-bottom:1px solid var(--linie);
+}
+.listenleiste svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.listenlinks .knopf {display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+#suchfelder,#sortierstand {flex:1 1 420px;min-width:0}
+#suchfelder .suchfeld,#sortierstand>div {flex:1;min-width:0}
+#sortierstand>div {padding-right:clamp(0px,2vw,30px)}
+.listenleiste select,#suchfelder .suchfeld {
+  font:inherit;font-size:16px;min-height:48px;color:var(--tinte);
+  background:var(--karte);border:1px solid var(--linie);border-radius:11px;
+}
+.listenleiste select {max-width:100%;padding:8px 14px}
+#suchfelder .suchfeld {display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--leise)}
+#suchfelder .suchfeld:focus-within {outline:3px solid #ee9e48;outline-offset:2px}
+#suche {font:inherit;color:var(--tinte);background:none;width:100%;min-width:0;height:44px;border:0;padding:0;outline:none}
+#suche::placeholder {color:var(--leise);opacity:1}
+.treffer {justify-content:space-between;flex-wrap:wrap;gap:0 12px;padding:6px 0;min-height:60px}
+.treffer p,#sortierstand p {font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+#standtext {font-weight:650}
+#speicher {color:var(--leise)}
+.seite button.entfernen {color:var(--akzent);border:0;background:none;padding:0;min-height:44px;font-weight:600;font-size:15px}
+.seite button.entfernen:enabled:hover,.gruppenkopf a:hover,.liste td:last-child a:hover {text-decoration:underline;text-underline-offset:4px}
+#fortschritt {
+  appearance:none;border:none;width:100%;height:7px;border-radius:6px;
+  display:block;margin-top:8px;overflow:hidden;background:var(--linie);accent-color:var(--akzent);
+}
+#fortschritt::-webkit-progress-bar {background:transparent}
+#fortschritt::-webkit-progress-value {background:var(--akzent);border-radius:6px}
+#fortschritt::-moz-progress-bar {background:var(--akzent);border-radius:6px}
+.seite .listennotiz {max-width:86ch;font-size:15px;line-height:1.6;margin:22px 0;color:var(--leise)}
+
+/* Ein Teil in der Tabelle oder auf der Checkliste */
+.liste i,.sorte i {
+  display:block;flex:none;width:var(--bildbreite);height:auto;aspect-ratio:5 / 4;
+  border-radius:8px;border:0;box-shadow:inset 0 0 0 1px var(--linie);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.liste i.teilbild,.sorte i.teilbild {background-color:color-mix(in srgb,#a6bbc9 55%,var(--karte))!important;box-shadow:none}
+.liste small,.sorte small {display:block;font-size:14px;font-weight:400;line-height:1.4;margin-top:3px;color:var(--leise);text-wrap:balance}
+.liste,.sorte label {background:var(--karte);border:1px solid var(--linie);border-radius:14px}
+.treffer,.liste td,.sorte input,.gruppenkopf h2 {scroll-margin-top:106px}
+
+/* Gesamtliste */
+.liste {overflow:hidden}
+.liste table {min-width:0;background:none;border:0;border-collapse:collapse}
+.liste :is(th,td) {padding:13px var(--listenrand);font-size:16px;line-height:1.35}
+.liste th {font-size:14px;font-weight:600;color:var(--leise);background:var(--bildgrund)}
+.liste :is(th,td):first-child {width:1%;text-align:right;font-variant-numeric:tabular-nums;padding-right:6px}
+.liste td:nth-child(2) {font-weight:600;padding-left:calc(var(--listenrand) + var(--bildbreite) + var(--bildabstand))}
+.liste i {float:left;margin:0 0 0 calc(-1 * (var(--bildbreite) + var(--bildabstand)))}
+.liste :is(th,td):last-child {width:1%;white-space:nowrap}
+.liste td:last-child a,.gruppenkopf a {display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;font-size:15px;font-weight:600;padding:0}
+.liste td:last-child a::after {
+  content:"";width:15px;height:15px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5H4v15h15v-5M10 14 21 3M13 3h8v8'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.liste tr:last-child td {border-bottom:0}
+.liste tr:hover td {background:color-mix(in srgb,var(--akzent) 5%,transparent)}
+#leer {padding:18px var(--listenrand);margin:0}
+
+/* Nach Bauabschnitten sortiert */
+.gruppenkopf {justify-content:space-between;margin:32px 0 16px}
+#liste section:first-child .gruppenkopf {margin-top:12px}
+.sorte .gruppenkopf h2 {font-size:clamp(23px,2.4vw,31px);margin:0;overflow-wrap:anywhere}
+.gruppenkopf h2 span {font:600 .6em/1.3 system-ui,sans-serif;color:var(--sand);margin-right:.8em;letter-spacing:.04em}
+.sorte .gruppenkopf p {color:var(--leise);margin:6px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+.gruppenkopf a {flex:none}
+.sorte ul {grid-template-columns:repeat(auto-fill,minmax(min(100%,345px),1fr));gap:10px;margin:0}
+.sorte li {max-width:none;min-width:0}
+.sorte label {height:100%;padding:14px;gap:10px;font-size:16px;font-weight:600;line-height:1.3}
+.sorte label:hover {border-color:var(--akzent)}
+.sorte label:has(:checked) {background:color-mix(in srgb,var(--akzent) 10%,var(--karte));border-color:color-mix(in srgb,var(--akzent) 45%,var(--linie))}
+.sorte b {min-width:2.1em;text-align:right}
+.sorte input {margin:0;width:22px;height:22px}
+
+@media (max-width:860px) {
+  .listenleiste {gap:10px;padding:12px 0}
+  .listenlinks {flex:1 0 100%;justify-content:flex-end}
+  .listenlinks .knopf {flex:auto}
+  .treffer,.liste td,.sorte input,.gruppenkopf h2 {scroll-margin-top:150px}
+}
+@media (max-width:580px) {
+  :is(.teileliste,.sortierliste) main {--bildbreite:45px;--bildabstand:8px;--listenrand:8px}
+  .listenleiste {display:contents}
+  #suchfelder,#sortierstand {
+    flex-direction:column;align-items:stretch;gap:8px;
+    position:sticky;top:0;z-index:2;background:var(--grund);padding:10px 0;
+  }
+  .listenlinks {padding-bottom:10px;border-bottom:1px solid var(--linie)}
+  #sortierstand>div {padding:0 0 6px}
+  .listenleiste select {width:100%}
+  .listenlinks {gap:8px}
+  .listenlinks .knopf {font-size:14px;padding-inline:10px;gap:6px}
+  .treffer p,#speicher {font-size:14px}
+  .sorte .gruppenkopf {margin:25px 0 12px;gap:5px}
+  .sorte .gruppenkopf p {font-size:13px}
+  .sorte .gruppenkopf h2 {font-size:21px}
+  .gruppenkopf a {font-size:14px}
+  .sorte ul {gap:7px}
+  .sorte label {padding:11px 9px;gap:7px;font-size:15px}
+  .sorte b {min-width:1.9em}
+  .liste :is(th,td) {font-size:14px}
+  .liste th,.liste small,.sorte small {font-size:12px}
+  .liste tr :is(th,td):first-child {padding-right:0}
+  .liste td:last-child a {font-size:13px;gap:3px}
+  .treffer,.liste td,.sorte input,.gruppenkopf h2 {scroll-margin-top:136px}
+}
+@media (max-width:395px) {
+  .liste td:last-child a {font-size:0;min-width:44px;justify-content:center}
+  .liste td:last-child a::after {width:18px;height:18px}
+  .liste th:last-child {width:56px;white-space:normal;text-align:center}
+}
+@media (max-height:520px) {
+  .listenleiste,#suchfelder,#sortierstand {position:static}
+  .treffer,.liste td,.sorte input,.gruppenkopf h2 {scroll-margin-top:12px}
+}
+@media print {
+  .seite:is(.teileliste,.sortierliste) main {
+    --grund:white;--karte:white;--leise:#444;--akzent:#111;--tinte:#111;--linie:#bbb;--sand:black;
+    --bildbreite:34px;--bildabstand:8px;--listenrand:6px;color:black;
+  }
+  .listenleiste,.listennotiz,.treffer button,#speicher,.gruppenkopf a,.liste tr :is(td,th):last-child {display:none}
+  .treffer {min-height:0;padding:0}
+  .liste {overflow:visible;border:0}
+  .sorte ul {grid-template-columns:1fr 1fr;gap:3px}
+  .sorte label {min-height:0;gap:5px}
+  .sorte label,.liste :is(th,td) {font-size:10pt;padding:4px 6px}
+  .sorte input {width:14px;height:14px}
+  .sorte .gruppenkopf {break-after:avoid;margin:12px 0 6px}
+  .sorte .gruppenkopf h2 {font-size:15pt}
+  .liste small,.sorte small {font-size:8pt}
+  .sorte li,.liste tr {break-inside:avoid}
+}

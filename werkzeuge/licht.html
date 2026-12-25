@@ -1,0 +1,11 @@
+<div id="licht" hidden>
+  <div class="zeitzeile"><label for="stunden">Licht im Tagesverlauf</label><button id="schliessen" aria-label="Zeitfenster schließen">×</button></div>
+  <div class="zeitzeile"><output for="stunden" id="zeitwert"></output><button id="jetzt">Jetzt</button></div>
+  <input id="stunden" type="range" min="0" max="1439" step="1">
+  <div class="zeitzeile zeitskala" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 UTC</span></div>
+  <div id="phasen" role="group" aria-label="Sonnenzeiten in UTC">
+    <button>Aufgang<span></span></button><button>Mittag<span></span></button><button>Untergang<span></span></button>
+  </div>
+  <p id="sonnenstand"></p>
+  <p id="ortszeit"></p>
+</div>

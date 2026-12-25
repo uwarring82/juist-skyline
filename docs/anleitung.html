@@ -7,41 +7,81 @@
 <meta name="description" content="Schritt für Schritt zum Juist-Modell, mit Teileliste, Draufsicht und 3D-Ansicht des Modells nach jedem Schritt.">
 <link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="kueste.css">
+<link rel="stylesheet" href="anleitung.css">
+<script type="module" src="js/kueste.js"></script>
 </head>
-<body>
+<body class="seite anleitung" id="oben">
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-<header class="kopf"><a class="marke" href="index.html">JUIST</a><nav aria-label="Seiten"><a href="index.html">Start</a><a href="anleitung.html" aria-current=page>Anleitung</a><a href="sortierliste.html">Sortierliste</a><a href="teileliste.html">Teileliste</a><a href="sehenswertes.html">Sehenswertes</a><a href="zeitreise.html">Zeitreise</a><a href="skyline.html">Skylines</a><a href="projekt.html">Projekt</a></nav></header>
+<header class="kopf"><a class="marke" href="index.html"><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M13 34l3-17h10l3 17M13 17h16m-13-1V9h10v7m-12-7 7-5 7 5M21 1v3M5 8l6 3M3 16l8-2M37 8l-6 3m8 5-8-2M2 36q5-4 10 0t10 0 10 0 8 0M5 42q4-3 8 0t9 0 9 0 6 0M20 22v3"/></svg>JUIST</a>
+<nav id="seiten" aria-label="Seiten"><a href="index.html">Start</a><a href="anleitung.html" aria-current=page>Anleitung</a><a href="sortierliste.html">Sortierliste</a><a href="teileliste.html">Teileliste</a><a href="sehenswertes.html">Sehenswertes</a><a href="zeitreise.html">Zeitreise</a><a href="skyline.html">Skylines</a><a href="projekt.html">Projekt</a></nav>
+<div class="kopfrechts"><button id="zeit" hidden aria-controls="licht" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="phase"/></svg><span><time></time><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button hidden id="menue" aria-label="Menü" aria-expanded="false" aria-controls="seiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></header>
+<div id="licht" hidden>
+  <div class="zeitzeile"><label for="stunden">Licht im Tagesverlauf</label><button id="schliessen" aria-label="Zeitfenster schließen">×</button></div>
+  <div class="zeitzeile"><output for="stunden" id="zeitwert"></output><button id="jetzt">Jetzt</button></div>
+  <input id="stunden" type="range" min="0" max="1439" step="1">
+  <div class="zeitzeile zeitskala" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 UTC</span></div>
+  <div id="phasen" role="group" aria-label="Sonnenzeiten in UTC">
+    <button>Aufgang<span></span></button><button>Mittag<span></span></button><button>Untergang<span></span></button>
+  </div>
+  <p id="sonnenstand"></p>
+  <p id="ortszeit"></p>
+</div>
 <div class="baustand"><p id="stand" role="status">Anleitung wird geladen …</p><h1 id="titel">Bauanleitung</h1></div>
-<main id="inhalt" class="bau">
-<div class="oben"><input type="range" id="regler" min="1" value="1" aria-label="Blatt der Anleitung">
-<select id="abschnitt" aria-label="Abschnitt wählen"></select><button id="mehr" aria-expanded="false" aria-controls="kurz" hidden>Geschichte</button></div>
-<section id="kurz" class="tafel" aria-label="Geschichte zu diesem Bauabschnitt" hidden></section>
+<main id="inhalt" tabindex="-1" class="bau">
+<div class="oben">
+<div class="kapitel">
+<select id="abschnitt" aria-label="Bauabschnitt wählen" disabled><option>Abschnitt wählen</option></select>
+<button id="mehr" aria-expanded="false" aria-controls="kurz" hidden>Geschichte</button>
+</div>
 <p id="hinweis"></p>
+</div>
+<section id="kurz" class="tafel" aria-label="Geschichte zu diesem Bauabschnitt" hidden></section>
 <div class="flaeche">
-<section class="tafel" aria-label="Modell nach diesem Schritt">
-<div class="leiste"><div class="wahl"><button id="plan" aria-pressed="true">Draufsicht</button><button id="drei" aria-pressed="false">3D</button></div>
-<div class="wahl"><button id="farben" aria-pressed="false" hidden>Echte Farben</button><button id="zoom">Ganze Insel</button></div></div>
+<section class="tafel modell" aria-label="Modell nach diesem Schritt">
+<div class="leiste">
+<div class="wahl" role="group" aria-label="Ansicht">
+<button id="plan" aria-pressed="true" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>Draufsicht</button>
+<button id="drei" aria-pressed="false" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D</button>
+</div>
+<div class="optionen">
+<button id="farben" aria-pressed="false" hidden>Echte Farben</button>
+<button id="zoom" disabled>Ganze Insel</button>
+</div>
+</div>
+<p id="raumfehler" role="alert" hidden>Die 3D-Ansicht ist gerade nicht verfügbar. Du kannst in der Draufsicht weiterbauen.</p>
 <div id="ansicht"><svg id="detail" role="img" aria-label="Lage der neuen Teile von oben"></svg><div id="raum" hidden><p id="raummeldung" role="status">3D-Ansicht wird geladen …</p></div></div>
-<p class="klein"><span class="muster"></span> neue Teile, blass: schon gebaut. <span id="lage"></span></p>
-<svg id="karte" viewBox="-1 -1 100 31" role="img" aria-label="Übersicht: das ganze Modell nach diesem Schritt"></svg>
+<p id="legende" class="klein"><span><span class="muster"></span> Neue Teile</span><span id="lage"></span></p>
 </section>
-<aside class="tafel" aria-label="Teile für diesen Schritt"><div class="leiste"><strong>Diese Teile brauchst du</strong><span id="menge"></span></div>
-<div id="teile"></div><p class="klein">Tippe auf ein Teil, um nur seine Plätze hervorzuheben. Noch einmal tippen zeigt wieder alle.</p></aside>
+<aside aria-label="Übersicht und Teile für diesen Schritt">
+<section class="position" aria-labelledby="positionstitel"><h2 id="positionstitel">Position auf der Insel</h2>
+<svg id="karte" viewBox="-1 -1 100 31" role="img" aria-label="Übersicht über das ganze Modell nach diesem Schritt"></svg></section>
+<section class="stuecke" aria-labelledby="teileliste">
+<div class="leiste"><h2 id="teileliste">Für diesen Schritt</h2><span id="menge"></span></div>
+<p class="klein">Tippe auf ein Teil, um seine Position zu sehen. Tippe erneut für alle Teile.</p>
+<div id="teile"></div></section>
+</aside>
 </div>
 <div class="knoepfe"><button id="wach" aria-pressed="false" hidden>Bildschirm anlassen</button><a class="knopf" href="sortierliste.html">Sortierliste</a><a class="knopf" id="frueher" href="zeitreise.html" hidden>So sah es früher aus</a></div>
 <p id="offline" class="klein" role="status">Wird für den Gebrauch ohne Netz gespeichert …</p>
 <details><summary>Tipps vor dem Start</summary>
 <p>Baue auf einem ebenen Brett von mindestens 80 × 25 cm. Der Hafen zeigt zu dir, die Domäne Bill liegt links. Die Spalten zählen von links, die Reihen von der vordersten Kante der Insel. Der orange Rahmen in der kleinen Karte zeigt, wo du gerade arbeitest. Kreise sind Noppen. Pfeile auf Dachsteinen zeigen bergab.</p>
-<p>Die 193 Schritte verteilen sich auf 220 Blätter. Buchstaben teilen einen Schritt in kleinere Aufgaben. Mit den Pfeiltasten blätterst du, mit dem Menü springst du zu einem Abschnitt.</p>
+<p>Die 193 Schritte verteilen sich auf 220 Blätter. Buchstaben teilen einen Schritt in kleinere Aufgaben. Mit den Pfeiltasten blätterst du, mit dem Menü springst du zum ersten Schritt eines Abschnitts. Der Schieberegler unten führt direkt zu jedem Blatt.</p>
 <p>Baut die Grundplatte gemeinsam. Danach kann eine Person die 431 Teile des Kurhauses sortieren, während andere Fähre, Flughafengebäude, Leuchtturm und Flugzeug getrennt bauen. Am ersten Teil jedes Abschnitts siehst du, wo er auf der Insel sitzt. Setzt die Bauwerke erst auf, wenn die Landschaft fertig ist. Wasserturm und Hotel baut man am besten direkt auf der Insel.</p>
 <p>Für die Unterseite (Schritte 23 und 24) nehmt ihr die beiden blauen Lagen zwischen zwei Bretter und wendet sie gemeinsam um die lange Achse. Die Domäne Bill bleibt links. Danach dreht ihr alles mit den Brettern zurück. Stützt das Modell beim Tragen auf der ganzen Länge.</p>
 <p>Am Computer ist geprüft, dass alle Teile verbunden sind und sich nicht überschneiden. Wie stabil das Modell in der Hand ist, zeigt erst der Aufbau.</p>
 </details>
 </main>
-<div class="blaettern"><button id="zurueck">← Zurück</button><button id="weiter" class="haupt">Weiter →</button></div>
+<div class="blaettern" role="group" aria-label="Blättern">
+<button id="zurueck" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M10 5l-7 7 7 7"/></svg>Zurück</button>
+<input type="range" id="regler" min="1" value="1" aria-label="Blatt der Anleitung" disabled>
+<button id="weiter" class="haupt" disabled>Weiter<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+</div>
 <noscript><p class="text">Die Anleitung braucht JavaScript.</p></noscript>
 <script type="module" src="js/anleitung.js"></script>
 <footer class="fuss">
+<div class="fussweg"><a href="index.html">Juist im Modell</a><a href="projekt.html#dateien">Dateien</a><a href="sehenswertes.html#methode">Modell und Licht</a><a href="#oben">Nach oben ↑</a></div>
 <p>LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.</p>
 <p>Küste © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL 1.0) · Höhen © LGLN (dl-de/by-2-0) · Teileformen: <a href="https://www.ldraw.org/">LDraw Parts Library</a> (CC BY 2.0 / CC BY 4.0) · <a href="projekt.html">Quellen und Lizenzen</a></p>
 </footer>

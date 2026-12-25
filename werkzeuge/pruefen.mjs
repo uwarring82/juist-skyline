@@ -27,10 +27,17 @@ pruefe('Teileliste ergibt 1803 in 195 Positionen', zahl('teileliste.csv') === 18
 const formen = JSON.parse(lies('docs/daten/formen.json'));
 pruefe('Form für jedes Teil', Object.values(teile).every(t => formen[t[3]]?.[3] > 0));
 const seitenHtml = fs.readdirSync(path.join(W, 'docs')).filter(f => f.endsWith('.html'));
+pruefe('Acht Seiten', seitenHtml.length === 8);
 const MARKE = 'LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.';
 for (const f of seitenHtml) {
   const t = lies('docs/' + f);
   pruefe(f + ': deutsch, Markenhinweis', t.includes('<html lang="de">') && t.includes(MARKE));
+  const menue = t.match(/<nav id="seiten".*?<\/nav>/)?.[0] ?? '';
+  const ids = [...t.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  pruefe(f + ': gemeinsame Navigation, Licht und eindeutige IDs',
+    seitenHtml.every(z => menue.includes('href="' + z + '"')) && menue.includes('href="' + f + '" aria-current=page') &&
+    t.includes('href="kueste.css"') && t.includes('src="js/kueste.js"') &&
+    ['zeit','licht','stunden','inhalt'].every(id => ids.includes(id)) && new Set(ids).size === ids.length);
   const tot = [...t.matchAll(/(?:href|src)="([^"#:]+?)(?:#[^"]*)?"/g)].map(m => m[1]).filter(z => !fs.existsSync(path.join(W, 'docs', z)));
   pruefe(f + ': interne Verweise', tot.length === 0, tot.join(', '));
 }
@@ -49,8 +56,18 @@ pruefe('Rundgang: acht Orte mit Bild, Quelle und Einstieg in die Anleitung', new
   tour.match(/class="wissen"/g)?.length === 8 && tour.match(/class="foto"/g)?.length === 8 &&
   tour.match(/anleitung.html#blatt-/g)?.length === 8);
 pruefe('Rundgang: alle Fragmente vorhanden', [...tour.matchAll(/href="#([^"]+)"/g)].every(t=>tour.includes('id="' + t[1] + '"')));
+const archiv = lies('docs/zeitreise.html'), start = lies('docs/index.html');
+pruefe('Orte auf Startseite, im Rundgang und in der Zeitreise stimmen überein',
+  orte.every(k => start.includes('href="sehenswertes.html#' + k + '"') &&
+    archiv.includes('id="' + k + '" class="ort"') && archiv.includes('href="sehenswertes.html#' + k + '"')));
+pruefe('Zeitreise: alle Bildnachweise', JSON.parse(lies('quelle/bilder.json')).every(b =>
+  archiv.includes('bilder/historisch/' + b.datei) && archiv.includes(b.seite.replaceAll('&','&amp;'))));
 const sw = lies('docs/sw.js');
-pruefe('Service Worker: Dateien vorhanden', JSON.parse(/DATEIEN = (\[.*\]);/.exec(sw)[1]).every(f => fs.existsSync(path.join(W, 'docs', f))));
+const offline = JSON.parse(/DATEIEN = (\[.*\]);/.exec(sw)[1]);
+pruefe('Offline: alle Seiten, Skripte und Stile', [...seitenHtml,
+  ...fs.readdirSync(path.join(W,'docs')).filter(f=>f.endsWith('.css')),
+  ...fs.readdirSync(path.join(W,'docs/js')).map(f=>'js/'+f)].every(f=>offline.includes(f)));
+pruefe('Service Worker: Dateien vorhanden', offline.every(f => fs.existsSync(path.join(W, 'docs', f))));
 const kopie = ['docs/daten/juist.ldr', 'quelle/juist.ldr'].map(f => crypto.createHash('sha256').update(lies(f)).digest('hex'));
 pruefe('LDraw-Datei = Quelle', kopie[0] === kopie[1]);
 process.exit(fehler ? 1 : 0);

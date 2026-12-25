@@ -1,0 +1,151 @@
+/* Helligkeit und Abendrot folgen der Sonnenhöhe. */
+.seite {
+  --tag:100%; --gold:0%; --rand:clamp(18px,4.2vw,88px); --kopf:76px;
+  --grund:#0c1c2a; --karte:#152d41; --tinte:#f5f5ee; --linie:#ffffff30;
+  --leise:#b4c7d4; --akzent:#a4dcec; --sand:#efc589;
+  --grund:color-mix(in srgb, color-mix(in srgb,#0b1a28,#203348 var(--tag)),#382c38 var(--gold));
+  --serif:Georgia,'Times New Roman',serif;
+  --glas:rgba(9,28,44,.68);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--grund);color:var(--tinte);color-scheme:dark;
+}
+.seite.hell,.seite:not(.bereit) {
+  --grund:#f7f6f1; --karte:white; --tinte:#102e41; --linie:#1738492e; --leise:#495d6e; --akzent:#00606b; --sand:#845422;
+  --grund:color-mix(in srgb,#f6f6f0,#ffefdf var(--gold));color-scheme:light;
+}
+.seite :target {background:none}
+.seite button,.seite a { -webkit-tap-highlight-color:transparent }
+.tour button,.kopf button,#licht button {border:none;background:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;line-height:1.2}
+.seite a {text-underline-offset:.2em}
+.seite :focus-visible {outline:3px solid #ee9e48;outline-offset:3px}
+.seite .sprung:focus {color:#09314e}
+.tour :where(button,#rose,#hilfe,.marke) svg,.kopf :where(button,.marke) svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.seite .kopf {min-height:var(--kopf);padding:0 var(--rand);gap:10px;display:flex;align-items:center;flex-wrap:nowrap;position:relative;z-index:15}
+.tour.bereit .kopf {position:absolute;inset:0 0 auto;color:white;background:linear-gradient(#04132554,transparent);border-color:#ffffff30}
+.seite .marke {font-size:21px;letter-spacing:.23em;display:flex;align-items:center;gap:12px;padding:0;color:inherit}
+.seite .marke svg {width:36px;height:42px;stroke-width:1.8}
+.seite .kopf nav {gap:clamp(12px,1.9vw,38px);align-items:stretch}
+.seite .kopf nav a {color:inherit;display:flex;align-items:center;padding:0;font-size:14px;min-height:44px;box-shadow:none;position:relative}
+.seite .kopf nav a[aria-current]:after,.seite .kopf nav a:hover:after {content:"";position:absolute;bottom:2px;left:0;right:0;height:2px;background:currentColor}
+.kopfrechts,#zeit {display:flex;align-items:center;gap:10px}
+#zeit {font-size:14px;font-weight:600;letter-spacing:.05em;font-variant-numeric:tabular-nums;text-align:left}
+#zeit svg:first-child {color:#ffe0a2;width:24px;height:24px}
+#zeit svg:last-child {width:16px}
+#zeit small {display:block;font-size:12px;letter-spacing:0;font-weight:400;margin-top:3px}
+.vorschau #zeit small {color:#ffdc91}
+#licht {position:absolute;z-index:16;right:var(--rand);top:calc(var(--kopf) + 10px);width:min(360px,100% - 2*var(--rand));background:var(--karte);border:1px solid var(--linie);box-shadow:0 14px 54px #00152752;border-radius:14px;padding:10px 20px 20px;font-variant-numeric:tabular-nums}
+.zeitzeile {display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:8px}
+.zeitzeile label {font-weight:650;font-size:17px}
+#schliessen {font-size:26px;margin-right:-10px}
+#zeitwert {white-space:nowrap}
+#jetzt {text-decoration:underline;text-underline-offset:3px;color:var(--akzent)}
+#stunden {width:100%;height:28px;cursor:pointer;margin:0;accent-color:var(--akzent)}
+.zeitskala,#licht p {color:var(--leise);font-size:13px;margin:6px 0 0}
+.zeitskala {font-size:11px;margin:-6px 0 12px}
+.seite h1,.seite h2,.seite h3 {font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.03em}
+.seite .fuss {padding:20px var(--rand);font-size:13px}
+@media(max-width:1120px) {
+  .seite {--kopf:66px}
+  .seite:not(.bereit) .kopf {flex-wrap:wrap}
+  .bereit .kopf nav {display:none}
+  .bereit.navigation .kopf nav {display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;position:absolute;right:var(--rand);top:calc(100% + 10px);background:var(--karte);color:var(--tinte);padding:12px 20px;border-radius:12px;box-shadow:0 10px 40px #00142555}
+  .bereit .kopf nav a {font-size:16px}
+  #menue {margin-right:-10px}
+}
+@media(min-width:1121px) {#menue {display:none}}
+@media(max-width:680px) {
+  .seite {--kopf:62px}
+  .seite .marke {font-size:18px;gap:7px;letter-spacing:.18em}
+  .seite .marke svg {height:34px;width:28px}
+  #zeit {font-size:13px;gap:7px}
+  #zeit small {font-size:11px}
+  #zeit svg:first-child {width:20px}
+  .kopfrechts {gap:5px}
+  #licht {padding:8px 14px 14px}
+  .zeitzeile {font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .seite {--kopf:50px}
+  #licht,.bereit.navigation .kopf nav {max-height:76svh;overflow:auto}
+}
+@media(max-width:350px) {
+  .seite {--rand:12px}
+  .seite .marke {font-size:16px;gap:4px}
+  .seite .marke svg {width:23px}
+  #zeit {font-size:12px;gap:4px}
+}
+@media(max-width:680px) {
+  .bereit .kopf {padding-top:env(safe-area-inset-top)}
+}
+@media(max-width:680px) and (min-height:521px) {
+  #licht {top:auto;bottom:auto;position:fixed;inset:auto var(--rand) max(10px,env(safe-area-inset-bottom));width:auto}
+}
+
+#phasen {display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 16px}
+#phasen button {display:block;font-size:12px;color:var(--akzent);border-radius:0}
+#phasen button+button {border-left:1px solid var(--linie)}
+#phasen button:hover {text-decoration:underline}
+#phasen span {display:block;font-weight:650;font-size:16px;margin-top:3px}
+@media(max-width:680px) and (max-height:730px) and (orientation:portrait) {
+  #licht {padding:6px 12px 12px}
+  .zeitskala,#ortszeit {display:none}
+  #phasen {margin:0 0 8px}
+  #licht p {font-size:12px;text-align:center}
+}
+
+/* Die Werkstatt und die Leseseiten teilen sich denselben Himmel. */
+.seite {
+  --himmel:#15344d;
+  --himmel:color-mix(in srgb,color-mix(in srgb,#081627,#21516e var(--tag)),#422f48 var(--gold));
+  --saum:color-mix(in srgb,color-mix(in srgb,#305776,#92c6d6 var(--tag)),#fdbe86 var(--gold));
+  --insel:color-mix(in srgb,#102739,#366477 var(--tag));
+  --licht:color-mix(in srgb,#ffdb8d,#23516a var(--tag));
+}
+.seite .sprung:focus {z-index:30}
+.seite main:focus {outline:0}
+.seite:not(.tour) .kopf {background:var(--himmel);color:white;border-color:#ffffff30}
+.seite .text {max-width:none;--kante:max(var(--rand), (100vw - 1300px)/2);padding:0 var(--kante) 52px}
+.seite :is(select,button,.knopf) {border-color:var(--linie)}
+.seite .knopf {font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:8px 17px;border-radius:26px;font-weight:600}
+.seite .knopf:hover {border-color:var(--akzent)}
+.seite .haupt {color:var(--grund);background:var(--tinte);border-color:transparent}
+.seite .haupt:hover {color:var(--grund);background:var(--akzent)}
+.seite :is(select,input[type=search]) {border-radius:8px}
+.seite .fuss {padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.fussweg {display:flex;align-items:baseline;gap:6px 26px;flex-wrap:wrap;margin-bottom:12px}
+.fussweg a {color:var(--tinte);font-size:15px;font-weight:500;text-decoration:none}
+.fussweg a:last-child {margin-left:auto}
+.fussweg a:hover {text-decoration:underline}
+.auftakt {
+  position:relative;isolation:isolate;overflow:hidden;color:white;
+  margin-inline:calc(-1 * var(--kante));padding:clamp(28px,3vw,52px) var(--kante);
+  background:var(--himmel);
+  background:linear-gradient(90deg,var(--himmel) 4%,color-mix(in srgb,var(--himmel) 88%,transparent) 34%,transparent 73%),
+    radial-gradient(ellipse 42% 100% at var(--richtung,65%) 100%,color-mix(in srgb,transparent,#ffc47d var(--gold)),transparent),
+    linear-gradient(var(--himmel),var(--saum) 90%);
+}
+.auftakt h1 {font-size:clamp(38px,4.2vw,64px);margin:0 0 12px;max-width:57%;text-wrap:balance}
+.seite .auftakt p {font-size:16px;max-width:min(55%,64ch);text-wrap:pretty;margin:0;text-shadow:0 1px 5px #0e304861}
+.horizont {position:absolute;bottom:0;right:max(0px,(100% - 1650px)/2);width:min(52%,840px);height:auto;max-height:100%;z-index:-1;pointer-events:none}
+@media(max-width:850px) {
+  .auftakt h1 {font-size:36px}
+  .seite .auftakt p {font-size:15px}
+}
+@media(max-width:680px) {
+  .auftakt {padding-top:22px;padding-bottom:clamp(68px,19vw,108px);background:linear-gradient(var(--himmel) 50%,var(--saum))}
+  .seite .auftakt :is(h1,p) {max-width:none}
+  .auftakt h1 {font-size:clamp(30px,8.5vw,40px);margin-bottom:6px}
+  .horizont {width:auto;height:clamp(68px,19vw,108px);right:0}
+  .fussweg {display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .fussweg a {padding:8px 0}
+  .fussweg a:last-child {margin:0}
+}
+@media print {
+ .seite.seite {--grund:white;--tinte:#111;--akzent:#12354c;--karte:white;--leise:#444;--linie:#bbb;--sand:#754519;background:white;color:#111;color-scheme:light}
+ .seite .kopf,.seite .fuss,#licht,.horizont,.sprung {display:none!important}
+ .seite .text,.seite .auftakt {margin:0;padding:0}
+ .seite .auftakt {background:white;color:black}
+ .seite .auftakt :is(h1,p) {max-width:none;text-shadow:none}
+ .seite .auftakt h1 {font-size:26pt}
+}

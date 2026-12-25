@@ -7,18 +7,93 @@
 <meta name="description" content="Alle Teile des Juist-Modells nach Bauabschnitten sortiert, zum Abhaken.">
 <link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="kueste.css">
+<link rel="stylesheet" href="listen.css">
+<script type="module" src="js/kueste.js"></script>
 </head>
-<body>
+<body class="seite sortierliste" id="oben">
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-<header class="kopf"><a class="marke" href="index.html">JUIST</a><nav aria-label="Seiten"><a href="index.html">Start</a><a href="anleitung.html">Anleitung</a><a href="sortierliste.html" aria-current=page>Sortierliste</a><a href="teileliste.html">Teileliste</a><a href="sehenswertes.html">Sehenswertes</a><a href="zeitreise.html">Zeitreise</a><a href="skyline.html">Skylines</a><a href="projekt.html">Projekt</a></nav></header>
-<main id="inhalt" class="text sorte">
-<h1>Sortierliste</h1>
-<p>Alle 1.803 Teile, sortiert nach Bauabschnitten. Hake ab, was bereitliegt. Die Häkchen bleiben auf diesem Gerät gespeichert.</p>
-<div class="knoepfe"><a class="knopf haupt" href="anleitung.html">Zur Bauanleitung</a><a class="knopf" download href="daten/sortierliste.csv">Sortierliste (CSV)</a><a class="knopf" href="teileliste.html">Teileliste mit Links zu Pick a Brick</a><button id="leeren">Häkchen entfernen</button></div>
-<div id="liste"><p>Liste wird geladen …</p></div>
+<header class="kopf"><a class="marke" href="index.html"><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M13 34l3-17h10l3 17M13 17h16m-13-1V9h10v7m-12-7 7-5 7 5M21 1v3M5 8l6 3M3 16l8-2M37 8l-6 3m8 5-8-2M2 36q5-4 10 0t10 0 10 0 8 0M5 42q4-3 8 0t9 0 9 0 6 0M20 22v3"/></svg>JUIST</a>
+<nav id="seiten" aria-label="Seiten"><a href="index.html">Start</a><a href="anleitung.html">Anleitung</a><a href="sortierliste.html" aria-current=page>Sortierliste</a><a href="teileliste.html">Teileliste</a><a href="sehenswertes.html">Sehenswertes</a><a href="zeitreise.html">Zeitreise</a><a href="skyline.html">Skylines</a><a href="projekt.html">Projekt</a></nav>
+<div class="kopfrechts"><button id="zeit" hidden aria-controls="licht" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="phase"/></svg><span><time></time><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button hidden id="menue" aria-label="Menü" aria-expanded="false" aria-controls="seiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></header>
+<div id="licht" hidden>
+  <div class="zeitzeile"><label for="stunden">Licht im Tagesverlauf</label><button id="schliessen" aria-label="Zeitfenster schließen">×</button></div>
+  <div class="zeitzeile"><output for="stunden" id="zeitwert"></output><button id="jetzt">Jetzt</button></div>
+  <input id="stunden" type="range" min="0" max="1439" step="1">
+  <div class="zeitzeile zeitskala" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 UTC</span></div>
+  <div id="phasen" role="group" aria-label="Sonnenzeiten in UTC">
+    <button>Aufgang<span></span></button><button>Mittag<span></span></button><button>Untergang<span></span></button>
+  </div>
+  <p id="sonnenstand"></p>
+  <p id="ortszeit"></p>
+</div>
+<main id="inhalt" tabindex="-1" class="text sorte">
+<header class="auftakt"><svg class="horizont" viewBox="0 0 760 170" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="spiegel" x2="0" y2="1"><stop stop-color="var(--insel)"/><stop offset="1" stop-color="var(--himmel)" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="dunst"><stop stop-color="white" stop-opacity="0"/><stop offset=".25" stop-color="white"/><stop offset=".94" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <mask id="ferne"><rect width="760" height="170" fill="url(#dunst)"/></mask>
+    <path id="fenster" d="M0 0v5m6-5v5m6-5v5m8-5v5m7-5v5m7-5v5m6-5v5"/>
+  </defs>
+  <g mask="url(#ferne)">
+    <path d="M10 128q104-12 149-8t101-10q19-7 58-5t82-4 86 5 88-4 80 7 110-5v32H10" fill="var(--insel)" opacity=".46"/>
+    <path d="M105 132h72l28-4 40-2 22-4 35-1 67-8 39 2 47-5 80 10 54-3 21 3 65-10 33 4 54-3v26H105" fill="var(--insel)"/>
+    <g fill="var(--insel)">
+      <path d="M326 119V86h-3l11-12 4-10 4 10 11 12h-3v6h18l9-10h42l9 10h14v-6h-3l11-12 4-10 4 10 11 12h-3v35z"/>
+      <path d="M374 114V88l22-16 22 16v26M384 83V67l12-20 12 20v16"/>
+      <path d="M562 117l5-44-6-4V53l16-10 16 10v16l-6 4 5 44zM501 118v-12l10-8 12 8v12m93 1v-15l12-6 17 6v15"/>
+      <path d="M234 128l7-63h-4v-4h3V47h-4l14-10 14 10h-4v14h3v4h-4l7 63z"/>
+    </g>
+    <path stroke="var(--insel)" stroke-width="1.5" d="M338 71V53m116 17V53m-58 4V34M250 41V26m-90 108h564"/>
+    <path fill="var(--licht)" d="M243 50h14v9h-14zm-3 28h20l2 13h-24z"/>
+    <g stroke="var(--licht)" stroke-width="2.7">
+      <use href="#fenster" x="331" y="98"/><use href="#fenster" x="421" y="98"/>
+      <use href="#fenster" x="331" y="107"/><use href="#fenster" x="421" y="107"/>
+      <path d="M386 97v11m10-11v11m10-11v11m-14-36v6m8-6v6m-65 9v5m6-5v5m110-5v5m6-5v5m109-31v7m9-7v7m10-7v7m-9 24v4m0 9v4"/>
+    </g>
+    <g fill="none" stroke="#f8f6dd" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M159 128l-6 8h-36l-9-8h51m-21-3V77" stroke-width="1.5"/>
+      <path d="M134 85l-22 38h22zm8 4 1 34 15-1z" fill="#efe9d2" fill-opacity=".72"/>
+      <path d="M625 123q12-19 38-42l-16 41zm1 0q1-27-15-51 26 19 35 28" stroke-width="3"/>
+      <path d="M88 60q9 0 14 6 3-7 13-9m16-13q5 0 9 4 4-6 11-6m323-8q6-1 11 4 3-4 8-6" opacity=".8" stroke-width="1.6"/>
+    </g>
+    <path fill="url(#spiegel)" d="M0 133H760v37H0z"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M36 143h66m14-3h30m10 4h49m75-4h58m15 5h40m39 7h30m17-12h63m18 4h35m28-3h81m-399 15h52m-144-5h32m-96 6h37m384 0h44m51-5h32m-205 9h52" stroke="white" opacity=".35"/>
+      <path d="M228 137h36m-26 5h19m-15 5h24m-31 6h18m-5 6h13m67-22h56m12 0h35m9 2h13m-81 4h24m8 6h14m-54 4h23m176-16h28m-21 5h9m-6 7h17" stroke="var(--licht)" stroke-width="2" opacity=".83"/>
+    </g>
+  </g>
+</svg>
+  <h1>Sortierliste</h1>
+  <p>Lege die Teile für jeden der zwölf Bauabschnitte bereit. Hake eine Sorte ab, sobald du die angegebene Anzahl beisammen hast.</p>
+</header>
+<div class="listenleiste">
+  <div id="sortierstand" hidden>
+    <div>
+      <p role="status" id="standtext"></p>
+      <progress id="fortschritt" aria-label="Bereitgelegte Teile" value="0" max="1803"></progress>
+    </div>
+    <select id="gehezu" aria-label="Zu einem Bauabschnitt springen"><option value="">Zum Bauabschnitt</option></select>
+  </div>
+  <div class="listenlinks">
+    <a class="knopf" download href="daten/sortierliste.csv" aria-label="Sortierliste als CSV herunterladen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV</a>
+    <a class="knopf haupt" href="anleitung.html">Zur Bauanleitung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+</div>
+<div class="treffer">
+  <p id="speicher">Deine Häkchen werden in diesem Browser gespeichert.</p>
+  <button type="button" id="leeren" class="entfernen" disabled>Häkchen entfernen</button>
+</div>
+<div id="liste">
+  <p>Liste wird geladen …</p>
+  <noscript>Zum Abhaken brauchst du JavaScript. Alle Teile stehen auch in der CSV-Datei.</noscript>
+</div>
+<p class="listennotiz">Dir fehlen noch Teile? In der <a href="teileliste.html">Teileliste</a> findest du alle Elementnummern und Links zu Pick a Brick.</p>
 </main>
 <script type="module" src="js/sortierliste.js"></script>
 <footer class="fuss">
+<div class="fussweg"><a href="index.html">Juist im Modell</a><a href="projekt.html#dateien">Dateien</a><a href="sehenswertes.html#methode">Modell und Licht</a><a href="#oben">Nach oben ↑</a></div>
 <p>LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.</p>
 <p>Küste © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL 1.0) · Höhen © LGLN (dl-de/by-2-0) · Teileformen: <a href="https://www.ldraw.org/">LDraw Parts Library</a> (CC BY 2.0 / CC BY 4.0) · <a href="projekt.html">Quellen und Lizenzen</a></p>
 </footer>

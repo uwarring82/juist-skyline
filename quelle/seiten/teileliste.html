@@ -1,12 +1,35 @@
 <!-- Teileliste: 195 Elemente, 1.803 Teile | Alle Teile des Juist-Modells mit Farbe, Elementnummer, Anzahl und Suchlink zu Pick a Brick. -->
 <main id="inhalt" class="text">
-<h1>Teileliste</h1>
-<p>Das Modell braucht 1.803 Teile in 195 Sorten. „Suchen“ öffnet auf lego.com eine Suche nach der Elementnummer im Shop „Pick a Brick“.</p>
-<p>Nicht jedes Element wird dort verkauft. Preise und Verfügbarkeit ändern sich, prüfe sie deshalb vor dem Bestellen. Diese Seite stammt nicht von der LEGO Gruppe und verdient nichts an den Links.</p>
-<div class="knoepfe"><select id="filter" aria-label="Bauabschnitt wählen"><option value="">Ganzes Modell</option><!--ABSCHNITTE--></select><a class="knopf" download href="daten/teileliste.csv">Teileliste (CSV)</a><a class="knopf" href="sortierliste.html">Sortierliste zum Abhaken</a></div>
-<p id="summe" role="status">1.803 Teile in 195 Sorten</p>
-<div class="liste"><table><thead><tr><th scope="col">Anzahl</th><th scope="col">Teil</th><th scope="col">Pick a Brick</th></tr></thead><tbody id="zeilen">
+<header class="auftakt">
+  <h1>Teileliste</h1>
+  <p>Für die Juister Skyline brauchst du 1.803 Teile in 195 Sorten. Hier findest du die passenden Formen, Farben und Elementnummern.</p>
+</header>
+<div class="listenleiste">
+  <div id="suchfelder" hidden>
+    <label class="suchfeld">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="suche" aria-label="Teil, Farbe oder Nummer suchen" placeholder="Teil, Farbe oder Nummer" aria-controls="zeilen">
+    </label>
+    <select id="filter" aria-label="Bauabschnitt wählen" aria-controls="zeilen"><option value="">Ganzes Modell</option><!--ABSCHNITTE--></select>
+  </div>
+  <div class="listenlinks">
+    <a class="knopf" download href="daten/teileliste.csv" aria-label="Vollständige Teileliste als CSV herunterladen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV</a>
+    <a class="knopf haupt" href="sortierliste.html">Zur Sortierliste <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+</div>
+<div class="treffer">
+  <p id="summe" role="status">1.803 Teile in 195 Sorten</p>
+  <button type="button" class="entfernen" id="zuruecksetzen" hidden>Filter löschen</button>
+</div>
+<div class="liste">
+<table aria-label="Teile des Juist-Modells">
+  <thead><tr><th scope="col">Anzahl</th><th scope="col">Teil</th><th scope="col">Pick a Brick</th></tr></thead>
+  <tbody id="zeilen">
 <!--ZEILEN-->
-</tbody></table></div>
+  </tbody>
+</table>
+<p id="leer" hidden>Kein passendes Teil gefunden. Probiere einen anderen Suchbegriff oder wähle „Ganzes Modell“.</p>
+</div>
+<p class="listennotiz">„Suchen“ öffnet die Elementnummer bei LEGO® Pick a Brick in einem neuen Tab. Prüfe dort Preis und Verfügbarkeit. Diese Seite ist unabhängig von der LEGO Gruppe und erhält keine Provision.</p>
 </main>
 <script type="module" src="js/teileliste.js"></script>

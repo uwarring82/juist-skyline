@@ -1,0 +1,109 @@
+/* Der gleiche Satzspiegel für Hintergrundtexte und Zeitreise. */
+.leseraum {display:grid;grid-template-columns:clamp(195px,20vw,260px) minmax(0,1fr);align-items:start;
+  gap:clamp(28px,5vw,88px);padding-top:40px;scroll-margin-top:12px}
+.register {position:sticky;top:24px;display:grid;align-content:start}
+.register strong {font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--leise);margin-bottom:14px}
+.register a {display:flex;align-items:center;gap:14px;border-top:1px solid var(--linie);
+  color:var(--tinte);text-decoration:none;padding:11px 0;min-height:44px;line-height:1.35}
+.register a:last-child {border-bottom:1px solid var(--linie)}
+.register a[aria-current] {font-weight:650;color:var(--akzent)}
+.register a:hover {color:var(--akzent);text-decoration:underline}
+.register span {color:var(--sand);font:13px/1 ui-monospace,monospace}
+.leseraum h2,.leseraum .ort:target h2 {margin:0;color:var(--tinte);font-size:clamp(30px,3.2vw,44px)}
+.leseraum article {max-width:76ch;font-size:17px;line-height:1.7;overflow-wrap:anywhere}
+.leseraum article h2:not(:first-child) {margin:42px 0 16px;padding-top:32px;border-top:1px solid var(--linie)}
+.leseraum article :target {scroll-margin-top:20px}
+.leseraum article :target:not(h2) {outline:2px solid var(--sand);background:var(--karte)}
+.leseraum article :is(ul,ol) {padding-left:22px}
+.leseraum article li {padding:4px 0 6px 6px}
+.leseraum article li::marker {color:var(--sand)}
+.leseraum .dateien {list-style:none;padding-left:0}
+.leseraum .dateien li {padding:9px 0;border-bottom:1px solid var(--linie)}
+.dateien a {text-decoration:none}
+.dateien a:hover {text-decoration:underline}
+.dateien a:before {content:"→";padding-right:12px}
+.draufsicht {margin:24px 0}
+.draufsicht img {width:100%;display:block;border-radius:8px}
+.draufsicht figcaption {color:var(--leise);font-size:14px;margin-top:8px}
+.draufsicht figcaption a {display:inline-block;margin-left:4px}
+.skyline table {width:100%;min-width:0;border-radius:10px;font-size:15px;line-height:1.45}
+.skyline caption {padding:10px 0}
+.skyline th {font-size:14px}
+.skyline tr:last-child td {border:0}
+.skyline th:last-child {width:30%}
+.skyline td:last-child {position:relative}
+.skyline td:last-child:before {content:"";position:absolute;left:8px;top:calc(50% - 3px);
+  width:calc((100% - 62px)*var(--teile)/827);background:var(--akzent);height:6px;border-radius:3px;opacity:.65}
+
+/* Alben und Bildnachweise */
+.alben .ort,.alben .ort:target {margin:0;border:0;scroll-margin-top:12px}
+.bereit .alben .ort {scroll-margin-top:100vh}
+.archivtitel {display:flex;align-items:baseline;gap:6px 24px;justify-content:space-between;flex-wrap:wrap;
+  padding-bottom:18px;border-bottom:1px solid var(--linie)}
+.archivtitel h2:focus {outline:none}
+.archivtitel a {font-size:15px}
+.jahrzehnt {grid-template-columns:105px minmax(0,1fr);gap:20px;padding:26px 0}
+.jahrzehnt+.jahrzehnt {border-top:1px solid var(--linie)}
+.alben .jahrzehnt h3 {color:var(--sand);font-size:30px}
+.jahrzehnt.leer {padding:14px 0;align-items:baseline}
+.alben .jahrzehnt.leer h3 {color:var(--leise);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.alben .jahrzehnt.leer p {font-size:14px}
+.alben .fotos {grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:26px}
+.alben .foto {background:none;border:0;border-radius:0;overflow:visible}
+.alben .foto > a {display:block}
+.alben .foto > a[aria-haspopup] {cursor:zoom-in}
+.alben .foto img {background:var(--karte);border-radius:7px;max-height:360px;object-fit:contain}
+.alben .foto > a:hover img {filter:brightness(1.05)}
+.alben figcaption {padding:10px 0 0}
+.alben strong {padding-right:5px}
+.alben .verweis {border-color:var(--linie);border-radius:7px}
+#lage {margin-top:32px}
+#lage svg {background:var(--karte);border:0}
+#fotofenster {border:none;color:var(--tinte);background:var(--grund);border-radius:12px;
+  width:min(940px,94vw);max-width:100%;padding:0 16px 16px;max-height:92dvh}
+html:has(#fotofenster[open]) {overflow:hidden}
+#fotofenster::backdrop {background:#061523db}
+#fotofenster figure {margin:0}
+#fotofenster figure img {display:block;width:100%;max-height:62dvh;object-fit:contain}
+#fotofenster figcaption {margin:12px 0 0;font-size:16px}
+#fotofenster small {display:block;color:var(--leise);margin-top:4px;overflow-wrap:anywhere}
+.bildleiste {display:flex;align-items:center;gap:12px;padding:8px 0;position:sticky;top:0;background:var(--grund)}
+.bildleiste button {border-radius:50%;height:44px;min-height:44px;width:44px;font-size:20px;line-height:1;padding:0}
+#zu {margin-left:auto;font-size:26px}
+#bildstand {font-variant-numeric:tabular-nums}
+
+@media(max-height:500px) { .register {position:static} }
+@media(max-width:980px) {
+  .leseraum {grid-template-columns:minmax(0,1fr);gap:24px;padding-top:18px}
+  .register {position:static;display:flex;gap:0 24px;flex-wrap:wrap;border-bottom:1px solid var(--linie)}
+  .register a,.register a:last-child {border:0;gap:8px}
+  .register strong {display:none}
+}
+@media(max-width:680px) {
+  .leseraum {gap:20px;padding-top:8px}
+  .register {display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding-bottom:8px}
+  .register a {font-size:15px;gap:7px}
+  .register span {font-size:11px}
+  .leseraum article {font-size:16px}
+  .jahrzehnt {display:block;padding:18px 0}
+  .alben .jahrzehnt h3 {margin-bottom:14px}
+  .jahrzehnt.leer {display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 0}
+  .alben .jahrzehnt.leer h3 {margin:0}
+  .alben .fotos {gap:20px}
+  .skyline :is(th,td) {padding:10px 6px;font-size:14px}
+  .skyline th:last-child {width:auto}
+  .skyline td:last-child:before {display:none}
+}
+@media(max-width:380px) {
+  .register a {font-size:14px}
+  .register span {display:none}
+  .skyline :is(th,td) {padding:8px 4px;font-size:13px}
+}
+@media print {
+ .leseraum {display:block}
+ .alben .ort[hidden] {display:block!important}
+ .register,.archivtitel a,#fotofenster,#lage {display:none}
+ .foto,tr,h2 {break-inside:avoid}
+ .ort {break-before:page}
+}

@@ -8,15 +8,15 @@ const BLASS = new T.Color('#dfe6e8');
 export async function baueRaum(ort, seiten, teile) {
   const { modell, gruppen, exemplare } = await baueModell(seiten, teile,
     (_, __, klar) => klar,
-    (_, klar) => new T.MeshLambertMaterial({ flatShading: true, side: T.DoubleSide, transparent: klar, opacity: klar ? .55 : 1 }));
+    (_, klar) => new T.MeshStandardMaterial({ roughness: klar ? .24 : .54, flatShading: true, side: T.DoubleSide, transparent: klar, opacity: klar ? .55 : 1 }));
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   ort.append(renderer.domElement);
   renderer.domElement.setAttribute('role', 'img');
   renderer.domElement.setAttribute('aria-label', 'Drehbares 3D-Modell im Zustand nach diesem Schritt');
   const szene = new T.Scene();
-  szene.background = new T.Color('#eef1f1');
-  szene.add(new T.HemisphereLight('#ffffff', '#b9c0c4', 2.1));
+  szene.background = new T.Color('#f3f5f4');
+  szene.add(new T.HemisphereLight('#ffffff', '#b9c0c4', 1.65));
   const sonne = new T.DirectionalLight('#ffffff', 2.2);
   sonne.position.set(-.45, 1, .75);
   szene.add(sonne);
@@ -82,7 +82,7 @@ export async function baueRaum(ort, seiten, teile) {
       for (const ex of gr.stuecke) {
         if (ex.blatt > neu.blatt) break;
         const jetzt = ex.blatt === neu.blatt && (!neu.gewaehlt || ex.id === neu.gewaehlt);
-        gr.netz.setColorAt(n++, jetzt || neu.echt ? ex.farbe : farbe.copy(ex.farbe).lerp(BLASS, .58));
+        gr.netz.setColorAt(n++, jetzt || neu.echt ? ex.farbe : farbe.copy(ex.farbe).lerp(BLASS, .27));
         if (jetzt) { const e = ecken(ex.kasten).map(p => p.applyMatrix4(ex.matrix)); for (const i of KANTEN) linien.push(e[i].x, e[i].y, e[i].z); }
       }
       gr.netz.count = n;

@@ -9,6 +9,8 @@ drehbarer 3D-Ansicht des Modells nach jedem Schritt. Privates, nicht-kommerziell
 
 Das Modell lässt sich drehen und vergrößern. Ein Klick auf eine Sehenswürdigkeit oder ein Foto öffnet die Nahansicht mit Geschichte, Bildnachweis und Einstieg in die Anleitung. Die UTC-Uhr öffnet die Lichtvorschau. „Jetzt“ kehrt zum aktuellen Sonnenstand zurück.
 
+Alle acht Seiten folgen dem Sonnenstand. Die Lichtvorschau bleibt beim Seitenwechsel im gleichen Tab bis zum nächsten UTC-Tag erhalten. Der Bautisch und die Vorschaubilder der Steine sind für den Farbvergleich neutral beleuchtet. Ohne WebGL zeigen die Listen Farbfelder. In der Zeitreise öffnet ein Klick auf ein Bild die Großansicht. Die Pfeiltasten blättern im Album, Escape schließt es.
+
 Die Sonnenrichtung bezieht sich auf Juist. Das Modell ist quer gedehnt, die Fassaden stehen in Schauansicht. Die Schattensimulation gilt für dieses Modell. Die Nordsee, das Himmelsbild und die Beleuchtung bei Nacht sind illustrativ. Alle Berechnungen laufen lokal. Bei fehlendem WebGL bleibt die Bildkarte verfügbar.
 
 ## Aufbau
@@ -20,12 +22,13 @@ Die Sonnenrichtung bezieht sich auf Juist. Das Modell ist quer gedehnt, die Fass
 | `werkzeuge/` | Skripte zum Erzeugen und Prüfen |
 
 ```sh
-python3 werkzeuge/geschichte.py  # Sehenswertes und Zeitreise aus quelle/bilder.json
+python3 werkzeuge/geschichte.py  # Start, Sehenswertes und Zeitreise aus Vorlagen und Bilddaten
 python3 werkzeuge/seiten.py      # HTML-Seiten
 node werkzeuge/bauen.mjs         # Plan, 3D-Lagen, Listen, Service Worker (immer zuletzt)
 node werkzeuge/pruefen.mjs       # jedes Teil genau einmal, 193 Schritte, Verweise, Markenhinweis
 node werkzeuge/sonnentest.mjs   # Sonnenstand gegen NREL SPA und Tageszeiten prüfen
 python3 werkzeuge/rundgang_test.py  # optional, mit Python Playwright und Chromium, --live für Pages
+python3 werkzeuge/seiten_test.py    # alle acht Seiten bei 390 und 1280 px, auch mit --live
 python3 -m http.server -d docs   # Vorschau
 ```
 

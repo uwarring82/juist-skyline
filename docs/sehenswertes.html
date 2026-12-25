@@ -7,15 +7,16 @@
 <meta name="description" content="Entdecke acht Orte auf Juist im drehbaren 3D-Modell mit Sonnenstand nach UTC, Fotos, Geschichte und Bauanleitung.">
 <link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="kueste.css">
 <link rel="stylesheet" href="rundgang.css">
+<script type="module" src="js/kueste.js"></script>
 </head>
-<body class="tour">
+<body class="seite sehenswertes tour" id="oben">
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf"><a class="marke" href="index.html"><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M13 34l3-17h10l3 17M13 17h16m-13-1V9h10v7m-12-7 7-5 7 5M21 1v3M5 8l6 3M3 16l8-2M37 8l-6 3m8 5-8-2M2 36q5-4 10 0t10 0 10 0 8 0M5 42q4-3 8 0t9 0 9 0 6 0M20 22v3"/></svg>JUIST</a>
 <nav id="seiten" aria-label="Seiten"><a href="index.html">Start</a><a href="anleitung.html">Anleitung</a><a href="sortierliste.html">Sortierliste</a><a href="teileliste.html">Teileliste</a><a href="sehenswertes.html" aria-current=page>Sehenswertes</a><a href="zeitreise.html">Zeitreise</a><a href="skyline.html">Skylines</a><a href="projekt.html">Projekt</a></nav>
 <div class="kopfrechts"><button id="zeit" hidden aria-controls="licht" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="phase"/></svg><span><time></time><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <button hidden id="menue" aria-label="Menü" aria-expanded="false" aria-controls="seiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></header>
-<main id="inhalt">
 <div id="licht" hidden>
   <div class="zeitzeile"><label for="stunden">Licht im Tagesverlauf</label><button id="schliessen" aria-label="Zeitfenster schließen">×</button></div>
   <div class="zeitzeile"><output for="stunden" id="zeitwert"></output><button id="jetzt">Jetzt</button></div>
@@ -27,6 +28,7 @@
   <p id="sonnenstand"></p>
   <p id="ortszeit"></p>
 </div>
+<main id="inhalt" tabindex="-1">
 <section class="buehne" aria-labelledby="titel">
   <div class="titelzeile"><h1 id="titel">Juist im Modell</h1><p id="untertitel">Acht Orte aus 1.803 Steinen</p></div>
   <div id="meer">
@@ -43,10 +45,12 @@
     </div>
     <div id="rose" hidden><span>N</span><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21"/><path d="M22 1v4m0 34v4M1 22h4m34 0h4"/><path d="M22 7l5 15H17Z" fill="currentColor"/><path d="M22 37l5-15H17Z"/></svg></div>
     <div id="hilfe" hidden><svg viewBox="0 0 28 24"><path d="M11 17c-6-.6-10-2.6-10-5s6-5 13-5 13 2 13 5-4 4.5-10 5m3-4-4 4 4 3"/></svg><span>Ziehen zum Drehen · Ort antippen</span></div>
+
     <div id="wechsel" hidden><button aria-label="Voriger Ort" id="zurueck"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="alle">Ganze Insel</button><button aria-label="Nächster Ort" id="weiter"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
   </div>
-  <p id="meldung" role="status">Wähle einen Ort im Bild oder in der Fotoleiste.</p>
+  <p id="meldung" role="status">Wähle einen Ort auf der Insel.</p>
 </section>
+
 <div class="land">
   <nav class="stationen" aria-labelledby="stationstitel">
     <div class="reihe"><h2 id="stationstitel">Inselrundgang</h2><div id="pfeile" hidden>
@@ -73,7 +77,7 @@
   <div class="anhang">
     <details id="methode"><summary>Modell und Licht</summary>
       <p>Die Insel ist 78 cm lang, 23 cm tief und 12 cm hoch. Für das Regal wurde sie quer gedehnt, der Hafen vergrößert und die Schauseite der Gebäude nach vorn gedreht. Norden liegt in der Ausgangsansicht hinter dem Kurhaus. <a href="projekt.html">Mehr zum Bauplan</a></p>
-      <p>Die Uhr zeigt Weltzeit (UTC). Die Ortszeit auf Juist berücksichtigt Sommer- und Winterzeit. Mit dem Regler lässt sich der laufende UTC-Tag erkunden. „Jetzt“ stellt die Uhr wieder auf die Gerätezeit.</p>
+      <p>Die Uhr zeigt Weltzeit (UTC). Die Ortszeit auf Juist berücksichtigt Sommer- und Winterzeit. Mit dem Regler lässt sich der laufende UTC-Tag erkunden. Die Vorschau bleibt in diesem Tab beim Seitenwechsel erhalten. „Jetzt“ stellt die Uhr wieder auf die Gerätezeit.</p>
       <p>Für die Ortsmitte von Juist berechnen wir Höhe und Richtung der Sonnenmitte ohne atmosphärische Brechung. Bei Tag folgt das direkte Licht diesem Sonnenstand. Für <a href="https://aa.usno.navy.mil/faq/RST_defs">Aufgang und Untergang</a> setzen wir die Sonnenmitte 50 Bogenminuten unter dem freien Horizont an. Die Zeiten sind auf eine Minute gerundet.</p>
       <p>Die Messingplatte am <a href="#seezeichen">Seezeichen</a> markiert 7° Ost. Pro Längengrad geht die mittlere Sonnenzeit dort vier Minuten gegenüber Greenwich vor, insgesamt also 28 Minuten. Den Meridian passiert die Sonne im Jahresmittel gegen 11:32 UTC. Warum das von Tag zu Tag schwankt, erklärt die <a href="https://aa.usno.navy.mil/faq/eqtime">Zeitgleichung</a>.</p>
       <p>Himmel, Wasser, Nachtbeleuchtung und leuchtende Fenster sind gestalterische Annahmen. Wetter und Gezeiten werden nicht gemessen. In der Bildansicht ohne 3D bleibt das Licht auf den Steinen unverändert.</p>
@@ -89,6 +93,7 @@
 </main>
 <script type="module" src="js/rundgang.js"></script>
 <footer class="fuss">
+<div class="fussweg"><a href="index.html">Juist im Modell</a><a href="projekt.html#dateien">Dateien</a><a href="sehenswertes.html#methode">Modell und Licht</a><a href="#oben">Nach oben ↑</a></div>
 <p>LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.</p>
 <p>Küste © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL 1.0) · Höhen © LGLN (dl-de/by-2-0) · Teileformen: <a href="https://www.ldraw.org/">LDraw Parts Library</a> (CC BY 2.0 / CC BY 4.0) · <a href="projekt.html">Quellen und Lizenzen</a></p>
 </footer>

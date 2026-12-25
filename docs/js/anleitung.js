@@ -1,12 +1,22 @@
 const $ = id => document.getElementById(id);
-const { seiten, teile } = await (await fetch('daten/plan.json')).json();
-// Kurztexte sind Beiwerk: fehlen sie, läuft die Anleitung trotzdem
-const kurz = await fetch('daten/kurz.json').then(a => a.json()).catch(() => ({}));
+async function lade(pfad) {
+  const antwort = await fetch(pfad);
+  if (!antwort.ok) throw new Error(pfad + ' · HTTP ' + antwort.status);
+  return antwort.json();
+}
+// Für den Aufbau genügt der Bauplan. Kurztexte dürfen später eintreffen.
+let kurz = {};
+const texte = lade('daten/kurz.json').catch(() => ({}));
+const { seiten, teile } = await lade('daten/plan.json').catch(fehler => {
+  $('stand').textContent = 'Bauplan nicht verfügbar';
+  $('hinweis').textContent = 'Prüfe deine Internetverbindung und lade die Seite erneut. Dein letzter Schritt bleibt auf diesem Gerät gespeichert.';
+  throw fehler;
+});
 let kurzOffen = '';
-const SCHRITTE = seiten.at(-1).s;
+const SCHRITTE = seiten[seiten.length - 1].s;
 const anfang = new Map();
 seiten.forEach((g, i) => { if (!anfang.has(g.name)) anfang.set(g.name, i); });
-$('abschnitt').innerHTML = Array.from(anfang, ([name, i]) => `<option value="${i}">ab Schritt ${seiten[i].s}: ${name}</option>`).join('');
+$('abschnitt').innerHTML = Array.from(anfang, ([name, i]) => `<option value="${i}">${seiten[i].s} · ${name}</option>`).join('');
 $('regler').max = seiten.length;
 
 const TIPPS = {
@@ -63,6 +73,10 @@ function stueck([id, x, r, w, h, , noppen, pfeil], neu, unten) {
   }
   return s + '</g>';
 }
+// Schon beim ersten losen Stein zeigt der Umriss, wo er später auf der Insel liegt.
+const grundriss = seiten.filter(g => g.name === 'Blaue Grundplatte').flatMap(g => g.items)
+  .map(([, x, r, w, h]) => rechteck(x, 29 - r - h, w, h, 'fill="#dbe3e7"')).join('');
+
 function zeichnePlan(g, unten) {
   const fokus = g.items.filter(p => !gewaehlt || p[0] === gewaehlt);
   let x0 = Math.max(0, Math.floor(Math.min(...fokus.map(p => p[1]))) - 3), x1 = Math.min(98, Math.ceil(Math.max(...fokus.map(p => p[1] + p[3]))) + 3);
@@ -71,12 +85,13 @@ function zeichnePlan(g, unten) {
   const frueher = seiten.slice(0, blatt).flatMap(e => e.items).sort(nachHoehe);
 
   // Kleine Karte: immer das ganze Modell in seinem jetzigen Zustand
-  let karte = '';
+  let karte = g.name === 'Blaue Grundplatte' ? grundriss : '';
   for (const [liste, neu] of [[frueher, false], [g.items, true]]) for (const [id, x, r, w, h] of liste) {
     karte += rechteck(x, unten ? r : 29 - r - h, w, h, `fill="${neu ? '#ee8000' : teile[id][2]}"${neu ? '' : ' opacity=".8"'}`);
   }
   $('karte').innerHTML = karte + rechteck(x0, unten ? r0 : 29 - r1, x1 - x0, r1 - r0, 'fill="none" stroke="#ee8000" stroke-width=".6"');
 
+  if (art === '3d') return;
   if (ganz) { x0 = 0; x1 = 98; r0 = 0; r1 = 29; }
   const y0 = unten ? r0 : 29 - r1, y1 = unten ? r1 : 29 - r0;
   const takt = ganz ? 5 : x1 - x0 > 25 ? 2 : 1, gr = ganz ? 1.21 : takt === 2 ? .71 : .47;
@@ -94,6 +109,7 @@ function zeichnePlan(g, unten) {
 function holeRaum() {
   return raumLaedt ??= (async () => {
     try {
+      $('raumfehler').hidden = true;
       const { baueRaum } = await import('./raum.js');
       raum = await baueRaum($('raum'), seiten, teile);
       $('raummeldung').hidden = true;
@@ -101,7 +117,10 @@ function holeRaum() {
     } catch (fehler) {
       console.error(fehler);
       raumLaedt = null;
-      $('raummeldung').textContent = 'Die 3D-Ansicht lässt sich auf diesem Gerät nicht öffnen. Die Draufsicht funktioniert weiter.';
+      if (art === '3d') {
+        $('raumfehler').hidden = false;
+        wechsle('plan');
+      }
     }
   })();
 }
@@ -110,10 +129,11 @@ function zeige() {
   const g = seiten[blatt], unten = g.name === 'Unterseite', ist3d = art === '3d';
   $('abschnitt').value = anfang.get(g.name);
   $('regler').value = blatt + 1;
-  $('regler').setAttribute('aria-valuetext', `Schritt ${g.s}, ${g.name}`);
   $('zurueck').disabled = blatt === 0;
   $('weiter').disabled = blatt === seiten.length - 1;
-  $('stand').textContent = `Schritt ${g.s}${g.m === 1 ? '' : String.fromCharCode(65 + g.n)} von ${SCHRITTE}\u00a0· Blatt ${blatt + 1} von ${seiten.length}`;
+  const schritt = g.s + (g.m === 1 ? '' : String.fromCharCode(65 + g.n));
+  $('regler').setAttribute('aria-valuetext', `Blatt ${blatt + 1}, Schritt ${schritt}, ${g.name}`);
+  $('stand').innerHTML = `<strong>Schritt ${schritt} von ${SCHRITTE}</strong> <span>Blatt ${blatt + 1} von ${seiten.length}</span>`;
   $('titel').textContent = g.name;
   $('hinweis').textContent = hinweis(g, blatt);
   if (kurzOffen !== g.name) kurzOffen = '';
@@ -123,7 +143,9 @@ function zeige() {
   if ($('kurz').dataset.name !== g.name) { $('kurz').dataset.name = g.name; $('kurz').innerHTML = kurz[g.name] || ''; }
   $('frueher').hidden = !ORTE[g.name];
   if (ORTE[g.name]) $('frueher').href = 'zeitreise.html#' + ORTE[g.name];
-  $('lage').textContent = unten ? 'Unterseite: Hafen oben, Noppen zeigen in die blauen Platten' : 'Hafen unten, Westen (Domäne Bill) links. 1 Kästchen = 1 Noppe';
+  $('lage').textContent = ist3d
+    ? 'Ziehen zum Drehen, mit zwei Fingern oder dem Mausrad zoomen.'
+    : unten ? 'Hafen oben, Noppen zeigen in die blauen Platten.' : 'Hafen unten, Domäne Bill links. 1 Kästchen = 1 Noppe.';
   $('menge').textContent = g.items.length + (g.items.length === 1 ? ' Teil' : ' Teile');
   const n = new Map();
   for (const [id] of g.items) n.set(id, (n.get(id) || 0) + 1);
@@ -141,11 +163,19 @@ function zeige() {
   $('zoom').textContent = ganz ? 'Zum Schritt' : 'Ganze Insel';
   if (ist3d) { if (raum) raum.zeige({ blatt, gewaehlt, ganz, echt, unten }); else holeRaum(); }
 }
+// Beim Blättern oder Auswählen unterhalb der Zeichnung bleibt das Modell sichtbar.
+function zeigeAusschnitt() {
+  const bild = $('ansicht'), { top, bottom } = bild.getBoundingClientRect();
+  if (top < document.querySelector('.baustand').offsetHeight || bottom > document.querySelector('.blaettern').getBoundingClientRect().top)
+    bild.scrollIntoView({ block: 'nearest' });
+}
 function gehe(i) {
+  $('raumfehler').hidden = true;
   blatt = grenze(i); gewaehlt = '';
   merke('blatt', blatt);
   history.replaceState(null, '', '#blatt-' + (blatt + 1));
   zeige();
+  zeigeAusschnitt();
 }
 $('zurueck').onclick = () => gehe(blatt - 1);
 $('weiter').onclick = () => gehe(blatt + 1);
@@ -156,12 +186,14 @@ $('teile').onclick = e => {
   const id = e.target.closest('button')?.dataset.id;
   if (!id) return;
   gewaehlt = gewaehlt === id ? '' : id;
+  if (gewaehlt) ganz = false;
   zeige();
   document.querySelector(`.teil[data-id="${id}"]`)?.focus({ preventScroll: true });
+  if (gewaehlt) zeigeAusschnitt();
 };
 $('zoom').onclick = () => { ganz = !ganz; zeige(); };
 $('farben').onclick = () => { echt = !echt; zeige(); };
-const wechsle = a => { art = a; ganz = a === '3d'; merke('ansicht', a); zeige(); };
+const wechsle = a => { art = a; merke('ansicht', a); zeige(); zeigeAusschnitt(); };
 $('plan').onclick = () => wechsle('plan');
 $('drei').onclick = () => wechsle('3d');
 addEventListener('hashchange', () => { const i = ausAdresse(); if (i !== null && i !== blatt) gehe(i); });
@@ -170,8 +202,14 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') gehe(blatt + 1);
   if (e.key === 'ArrowLeft') gehe(blatt - 1);
 });
-ganz = art === '3d';
 zeige();
+for (const id of ['abschnitt', 'plan', 'drei', 'zoom', 'regler']) $(id).disabled = false;
+texte.then(daten => {
+  kurz = daten;
+  const name = seiten[blatt].name;
+  $('mehr').hidden = !kurz[name];
+  $('kurz').innerHTML = kurz[name] || '';
+});
 
 // --- Bildschirm beim Bauen anlassen (nur wo der Browser es kann)
 if ('wakeLock' in navigator) {

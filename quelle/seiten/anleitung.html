@@ -1,31 +1,53 @@
 <!-- Bauanleitung: Juist in 193 Schritten | Schritt für Schritt zum Juist-Modell, mit Teileliste, Draufsicht und 3D-Ansicht des Modells nach jedem Schritt. -->
 <div class="baustand"><p id="stand" role="status">Anleitung wird geladen …</p><h1 id="titel">Bauanleitung</h1></div>
 <main id="inhalt" class="bau">
-<div class="oben"><input type="range" id="regler" min="1" value="1" aria-label="Blatt der Anleitung">
-<select id="abschnitt" aria-label="Abschnitt wählen"></select><button id="mehr" aria-expanded="false" aria-controls="kurz" hidden>Geschichte</button></div>
-<section id="kurz" class="tafel" aria-label="Geschichte zu diesem Bauabschnitt" hidden></section>
+<div class="oben">
+<div class="kapitel">
+<select id="abschnitt" aria-label="Bauabschnitt wählen" disabled><option>Abschnitt wählen</option></select>
+<button id="mehr" aria-expanded="false" aria-controls="kurz" hidden>Geschichte</button>
+</div>
 <p id="hinweis"></p>
+</div>
+<section id="kurz" class="tafel" aria-label="Geschichte zu diesem Bauabschnitt" hidden></section>
 <div class="flaeche">
-<section class="tafel" aria-label="Modell nach diesem Schritt">
-<div class="leiste"><div class="wahl"><button id="plan" aria-pressed="true">Draufsicht</button><button id="drei" aria-pressed="false">3D</button></div>
-<div class="wahl"><button id="farben" aria-pressed="false" hidden>Echte Farben</button><button id="zoom">Ganze Insel</button></div></div>
+<section class="tafel modell" aria-label="Modell nach diesem Schritt">
+<div class="leiste">
+<div class="wahl" role="group" aria-label="Ansicht">
+<button id="plan" aria-pressed="true" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>Draufsicht</button>
+<button id="drei" aria-pressed="false" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D</button>
+</div>
+<div class="optionen">
+<button id="farben" aria-pressed="false" hidden>Echte Farben</button>
+<button id="zoom" disabled>Ganze Insel</button>
+</div>
+</div>
+<p id="raumfehler" role="alert" hidden>Die 3D-Ansicht ist gerade nicht verfügbar. Du kannst in der Draufsicht weiterbauen.</p>
 <div id="ansicht"><svg id="detail" role="img" aria-label="Lage der neuen Teile von oben"></svg><div id="raum" hidden><p id="raummeldung" role="status">3D-Ansicht wird geladen …</p></div></div>
-<p class="klein"><span class="muster"></span> neue Teile, blass: schon gebaut. <span id="lage"></span></p>
-<svg id="karte" viewBox="-1 -1 100 31" role="img" aria-label="Übersicht: das ganze Modell nach diesem Schritt"></svg>
+<p id="legende" class="klein"><span><span class="muster"></span> Neue Teile</span><span id="lage"></span></p>
 </section>
-<aside class="tafel" aria-label="Teile für diesen Schritt"><div class="leiste"><strong>Diese Teile brauchst du</strong><span id="menge"></span></div>
-<div id="teile"></div><p class="klein">Tippe auf ein Teil, um nur seine Plätze hervorzuheben. Noch einmal tippen zeigt wieder alle.</p></aside>
+<aside aria-label="Übersicht und Teile für diesen Schritt">
+<section class="position" aria-labelledby="positionstitel"><h2 id="positionstitel">Position auf der Insel</h2>
+<svg id="karte" viewBox="-1 -1 100 31" role="img" aria-label="Übersicht über das ganze Modell nach diesem Schritt"></svg></section>
+<section class="stuecke" aria-labelledby="teileliste">
+<div class="leiste"><h2 id="teileliste">Für diesen Schritt</h2><span id="menge"></span></div>
+<p class="klein">Tippe auf ein Teil, um seine Position zu sehen. Tippe erneut für alle Teile.</p>
+<div id="teile"></div></section>
+</aside>
 </div>
 <div class="knoepfe"><button id="wach" aria-pressed="false" hidden>Bildschirm anlassen</button><a class="knopf" href="sortierliste.html">Sortierliste</a><a class="knopf" id="frueher" href="zeitreise.html" hidden>So sah es früher aus</a></div>
 <p id="offline" class="klein" role="status">Wird für den Gebrauch ohne Netz gespeichert …</p>
 <details><summary>Tipps vor dem Start</summary>
 <p>Baue auf einem ebenen Brett von mindestens 80 × 25 cm. Der Hafen zeigt zu dir, die Domäne Bill liegt links. Die Spalten zählen von links, die Reihen von der vordersten Kante der Insel. Der orange Rahmen in der kleinen Karte zeigt, wo du gerade arbeitest. Kreise sind Noppen. Pfeile auf Dachsteinen zeigen bergab.</p>
-<p>Die 193 Schritte verteilen sich auf 220 Blätter. Buchstaben teilen einen Schritt in kleinere Aufgaben. Mit den Pfeiltasten blätterst du, mit dem Menü springst du zu einem Abschnitt.</p>
+<p>Die 193 Schritte verteilen sich auf 220 Blätter. Buchstaben teilen einen Schritt in kleinere Aufgaben. Mit den Pfeiltasten blätterst du, mit dem Menü springst du zum ersten Schritt eines Abschnitts. Der Schieberegler unten führt direkt zu jedem Blatt.</p>
 <p>Baut die Grundplatte gemeinsam. Danach kann eine Person die 431 Teile des Kurhauses sortieren, während andere Fähre, Flughafengebäude, Leuchtturm und Flugzeug getrennt bauen. Am ersten Teil jedes Abschnitts siehst du, wo er auf der Insel sitzt. Setzt die Bauwerke erst auf, wenn die Landschaft fertig ist. Wasserturm und Hotel baut man am besten direkt auf der Insel.</p>
 <p>Für die Unterseite (Schritte 23 und 24) nehmt ihr die beiden blauen Lagen zwischen zwei Bretter und wendet sie gemeinsam um die lange Achse. Die Domäne Bill bleibt links. Danach dreht ihr alles mit den Brettern zurück. Stützt das Modell beim Tragen auf der ganzen Länge.</p>
 <p>Am Computer ist geprüft, dass alle Teile verbunden sind und sich nicht überschneiden. Wie stabil das Modell in der Hand ist, zeigt erst der Aufbau.</p>
 </details>
 </main>
-<div class="blaettern"><button id="zurueck">← Zurück</button><button id="weiter" class="haupt">Weiter →</button></div>
+<div class="blaettern" role="group" aria-label="Blättern">
+<button id="zurueck" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M10 5l-7 7 7 7"/></svg>Zurück</button>
+<input type="range" id="regler" min="1" value="1" aria-label="Blatt der Anleitung" disabled>
+<button id="weiter" class="haupt" disabled>Weiter<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+</div>
 <noscript><p class="text">Die Anleitung braucht JavaScript.</p></noscript>
 <script type="module" src="js/anleitung.js"></script>

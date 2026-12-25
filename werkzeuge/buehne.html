@@ -1,0 +1,21 @@
+<section class="buehne" aria-labelledby="titel">
+  <div class="titelzeile"><h1 id="titel">{titel}</h1><p id="untertitel">{untertitel}</p></div>
+  <div id="meer">
+    {karte}
+    <div id="marken" hidden></div>
+    <div id="werkzeug" hidden>
+      <button id="pins" aria-pressed="false" aria-label="Orte markieren" title="Orte markieren"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Orte</span></button>
+      <div class="zoom">
+        <button id="kleiner" title="Verkleinern" aria-label="Verkleinern"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="groesser" title="Vergrößern" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="reset" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.6 7"/></svg></button>
+      </div>
+      <button id="vollbild" aria-label="Großansicht öffnen" title="Großansicht" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+    <div id="rose" hidden><span>N</span><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21"/><path d="M22 1v4m0 34v4M1 22h4m34 0h4"/><path d="M22 7l5 15H17Z" fill="currentColor"/><path d="M22 37l5-15H17Z"/></svg></div>
+    <div id="hilfe" hidden><svg viewBox="0 0 28 24"><path d="M11 17c-6-.6-10-2.6-10-5s6-5 13-5 13 2 13 5-4 4.5-10 5m3-4-4 4 4 3"/></svg><span>Ziehen zum Drehen · Ort antippen</span></div>
+{startlinks}
+    <div id="wechsel" hidden><button aria-label="Voriger Ort" id="zurueck"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="alle">Ganze Insel</button><button aria-label="Nächster Ort" id="weiter"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+  <p id="meldung" role="status">Wähle einen Ort auf der Insel.</p>
+</section>

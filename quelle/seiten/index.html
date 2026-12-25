@@ -1,16 +1,56 @@
-<!-- Juist als Skyline-Modell | Bauanleitung für ein Modell der Insel Juist aus 1.803 Klemmbausteinen: 193 Schritte mit Draufsicht und 3D-Ansicht. -->
-<main id="inhalt" class="text">
-<h1>Juist als Skyline-Modell</h1>
-<p>Die ganze Insel aus 1.803 Klemmbausteinen: links die Domäne Bill, in der Mitte Kurhaus und Memmertfeuer, rechts Wasserturm und Flugplatz, davor Fähre, Hafen und Seezeichen. Das Modell ist 78 cm breit, 23 cm tief und 12 cm hoch.</p>
-<div class="knoepfe"><a class="knopf haupt" href="anleitung.html">Zur Bauanleitung</a><a class="knopf" href="sortierliste.html">Zur Sortierliste</a></div>
-<figure class="bild"><img src="bilder/modell.png" width="2100" height="840" alt="Computerbild des fertigen Modells von der Hafenseite: Domäne Bill, Hammersee, Kurhaus, Memmertfeuer, Seezeichen, Wasserturm und Flugplatz auf blauer Grundplatte"><figcaption>Das fertige Modell von der Hafenseite (Computerbild)</figcaption></figure>
-<h2>So wird gebaut</h2>
-<ul>
-<li>193 Schritte in 12 Abschnitten. Jeder Schritt zeigt, welche Teile neu dazukommen und wie das ganze Modell danach aussieht.</li>
-<li>Du kannst zwischen Draufsicht und drehbarer 3D-Ansicht wechseln.</li>
-<li>Die Anleitung merkt sich auf deinem Gerät, wo du aufgehört hast.</li>
-</ul>
-<h2>Mehr über Juist</h2>
-<ul><li><a href="sehenswertes.html">Was im Modell steht</a>: die Geschichte der Bauwerke, mit Quellen.</li><li><a href="zeitreise.html">Juist durch die Jahrzehnte</a>: Bilder von 1805 bis heute.</li><li><a href="skyline.html">Skyline-Modelle</a>: woher die Idee kommt.</li></ul>
-<p id="offline" class="klein" role="status">Beim ersten Öffnen wird die Anleitung für den Gebrauch ohne Netz gespeichert.</p>
+<!-- Juist als Skyline-Modell | Erkunde Juist aus 1.803 Klemmbausteinen im Licht der Insel oder baue die Skyline in 193 Schritten selbst. -->
+<main id="inhalt">
+<section class="buehne" aria-labelledby="titel">
+  <div class="titelzeile"><h1 id="titel">Juist als Skyline</h1><p id="untertitel">1.803 Steine · 193 Schritte</p></div>
+  <div id="meer">
+    <div class="modellkarte"><svg viewBox="130 100 1840 590" role="group" aria-label="Modell mit anklickbaren Bauwerken"><image href="bilder/modell.png" width="2100" height="840"/><a href="sehenswertes.html#bill" aria-label="Domäne Bill"><title>Domäne Bill</title><polygon points="315,250 360,165 460,162 508,225 500,280 330,262"/><circle cx="405" cy="215" r="25"/><text x="405" y="215">5</text></a><a href="sehenswertes.html#name" aria-label="Der Name „Juist“"><title>Der Name „Juist“</title><polygon points="545,425 580,362 945,430 905,508 545,425"/><circle cx="735" cy="440" r="25"/><text x="735" y="440">8</text></a><a href="sehenswertes.html#kurhaus" aria-label="Strandhotel Kurhaus"><title>Strandhotel Kurhaus</title><polygon points="775,290 805,225 850,190 862,135 1010,160 1070,140 1145,165 1362,240 1350,390 1100,335 1000,330"/><circle cx="930" cy="235" r="25"/><text x="930" y="235">1</text></a><a href="sehenswertes.html#hafen" aria-label="Fähre und Hafen"><title>Fähre und Hafen</title><polygon points="932,495 955,428 1002,432 985,505"/><circle cx="966" cy="468" r="25"/><text x="966" y="468">7</text></a><a href="sehenswertes.html#memmertfeuer" aria-label="Memmertfeuer"><title>Memmertfeuer</title><polygon points="1070,445 1085,345 1125,345 1130,445"/><circle cx="1102" cy="385" r="25"/><text x="1102" y="385">3</text></a><a href="sehenswertes.html#seezeichen" aria-label="Seezeichen"><title>Seezeichen</title><polygon points="1160,560 1205,500 1245,455 1285,465 1320,560 1270,610 1165,585"/><circle cx="1250" cy="545" r="25"/><text x="1250" y="545">4</text></a><a href="sehenswertes.html#wasserturm" aria-label="Wasserturm"><title>Wasserturm</title><polygon points="1375,365 1395,225 1430,212 1470,230 1485,350 1440,375"/><circle cx="1430" cy="290" r="25"/><text x="1430" y="290">2</text></a><a href="sehenswertes.html#flugplatz" aria-label="Flugplatz"><title>Flugplatz</title><polygon points="1530,480 1585,400 1650,375 1765,440 1835,515 1800,570 1530,505"/><circle cx="1660" cy="470" r="25"/><text x="1660" y="470">6</text></a></svg></div>
+    <div id="marken" hidden></div>
+    <div id="werkzeug" hidden>
+      <button id="pins" aria-pressed="false" aria-label="Orte markieren" title="Orte markieren"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Orte</span></button>
+      <div class="zoom">
+        <button id="kleiner" title="Verkleinern" aria-label="Verkleinern"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="groesser" title="Vergrößern" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="reset" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.6 7"/></svg></button>
+      </div>
+      <button id="vollbild" aria-label="Großansicht öffnen" title="Großansicht" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+    <div id="rose" hidden><span>N</span><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21"/><path d="M22 1v4m0 34v4M1 22h4m34 0h4"/><path d="M22 7l5 15H17Z" fill="currentColor"/><path d="M22 37l5-15H17Z"/></svg></div>
+    <div id="hilfe" hidden><svg viewBox="0 0 28 24"><path d="M11 17c-6-.6-10-2.6-10-5s6-5 13-5 13 2 13 5-4 4.5-10 5m3-4-4 4 4 3"/></svg><span>Ziehen zum Drehen · Ort antippen</span></div>
+<div class="startlinks"><a href="anleitung.html">Zur Bauanleitung <span aria-hidden="true">→</span></a><a href="sehenswertes.html">Insel erkunden</a></div>
+    <div id="wechsel" hidden><button aria-label="Voriger Ort" id="zurueck"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="alle">Ganze Insel</button><button aria-label="Nächster Ort" id="weiter"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+  <p id="meldung" role="status">Wähle einen Ort auf der Insel.</p>
+</section>
+
+<div class="land einstieg">
+  <div class="startzeile">
+    <h2>Juist zum Nachbauen</h2>
+    <p>78 × 23 × 12 cm <span>·</span> 12 Bauabschnitte</p>
+  </div>
+  <nav class="einstiege" aria-label="Bauen und entdecken">
+    <a href="teileliste.html">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 17 23 7l18 9-20 11zM3 17v11l18 10 20-11V16M21 27v11"/><ellipse cx="22" cy="12" rx="3.3" ry="1.9"/><ellipse cx="13" cy="16.5" rx="3.3" ry="1.9"/><ellipse cx="31" cy="16.5" rx="3.3" ry="1.9"/><ellipse cx="22" cy="21" rx="3.3" ry="1.9"/></svg>
+      <div><h3>Teile finden</h3><p>Alle 195 Sorten mit Farbe, Elementnummer und Stückzahl.</p></div>
+    </a>
+    <a href="sortierliste.html">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 8H8v32h28V8h-7M15 6h4a3 3 0 0 1 6 0h4v5H15zM13 20l3 3 5-6m-8 13 3 3 5-6m3-6h7m-7 10h7"/></svg>
+      <div><h3>Steine sortieren</h3><p>Bereite jeden Abschnitt einzeln vor und hake die Teile ab.</p></div>
+    </a>
+    <a href="zeitreise.html">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="m6 31-4-20 29-6 1 5M10 14h31v24H10zM10 32l10-10 8 8 5-5 8 7"/><circle cx="30" cy="20" r="2.5"/></svg>
+      <div><h3>In die Zeitreise</h3><p>Von der Inselkarte bis zur Luftaufnahme. Juist in 47 Bildern.</p></div>
+    </a>
+  </nav>
+  <section class="erzaehlung">
+    <div><h2>Vom Billriff bis zum Flugplatz</h2>
+      <p>Im Westen liegt die Domäne Bill, in der Mitte ragt das Kurhaus über die Dünen. Folge der Fähre zum Hafen oder drehe die Insel, um den Strand von der Nordsee aus zu sehen.</p>
+      <a href="skyline.html">Woher die Idee zur Skyline kommt →</a>
+    </div>
+    <div><h2>Schritt für Schritt</h2>
+      <p>In der Anleitung kannst du zwischen der Draufsicht und dem drehbaren Modell wechseln. Dein letzter Schritt bleibt auf diesem Gerät gespeichert.</p>
+      <p id="offline" class="klein" role="status">Beim ersten Öffnen wird die Anleitung für den Gebrauch ohne Netz gespeichert.</p>
+    </div>
+  </section>
+</div>
 </main>
+<script type="module" src="js/rundgang.js"></script>

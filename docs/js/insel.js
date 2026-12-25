@@ -81,15 +81,15 @@ export async function insel(waehle, ausfall) {
     });
   }
   oberflaeche(modell,gruppen,teile);
-  for (const link of document.querySelectorAll('#auswahl a')) {
-    const id = link.dataset.ort, box = ziele[id];
+  for (const link of document.querySelectorAll('.index .modellkarte svg a, #auswahl a')) {
+    const id = link.dataset.ort || link.getAttribute('href').split('#').pop(), box = ziele[id];
     const punkt = box.getCenter(new T.Vector3());
     punkt.y = box.max.y;
     const marke = document.createElement('a');
-    marke.href = '#' + id;
+    marke.href = link.getAttribute('href');
     marke.dataset.ort = id;
-    marke.setAttribute('aria-label', $(id).querySelector('h2').textContent);
-    marke.textContent = Number(link.querySelector('small').textContent);
+    marke.setAttribute('aria-label', link.getAttribute('aria-label') || $(id).querySelector('h2').textContent);
+    marke.textContent = Number(link.querySelector('small, text').textContent);
     $('marken').append(marke);
     marken.push({marke, punkt});
   }
