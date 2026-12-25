@@ -91,6 +91,8 @@ def rundgang(browser, url):
     p.wait_for_function('document.getElementById("auswahl").scrollLeft > 0')
     print('Mobilansicht, Direktlink, Menü und horizontales Blättern geprüft.')
     p.goto(url+'anleitung.html#blatt-220')
+    p.wait_for_selector('#regler[max="220"]')
+    assert 'Blatt 220' in p.inner_text('#stand')
     p.click('#drei')
     p.wait_for_selector('#raum canvas')
     p.wait_for_selector('#raummeldung', state='hidden')
