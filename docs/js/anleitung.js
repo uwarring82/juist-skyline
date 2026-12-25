@@ -7,12 +7,12 @@ $('abschnitt').innerHTML = Array.from(anfang, ([name, i]) => `<option value="${i
 $('regler').max = seiten.length;
 
 const TIPPS = {
-  'Landschaft': 'Arbeite von den markierten Feldern nach außen. Ein Stein ist so hoch wie drei Platten. Vergleiche die Teileliste, bevor du eine Lage überbaust.',
+  'Landschaft': 'Arbeite von den markierten Feldern nach außen. Ein Stein ist so hoch wie drei Platten. Vergleiche mit der Teileliste, bevor du eine Lage überbaust.',
   'Schriftzug JUIST': 'Schrift und Hintergrund bestehen aus glatten Fliesen. Die Hafenseite zeigt zu dir.',
   'Domäne Bill': 'Baue das Gasthaus und den niedrigeren Seitenflügel. Die Pfeile auf den roten Dachsteinen zeigen bergab.',
   'Flughafengebäude': 'Setze den Kontrollraum auf das Gebäude, dann das rote Leuchtfeuer obendrauf.',
   'Flugzeug': 'Befestige beide Räder auf den freien Noppen der Landebahn. Die breite weiße Platte unter dem Flügel sitzt auf zwei Noppen des Rumpfs.',
-  'Fähre': 'Der rote Teil zeigt zur Insel. Der dunkelblaue Rumpf sitzt direkt rechts neben dem T.',
+  'Fähre': 'Der rote Teil zeigt zur Insel. Der dunkelblaue Rumpf sitzt direkt rechts neben dem T des Schriftzugs JUIST.',
   'Memmertfeuer': 'Der runde Schaft sitzt mittig auf der Platte mit der einzelnen Noppe. Drücke senkrecht und stütze den Schaft mit einem Finger.',
   'Seezeichen': 'Baue zuerst die schwarze Plattform. Achte darauf, dass die weißen Querbalken gerade sitzen. Die mittleren Steine verbinden den hinteren Pfosten mit der Vorderseite.',
   'Wasserturm': 'Beginne auf der Düne. Wechsle bei den Steinen 1 × 3 die Richtung von Lage zu Lage. Der sandgrüne Rand hält die Ecksäulen zusammen.',
@@ -32,7 +32,7 @@ function hinweis(g, i) {
   if (g.name === 'Blaue Grundplatte') return g.items[0][5] === 2
     ? 'Lege die unteren blauen Platten auf ein ebenes Brett. Sie bleiben lose, bis die obere Lage kommt.'
     : 'Drücke diese blauen Platten über die Fugen der unteren Lage. So wird der Abschnitt fest verbunden.';
-  if (g.s === SCHRITTE) return 'Setze die durchsichtige Kuppel auf ihren runden Sockel. Prüfe noch einmal Flugzeug und Laterne. Trage die Insel dann mit beiden Händen unter dem Brett.';
+  if (g.s === SCHRITTE) return 'Setze die durchsichtige Kuppel auf ihren runden Sockel. Prüfe noch einmal Flugzeug und Laterne. Trage die Insel dann auf dem Brett, mit beiden Händen darunter.';
   return TIPPS[g.name];
 }
 

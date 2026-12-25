@@ -1,5 +1,5 @@
 // Aus werkzeuge/sw.vorlage.js erzeugt. Speichert die Seite, damit sie nach dem ersten Laden ohne Netz läuft.
-const VERSION = 'juist-6f47d1de0459';
+const VERSION = 'juist-a1eb67f6b42b';
 const DATEIEN = ["./","anleitung.html","bilder/modell-oben.png","bilder/modell.png","bilder/zeichen.svg","daten/formen.bin","daten/formen.json","daten/juist.ldr","daten/lagen.json","daten/plan.json","daten/sortierliste.csv","daten/teileliste.csv","index.html","js/anleitung.js","js/offline.js","js/raum.js","js/sortierliste.js","projekt.html","sehenswertes.html","skyline.html","sortierliste.html","stil.css","vendor/LICENSE.three","vendor/OrbitControls.js","vendor/three.module.min.js","zeitreise.html"];
 
 self.addEventListener('install', e => e.waitUntil(

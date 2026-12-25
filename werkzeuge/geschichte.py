@@ -6,8 +6,6 @@ BILDER = json.loads((W / 'quelle/bilder.json').read_text())
 
 Q = {  # Quellen, Zugriff 25.12.2026
  'wiki': ('„Juist“, Wikipedia', 'https://de.wikipedia.org/wiki/Juist'),
- 'bahn': ('„Inselbahn Juist“, Wikipedia', 'https://de.wikipedia.org/wiki/Inselbahn_Juist'),
- 'platz': ('„Flugplatz Juist“, Wikipedia', 'https://de.wikipedia.org/wiki/Flugplatz_Juist'),
  'chronik': ('Die Chronik der Insel Juist, Inselmuseum Juist', 'https://inselmuseum-juist.de/chronik/'),
  'hafen': ('Hafen, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/poi/detail/hafen'),
  'feuer': ('Leuchtturm Memmertfeuer, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/poi/detail/leuchtturm-memmertfeuer'),
@@ -22,12 +20,12 @@ Q = {  # Quellen, Zugriff 25.12.2026
  'see': ('Seebrücke mit Seezeichen, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/poi/detail/seebruecke-mit-seezeichen-juist'),
  'adac': ('Seezeichen Juist, ADAC Maps', 'https://maps.adac.de/poi/seezeichen-juist-juist'),
  'umbau': ('Domäne Bill wurde durch Umbau vergrößert, Juist-News, 20.07.2011', 'https://juistnews.de/artikel/2011/7/20/domane-bill-wurde-durch-umbau-vergrosert/'),
+ 'flieger': ('Flugplatz Juist – EDWJ, fliegermagazin', 'https://www.fliegermagazin.de/flugplaetze/flugplatz-juist-edwj/'),
  'bill': ('Ein Ausflugsziel seit Zeiten: die Domäne Bill, juist-meer-und-mehr', 'https://juist-meer-und-mehr.jimdoweb.com/ut-olle-un-niege-tieden/ein-ausflugsziel-seit-zeiten-die-dom%C3%A4ne-bill/'),
  'gleis': ('Geschichte der Juister Inselbahn, juist-meer-und-mehr', 'https://juist-meer-und-mehr.jimdoweb.com/geschichte-der-juister-inselbahn/'),
- 'flieger': ('Flugplatz Juist – EDWJ, fliegermagazin', 'https://www.fliegermagazin.de/flugplaetze/flugplatz-juist-edwj/'),
 }
 NR = {k: i for i, k in enumerate(Q, 1)}
-def q(*ks): return '<sup>' + ', '.join(f'<a href="#q{NR[k]}">{NR[k]}</a>' for k in ks) + '</sup>'
+def q(*ks): return '<sup>' + ', '.join(f'<a href="#q{NR[k]}" aria-label="Quelle {NR[k]}">{NR[k]}</a>' for k in ks) + '</sup>'
 
 # id, Name, Bauschritt-Blatt, Einleitung, Daten, wo sich Quellen widersprechen
 ORTE = [
@@ -56,7 +54,7 @@ ORTE = [
   ('2008', 'Am 9. April wird das Seezeichen montiert, ab 1. Mai ist es zugänglich, am 31. Mai wird der Segelhafen eingeweiht.' + q('see')),
  ], 'Die Höhe wird mit 17' + q('see') + ' oder 16,5 Metern' + q('adac') + ' angegeben, die Länge der Seebrücke mit 335' + q('adac') + ' oder rund 350 Metern' + q('wiki') + '.'),
  ('bill', 'Domäne Bill', 'Domäne Bill', 'Am Westende der Insel liegt das Ausflugslokal Domäne Bill, früher ein Bauernhof.' + q('wiki') + ' Der Name erinnert an ein verschwundenes Dorf.', [
-  ('1715', 'Nach einer Sturmflut trennen sich die Juister und gründen zwei Dörfer: Billdorf und Loogdorf.' + q('chronik')),
+  ('1715', 'Nach einer Sturmflut teilen sich die Juister auf zwei neue Dörfer auf: Billdorf und Loogdorf.' + q('chronik')),
   ('1717', 'Die Weihnachtsflut beschädigt Billdorf schwer. 28 Menschen sterben, das Dorf wird nicht wieder aufgebaut.' + q('chronik')),
   ('1973', 'Ein gepflasterter Fußweg führt nun bis zur Bill.' + q('chronik')),
   ('2006', 'Nach dem Orkan „Britta“ werden die Dünen an der Bill mit rund 200.000 Kubikmetern Sand verstärkt.' + q('wiki')),
@@ -70,11 +68,11 @@ ORTE = [
   ('1991', 'Eine neue Bahn von 700 × 20 Metern wird eingeweiht.' + q('chronik')),
   ('2025', 'Der Linienflug der FLN endet; seit dem 14. Juli fliegt eine andere Gesellschaft.' + q('chronik')),
  ], ''),
- ('hafen', 'Fähre und Hafen', 'Fähre', 'Wer nach Juist will, richtet sich nach der Flut. Der Weg vom Schiff ins Dorf hat sich dabei mehrmals geändert: Pferdewagen im Watt, Steg, Inselbahn, Hafen.', [
+ ('hafen', 'Fähre und Hafen', 'Fähre', 'Wer nach Juist will, richtet sich nach der Flut. Der Weg vom Schiff ins Dorf hat sich mehrmals geändert: Pferdewagen im Watt, Steg, Inselbahn, Hafen.', [
   ('1888', 'Der Dampfer „Ostfriesland“ fährt nach Juist. Die Gäste steigen vor der Insel in kleinere Boote um.' + q('chronik')),
   ('1894', 'Die erste Landungsbrücke wird gebaut.' + q('chronik', 'hafen')),
   ('1898', 'Eine Pferdebahn verbindet Anleger und Dorf.' + q('chronik')),
-  ('1899', 'Statt der Pferde zieht nun eine Lokomotive mit Benzolmotor.' + q('chronik')),
+  ('1899', 'Statt der Pferde zieht nun eine Lokomotive mit Benzolmotor die Wagen.' + q('chronik')),
   ('1947', 'Am 17. März zerstört ein Sturm Brücke und Gleise.' + q('chronik') + ' Im Mai 1949 steht eine neue Brücke.' + q('wiki', 'chronik')),
   ('1982', 'Am 10. März fährt die Inselbahn zum letzten Mal. Die Schiffe legen jetzt im neuen, ortsnahen Hafen an.' + q('chronik')),
   ('2008', 'Der Segelhafen wird eingeweiht.' + q('chronik')),
@@ -94,7 +92,7 @@ LINKS = {
  'wasserturm': [(None, 'Fotos von innen und außen (ohne Jahresangabe)', 'blog')],
  'memmertfeuer': [],
  'bill': [(1900, 'Domäne Bill 1901', 'bill'), (1910, 'Meierei Bill 1911', 'bill'), (1950, 'Domäne Bill 1959', 'bill'), (1960, 'Domäne Bill 1967', 'bill'), (1970, 'Domäne Bill 1970', 'bill'), (1980, 'Stromversorgung zur Bill, um 1985', 'bill')],
- 'hafen': [(1910, 'Inselbahn um 1913', 'gleis'), (1940, 'Inselbahn um 1948', 'gleis'), (1950, 'Ankunft und Kurplatz 1957', 'gleis'), (1960, 'Ankunft neuer Gäste am Bahnhof 1961', 'gleis')],
+ 'hafen': [(1910, 'Inselbahn um 1913', 'gleis'), (1940, 'Inselbahn um 1948', 'gleis'), (1950, 'Arbeit bei der Inselbahn 1957', 'gleis'), (1960, 'Ankunft neuer Gäste am Bahnhof 1961', 'gleis')],
 }
 AB = {'kurhaus': 1890, 'wasserturm': 1920, 'memmertfeuer': 1990, 'seezeichen': 2000, 'bill': 1900, 'flugplatz': 1920, 'hafen': 1890, 'name': 1800}
 
@@ -151,14 +149,14 @@ def zeitleiste(o):
 {karte()}
 {''.join(map(abschnitt, ORTE))}
 <h2>Quellen</h2>
-<p class="klein">Alle Seiten abgerufen am 25. Dezember 2026. Wo Quellen sich widersprechen, nennen wir beide Angaben.</p>
+<p class="klein">Alle Seiten abgerufen am 25. Dezember 2026. Wo Quellen sich widersprechen, nennen wir beide Angaben. Die letzten beiden Seiten gehören zu den Bildverweisen der <a href="zeitreise.html">Zeitreise</a>.</p>
 <ol class="quellen">{quellen}</ol>
 </main>
 ''')
 (W / 'quelle/seiten/zeitreise.html').write_text(f'''<!-- Zeitreise: Juist durch die Jahrzehnte | Bilder von Juist und den Bauwerken des Modells, nach Jahrzehnten geordnet. -->
 <main id="inhalt" class="text">
 <h1>Juist durch die Jahrzehnte</h1>
-<p>Wie sahen die Bauwerke des Modells früher aus? Tippe auf eines und sieh dir die Bilder nach Jahrzehnten an. Hier stehen nur Bilder mit freier Lizenz oder abgelaufenem Urheberrecht. Andere sind verlinkt.</p>
+<p>Wie sahen die Bauwerke des Modells früher aus? Tippe auf eines und sieh dir die Bilder nach Jahrzehnten an. Hier stehen nur Bilder mit freier Lizenz oder abgelaufenem Urheberrecht. Auf andere Bilder verlinken wir nur.</p>
 {karte('Insel und Ort')}
 {''.join(map(zeitleiste, ORTE))}
 </main>
