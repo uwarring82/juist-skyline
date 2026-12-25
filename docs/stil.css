@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+:root{--tinte:#142f48;--grund:#f6f5f0;--karte:#fff;--linie:#d3dadc;--leise:#4c6172;--akzent:#006e72;--see:#12354c;--neu:#ee8000}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--tinte);background:var(--grund);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--akzent)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.015em}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--neu);outline-offset:2px}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:9}
+.kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;padding:4px max(16px,3vw);border-bottom:1px solid var(--linie);background:var(--karte)}
+.kopf .marke{font-weight:750;letter-spacing:.16em;text-decoration:none;color:var(--tinte);padding:12px 0}
+.kopf nav{display:flex;flex-wrap:wrap;gap:0 4px}
+.kopf nav a{padding:12px 10px;text-decoration:none;font-size:16px}
+.kopf nav a[aria-current]{font-weight:700;color:var(--tinte);box-shadow:inset 0 -3px var(--akzent)}
+.text{max-width:1000px;margin:auto;padding:20px max(16px,3vw) 40px}
+.text p,.text li{max-width:70ch}
+.fuss{border-top:1px solid var(--linie);padding:18px max(16px,3vw) 28px;font-size:14px;color:var(--leise)}
+.fuss p{margin:0 0 6px}
+button,select,.knopf{font:inherit;color:inherit;background:var(--karte);border:1px solid #b9c5ca;border-radius:10px;min-height:48px;padding:10px 16px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.knopf{display:inline-block;text-decoration:none}
+.haupt{background:var(--see);color:#fff;border-color:var(--see);font-weight:650}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.bild{background:var(--karte);border:1px solid var(--linie);border-radius:12px;overflow:hidden;margin:18px 0}
+.bild img{display:block;width:100%}
+.bild figcaption{padding:8px 14px;font-size:14px;color:var(--leise)}
+/* Anleitung */
+.bau{max-width:1500px;margin:auto;padding:12px max(12px,2vw) 100px}
+.bau .oben{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px}
+.bau h1{margin:0;font-size:26px}
+#stand{margin:0;color:var(--leise);font-weight:600;font-variant-numeric:tabular-nums}
+#abschnitt{max-width:100%}
+#regler{width:100%;height:36px;margin:4px 0;accent-color:var(--akzent)}
+#hinweis{margin:0 0 10px;min-height:3.1em}
+.flaeche{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.tafel{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:12px;min-width:0}
+.leiste{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.wahl{display:flex}.wahl button{border-radius:0}.wahl button:first-child{border-radius:10px 0 0 10px}.wahl button:last-child{border-radius:0 10px 10px 0;border-left:0}.wahl button[hidden]+button{border-radius:10px;border-left:1px solid #b9c5ca}
+button[aria-pressed=true]{background:#dceeed;border-color:var(--akzent);font-weight:650}
+#ansicht{height:clamp(300px,calc(100vh - 405px),720px);position:relative}
+#detail{display:block;width:100%;height:100%}
+#raum{position:absolute;inset:0;background:#eef1f1;border-radius:8px;overflow:hidden}
+#raum canvas{display:block;touch-action:none}
+#raummeldung{position:absolute;inset:0;display:grid;place-content:center;text-align:center;margin:0;padding:20px;pointer-events:none}
+[hidden]{display:none!important}
+#karte{display:block;width:100%;height:auto;max-height:130px;background:#eef2f4;border-radius:8px;margin-top:8px}
+.klein{font-size:14px;color:var(--leise);margin:6px 0 0}
+.muster{display:inline-block;width:18px;height:13px;border:3px solid var(--neu);border-radius:3px;vertical-align:-1px}
+#teile{display:grid;gap:7px;margin-top:8px}
+.teil{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:54px;padding:7px 10px;line-height:1.25}
+.teil[aria-pressed=true]{background:#fff0d3;border-color:#cf7d0d;font-weight:inherit}
+.teil b{min-width:34px;font-size:19px;font-variant-numeric:tabular-nums}
+.teil i{flex:none;width:26px;height:26px;border-radius:6px;border:1px solid #0004}
+.teil small{color:var(--leise)}
+.blaettern{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;padding:10px max(12px,2vw) calc(10px + env(safe-area-inset-bottom));background:#fffffff2;border-top:1px solid var(--linie)}
+.blaettern button{min-height:56px;flex:1;font-size:18px;font-weight:650}
+.blaettern #weiter{flex:2}
+details{margin:18px 0;border-top:1px solid var(--linie)}summary{cursor:pointer;font-weight:650;padding:14px 0}
+/* Sortierliste */
+.sorte h2{margin:28px 0 4px}
+.sorte ul{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px}
+.sorte label{display:flex;gap:10px;align-items:center;min-height:52px;padding:6px 10px;background:var(--karte);border:1px solid var(--linie);border-radius:10px;cursor:pointer;line-height:1.25}
+.sorte input{width:24px;height:24px;flex:none;accent-color:var(--akzent)}
+.sorte b{min-width:36px;font-variant-numeric:tabular-nums}
+.sorte i{flex:none;width:22px;height:22px;border-radius:5px;border:1px solid #0004}
+.sorte small{color:var(--leise)}
+.sorte label:has(:checked){background:#e6efec}
+@media(max-width:900px){.flaeche{grid-template-columns:1fr}#ansicht{height:calc(100vh - 500px);min-height:270px}#teile{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#hinweis{min-height:0}.bau h1{font-size:22px}}
+@media(max-width:700px){.kopf{padding:0 12px;flex-wrap:nowrap;gap:8px}.kopf nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.kopf nav a{padding:12px 8px}}
+@media print{.kopf nav,.fuss,.knoepfe{display:none}.sorte ul{grid-template-columns:1fr 1fr}}

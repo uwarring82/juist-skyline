@@ -1,0 +1,30 @@
+<!-- Bauanleitung: Juist in 193 Schritten | Schritt für Schritt zum Juist-Modell, mit Teileliste, Draufsicht und 3D-Ansicht des Modells nach jedem Schritt. -->
+<main id="inhalt" class="bau">
+<div class="oben"><div><p id="stand" role="status">Anleitung wird geladen …</p><h1 id="titel">Bauanleitung</h1></div>
+<select id="abschnitt" aria-label="Abschnitt wählen"></select></div>
+<input type="range" id="regler" min="1" value="1" aria-label="Blatt der Anleitung">
+<p id="hinweis"></p>
+<div class="flaeche">
+<section class="tafel" aria-label="Modell nach diesem Schritt">
+<div class="leiste"><div class="wahl"><button id="plan" aria-pressed="true">Draufsicht</button><button id="drei" aria-pressed="false">3D</button></div>
+<div class="wahl"><button id="farben" aria-pressed="false" hidden>Echte Farben</button><button id="zoom">Ganze Insel</button></div></div>
+<div id="ansicht"><svg id="detail" role="img" aria-label="Lage der neuen Teile von oben"></svg><div id="raum" hidden><p id="raummeldung" role="status">3D-Ansicht wird geladen …</p></div></div>
+<p class="klein"><span class="muster"></span> neue Teile, blass: schon gebaut. <span id="lage"></span></p>
+<svg id="karte" viewBox="-1 -1 100 31" role="img" aria-label="Übersicht: das ganze Modell nach diesem Schritt"></svg>
+</section>
+<aside class="tafel" aria-label="Teile für diesen Schritt"><div class="leiste"><strong>Diese Teile brauchst du</strong><span id="menge"></span></div>
+<div id="teile"></div><p class="klein">Tippe auf ein Teil, um nur seine Plätze hervorzuheben. Noch einmal tippen zeigt wieder alle.</p></aside>
+</div>
+<div class="knoepfe"><button id="wach" aria-pressed="false" hidden>Bildschirm anlassen</button><a class="knopf" href="sortierliste.html">Sortierliste</a></div>
+<p id="offline" class="klein" role="status">Wird für den Gebrauch ohne Netz gespeichert …</p>
+<details><summary>Tipps vor dem Start</summary>
+<p>Baue auf einem ebenen Brett von mindestens 80 × 25 cm. Der Hafen zeigt zu dir, die Domäne Bill liegt links. Die Spalten zählen von links, die Reihen von der vorderen Kante des gesamten Umrisses. Der orange Rahmen in der kleinen Karte zeigt, wo du gerade arbeitest. Kreise sind Noppen. Pfeile auf Dachsteinen zeigen bergab.</p>
+<p>Die 193 Schritte verteilen sich auf 220 Blätter. Buchstaben teilen einen Schritt in kleinere Aufgaben. Mit den Pfeiltasten blätterst du, mit dem Menü springst du zu einem Abschnitt.</p>
+<p>Baut die Grundplatte gemeinsam. Danach kann eine Person die 431 Teile des Kurhauses sortieren, während andere Fähre, Flughafengebäude, Leuchtturm und Flugzeug getrennt bauen. Das erste Teil jedes Abschnitts liegt an seinem Platz auf der Insel. Setzt die Bauwerke erst auf, wenn die Landschaft fertig ist. Wasserturm und Hotel baut man am besten direkt auf der Insel.</p>
+<p>Für die Unterseite (Schritte 23 und 24) nehmt ihr die beiden blauen Lagen zwischen zwei Bretter und wendet sie gemeinsam um die lange Achse. Die Domäne Bill bleibt links. Danach dreht ihr alles mit den Brettern zurück. Stützt das Modell beim Tragen auf der ganzen Länge.</p>
+<p>Am Computer ist geprüft, dass alle Teile verbunden sind und sich nicht überschneiden. Wie stabil das Modell in der Hand ist, zeigt erst der Aufbau.</p>
+</details>
+</main>
+<div class="blaettern"><button id="zurueck">← Zurück</button><button id="weiter" class="haupt">Weiter →</button></div>
+<noscript><p class="text">Die Anleitung braucht JavaScript.</p></noscript>
+<script type="module" src="js/anleitung.js"></script>

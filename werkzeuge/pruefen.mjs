@@ -1,0 +1,41 @@
+// Unabhängige Prüfung der veröffentlichten Daten in docs/. Bricht bei jedem Fehler mit Code 1 ab.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+const W = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const lies = f => fs.readFileSync(path.join(W, f), 'utf8');
+let fehler = 0;
+const pruefe = (name, ok, info = '') => { if (!ok) fehler++; console.log((ok ? 'ok     ' : 'FEHLER ') + name + (info !== '' ? ': ' + info : '')); };
+const { seiten, teile } = JSON.parse(lies('docs/daten/plan.json')), quelle = JSON.parse(lies('quelle/plan.json')), lagen = JSON.parse(lies('docs/daten/lagen.json'));
+const ldr = [[]];
+for (const z of lies('docs/daten/juist.ldr').split(/\r?\n/)) { if (z.startsWith('0 STEP')) ldr.push([]); else if (z.startsWith('1 ')) ldr.at(-1).push(z.trim().split(/\s+/)); }
+const alle = seiten.flatMap(g => g.items.map(i => ({ s: g.s, i })));
+pruefe('1803 Teile im Plan', alle.length === 1803, alle.length);
+pruefe('193 Schritte, lückenlos', JSON.stringify([...new Set(seiten.map(g => g.s))]) === JSON.stringify([...Array(193)].map((_, i) => i + 1)));
+pruefe('220 Blätter, 12 Abschnitte', seiten.length === 220 && new Set(seiten.map(g => g.name)).size === 12);
+pruefe('Teile je Blatt wie im Original', seiten.every((g, i) => JSON.stringify(g.items) === JSON.stringify(quelle.pages[i].items) && g.s === quelle.pages[i].s && g.n === quelle.pages[i].n));
+pruefe('193 Schritte und 1803 Teile im LDraw-Modell', ldr.length === 193 && ldr.flat().length === 1803);
+// Teil + Lage beider Datensätze müssen je Schritt als Mengen übereinstimmen
+const a = alle.map(({ s, i }, k) => [s, teile[i[0]][3], ...lagen[k]].join(' ')).sort();
+const b = ldr.flatMap((st, i) => st.map(f => [i + 1, f.slice(14).join(' ').replace('.dat', ''), ...f.slice(2, 14).map(Number)].join(' '))).sort();
+pruefe('3D-Lagen = LDraw-Zeilen, jedes Teil genau einmal', a.length === 1803 && JSON.stringify(a) === JSON.stringify(b));
+pruefe('keine doppelte Lage', new Set(a).size === 1803);
+const zahl = f => lies('docs/daten/' + f).trim().split(/\r?\n/).slice(1).reduce((s, z) => s + Number(z.slice(z.lastIndexOf(';') + 1)), 0);
+pruefe('Sortierliste ergibt 1803', zahl('sortierliste.csv') === 1803);
+pruefe('Teileliste ergibt 1803 in 195 Positionen', zahl('teileliste.csv') === 1803 && Object.keys(teile).length === 195);
+const formen = JSON.parse(lies('docs/daten/formen.json'));
+pruefe('Form für jedes Teil', Object.values(teile).every(t => formen[t[3]]?.[3] > 0));
+const seitenHtml = fs.readdirSync(path.join(W, 'docs')).filter(f => f.endsWith('.html'));
+const MARKE = 'LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.';
+for (const f of seitenHtml) {
+  const t = lies('docs/' + f);
+  pruefe(f + ': deutsch, Markenhinweis', t.includes('<html lang="de">') && t.includes(MARKE));
+  const tot = [...t.matchAll(/(?:href|src)="([^"#:]+?)(?:#[^"]*)?"/g)].map(m => m[1]).filter(z => !fs.existsSync(path.join(W, 'docs', z)));
+  pruefe(f + ': interne Verweise', tot.length === 0, tot.join(', '));
+}
+const sw = lies('docs/sw.js');
+pruefe('Service Worker: Dateien vorhanden', JSON.parse(/DATEIEN = (\[.*\]);/.exec(sw)[1]).every(f => fs.existsSync(path.join(W, 'docs', f))));
+const kopie = ['docs/daten/juist.ldr', 'quelle/juist.ldr'].map(f => crypto.createHash('sha256').update(lies(f)).digest('hex'));
+pruefe('LDraw-Datei = Quelle', kopie[0] === kopie[1]);
+process.exit(fehler ? 1 : 0);

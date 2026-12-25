@@ -1,0 +1,31 @@
+# Juist als Skyline-Modell
+
+Bauanleitung für ein Modell der Insel Juist aus 1.803 Klemmbausteinen: 193 Schritte mit Teilelisten, Draufsicht und
+drehbarer 3D-Ansicht des Modells nach jedem Schritt. Privates, nicht-kommerzielles Fanprojekt.
+
+**Seite:** <https://uwarring82.github.io/juist-skyline/>
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `docs/` | die veröffentlichte Seite (GitHub Pages) |
+| `quelle/` | Bauplan, LDraw-Modell und Seitentexte |
+| `werkzeuge/` | Skripte zum Erzeugen und Prüfen |
+
+```sh
+python3 werkzeuge/seiten.py      # HTML-Seiten
+node werkzeuge/bauen.mjs         # Plan, 3D-Lagen, Listen, Service Worker (immer zuletzt)
+node werkzeuge/pruefen.mjs       # jedes Teil genau einmal, 193 Schritte, Verweise, Markenhinweis
+python3 -m http.server -d docs   # Vorschau
+```
+
+## Lizenzen
+
+- Programmcode: MIT ([LICENSE](LICENSE)). Eigene Texte und Computerbilder: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- Küste: © OpenStreetMap-Mitwirkende, ODbL 1.0. Höhen und Gebäude: © LGLN, dl-de/by-2-0, bearbeitet.
+- `docs/daten/formen.bin`: aus der [LDraw Parts Library](https://www.ldraw.org/) (CC BY 2.0 / CC BY 4.0) umgerechnet.
+- `docs/vendor/`: three.js, MIT ([Lizenztext](docs/vendor/LICENSE.three)).
+- Fremde Bilder behalten ihre eigene Lizenz, die jeweils am Bild steht.
+
+LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.

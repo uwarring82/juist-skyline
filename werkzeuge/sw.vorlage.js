@@ -1,0 +1,25 @@
+// Aus werkzeuge/sw.vorlage.js erzeugt. Speichert die Seite, damit sie nach dem ersten Laden ohne Netz läuft.
+const VERSION = 'juist-__VERSION__';
+const DATEIEN = __DATEIEN__;
+
+self.addEventListener('install', e => e.waitUntil(
+  caches.open(VERSION)
+    .then(c => c.addAll(DATEIEN.map(f => new Request(f, { cache: 'reload' }))))
+    .then(() => self.skipWaiting())));
+
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys()
+    .then(alle => Promise.all(alle.filter(k => k.startsWith('juist-') && k !== VERSION).map(k => caches.delete(k))))
+    .then(() => self.clients.claim())));
+
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  e.respondWith(caches.open(VERSION).then(async c => {
+    const treffer = await c.match(e.request, { ignoreSearch: true });
+    if (treffer) return treffer;
+    const antwort = await fetch(e.request);
+    if (antwort.ok && antwort.status === 200) c.put(e.request, antwort.clone());
+    return antwort;
+  }));
+});

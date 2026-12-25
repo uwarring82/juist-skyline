@@ -1,0 +1,25 @@
+// Aus werkzeuge/sw.vorlage.js erzeugt. Speichert die Seite, damit sie nach dem ersten Laden ohne Netz läuft.
+const VERSION = 'juist-1987d7e5f197';
+const DATEIEN = ["./","anleitung.html","bilder/modell-oben.png","bilder/modell.png","bilder/zeichen.svg","daten/formen.bin","daten/formen.json","daten/juist.ldr","daten/lagen.json","daten/plan.json","daten/sortierliste.csv","daten/teileliste.csv","index.html","js/anleitung.js","js/offline.js","js/raum.js","js/sortierliste.js","projekt.html","sortierliste.html","stil.css","vendor/LICENSE.three","vendor/OrbitControls.js","vendor/three.module.min.js"];
+
+self.addEventListener('install', e => e.waitUntil(
+  caches.open(VERSION)
+    .then(c => c.addAll(DATEIEN.map(f => new Request(f, { cache: 'reload' }))))
+    .then(() => self.skipWaiting())));
+
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys()
+    .then(alle => Promise.all(alle.filter(k => k.startsWith('juist-') && k !== VERSION).map(k => caches.delete(k))))
+    .then(() => self.clients.claim())));
+
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  e.respondWith(caches.open(VERSION).then(async c => {
+    const treffer = await c.match(e.request, { ignoreSearch: true });
+    if (treffer) return treffer;
+    const antwort = await fetch(e.request);
+    if (antwort.ok && antwort.status === 200) c.put(e.request, antwort.clone());
+    return antwort;
+  }));
+});
