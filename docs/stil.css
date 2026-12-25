@@ -68,3 +68,5 @@ details{margin:18px 0;border-top:1px solid var(--linie)}summary{cursor:pointer;f
 @media(max-width:900px){.flaeche{grid-template-columns:1fr}#ansicht{height:calc(100vh - 500px);min-height:270px}#teile{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#hinweis{min-height:0}.bau h1{font-size:22px}}
 @media(max-width:700px){.kopf{padding:0 12px;flex-wrap:nowrap;gap:8px}.kopf nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.kopf nav a{padding:12px 8px}}
 @media print{.kopf nav,.fuss,.knoepfe{display:none}.sorte ul{grid-template-columns:1fr 1fr}}
+.rollen{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,560px);background:var(--karte)}caption{text-align:left;font-size:14px;color:var(--leise);padding:6px 0}th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--linie)}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+sup{line-height:0;font-size:.72em}sup a{padding:4px 2px}.quellen{font-size:15px;overflow-wrap:anywhere}:target{background:#fff0d3}
