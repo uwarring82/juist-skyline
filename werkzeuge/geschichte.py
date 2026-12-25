@@ -1,0 +1,166 @@
+"""Erzeugt quelle/seiten/sehenswertes.html und zeitreise.html. Bildangaben: quelle/bilder.json (von der Commons-API geprüft)."""
+import html, json, pathlib
+W = pathlib.Path(__file__).resolve().parent.parent
+e = html.escape
+BILDER = json.loads((W / 'quelle/bilder.json').read_text())
+
+Q = {  # Quellen, Zugriff 25.12.2026
+ 'wiki': ('„Juist“, Wikipedia', 'https://de.wikipedia.org/wiki/Juist'),
+ 'bahn': ('„Inselbahn Juist“, Wikipedia', 'https://de.wikipedia.org/wiki/Inselbahn_Juist'),
+ 'platz': ('„Flugplatz Juist“, Wikipedia', 'https://de.wikipedia.org/wiki/Flugplatz_Juist'),
+ 'chronik': ('Die Chronik der Insel Juist, Inselmuseum Juist', 'https://inselmuseum-juist.de/chronik/'),
+ 'hafen': ('Hafen, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/poi/detail/hafen'),
+ 'feuer': ('Leuchtturm Memmertfeuer, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/poi/detail/leuchtturm-memmertfeuer'),
+ 'leucht': ('Memmertfeuer, Deutsche Leuchtfeuer', 'https://www.deutsche-leuchtfeuer.de/nordsee/memmertfeuer.html'),
+ 'hotel': ('Geschichte des Hauses, Strandhotel Kurhaus Juist', 'https://www.kurhaus-juist.de/hotel.html'),
+ '125': ('125 Jahre Strandhotel Kurhaus Juist, hotelier.de', 'https://www.hotelier.de/hotellerie/hotelnews/125-jahre-strandhotel-kurhaus-juist'),
+ 'denkmal': ('Strandhotel Kurhaus soll Denkmalschutz-Status verlieren, Juist-News, 23.04.2023', 'https://www.juistnews.de/artikel/2023/4/23/strandhotel-kurhaus-soll-denkmalschutz-status-verlieren/'),
+ 'nwz': ('Gebäude steht nicht mehr unter Denkmalschutz, Nordwest-Zeitung', 'https://www.nwzonline.de/norden/strandhotel-kurhaus-juist-gebaeude-steht-nicht-mehr-unter-denkmalschutz_a_4,1,3852577535.html'),
+ 'turm': ('Wasserturm, Kurverwaltung Juist (englisch)', 'https://www.juist.de/en/the-island/poi/detail/wasserturm-1'),
+ 'blog': ('Der Wasserturm von Juist, juist.de-Blog (Webarchiv)', 'https://web.archive.org/web/20220217173040/https://www.juist.de/blog/wasserturm-juist/'),
+ 'liste': ('Liste der Baudenkmale in Juist, Wikipedia', 'https://de.wikipedia.org/wiki/Liste_der_Baudenkmale_in_Juist'),
+ 'see': ('Seebrücke mit Seezeichen, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/poi/detail/seebruecke-mit-seezeichen-juist'),
+ 'adac': ('Seezeichen Juist, ADAC Maps', 'https://maps.adac.de/poi/seezeichen-juist-juist'),
+ 'umbau': ('Domäne Bill wurde durch Umbau vergrößert, Juist-News, 20.07.2011', 'https://juistnews.de/artikel/2011/7/20/domane-bill-wurde-durch-umbau-vergrosert/'),
+ 'bill': ('Ein Ausflugsziel seit Zeiten: die Domäne Bill, juist-meer-und-mehr', 'https://juist-meer-und-mehr.jimdoweb.com/ut-olle-un-niege-tieden/ein-ausflugsziel-seit-zeiten-die-dom%C3%A4ne-bill/'),
+ 'gleis': ('Geschichte der Juister Inselbahn, juist-meer-und-mehr', 'https://juist-meer-und-mehr.jimdoweb.com/geschichte-der-juister-inselbahn/'),
+ 'flieger': ('Flugplatz Juist – EDWJ, fliegermagazin', 'https://www.fliegermagazin.de/flugplaetze/flugplatz-juist-edwj/'),
+}
+NR = {k: i for i, k in enumerate(Q, 1)}
+def q(*ks): return '<sup>' + ', '.join(f'<a href="#q{NR[k]}">{NR[k]}</a>' for k in ks) + '</sup>'
+
+# id, Name, Bauschritt-Blatt, Einleitung, Daten, wo sich Quellen widersprechen
+ORTE = [
+ ('kurhaus', 'Strandhotel Kurhaus', 'Kurhaus', 'Das „Weiße Schloss am Meer“' + q('chronik') + ' ist das größte Bauwerk im Modell. Seine Glaskuppel ist jünger, als man denkt: Sie kam erst beim Wiederaufbau in den 1990er-Jahren dazu.', [
+  ('1898', 'Eröffnung im Juli, nach rund neun Monaten Bauzeit.' + q('hotel') + ' Architekt war Johann Hermann Schatteburg.' + q('125')),
+  ('1976/77', 'Die alte Kurhalle wird abgerissen, das „Haus des Kurgastes“ entsteht. Das renovierte Kurhaus öffnet 1977 wieder.' + q('chronik')),
+  ('1983', 'Der Hotelbetrieb endet. Der Weiße Saal und die Fassade kommen unter Denkmalschutz.' + q('hotel')),
+  ('1998', 'Wiedereröffnung, 100 Jahre nach dem Bau. Bis auf die äußere Gestalt ist das Haus weitgehend neu errichtet und trägt jetzt eine Glaskuppel.' + q('hotel')),
+  ('2023', 'Das Landesamt für Denkmalpflege kündigt an, das Haus aus der Denkmalliste zu streichen; die Gemeinde widerspricht.' + q('denkmal') + ' Inzwischen steht es nicht mehr unter Schutz.' + q('nwz')),
+ ], 'Für den Beginn des Denkmalschutzes nennt das Hotel 1983' + q('hotel') + ', Wikipedia 1984' + q('wiki') + '. Der Wiederaufbau begann je nach Quelle 1994' + q('wiki') + ' oder 1995' + q('hotel') + '.'),
+ ('wasserturm', 'Wasserturm', 'Wasserturm', 'Der Backsteinturm steht auf einer 22 Meter hohen Düne.' + q('turm') + ' Die Juister nennen ihn „Doornkaatbuddel“, weil er an eine damals bekannte Schnapsflasche erinnert.' + q('blog'), [
+  ('1926', 'Eine Wand des alten Wasserspeichers stürzt ein. Gleichzeitig wollen immer mehr Pensionen fließendes Wasser.' + q('blog')),
+  ('1927/28', 'Der Wasserturm wird gebaut.' + q('wiki')),
+ ], 'Als Baujahr nennen die Quellen 1927' + q('blog') + ', 1928' + q('chronik') + ' oder „um 1930“' + q('liste') + ', für den Behälter 200' + q('blog') + ' oder 250 Kubikmeter' + q('wiki') + '. Die Höhe wird mit 13 Metern angegeben' + q('turm') + '; nach den Geodaten des LGLN, die wir für das Modell ausgewertet haben, sind es bis zur Spitze rund 17 Meter.'),
+ ('memmertfeuer', 'Memmertfeuer', 'Memmertfeuer', 'Ein Leuchtturm mit Vorgeschichte: Die Laterne leuchtete fast fünf Jahrzehnte auf der Nachbarinsel Memmert, bevor sie nach Juist kam.', [
+  ('1939', 'Auf Memmert wird der Leuchtturm gebaut.' + q('leucht')),
+  ('1986', 'Am 14. Juli geht das Feuer dort außer Betrieb.' + q('leucht')),
+  ('1990', 'Im November kommt die Laterne nach Juist.' + q('leucht')),
+  ('1992', 'Heimatverein, Segelklub und die Gesellschaft NO.PO.NI.RE.AG lassen am Hafen einen neuen Turm für sie errichten.' + q('chronik') + ' Am 29. Dezember um 21:40 Uhr wird er eingeweiht.' + q('feuer')),
+  ('2002', 'Im September wird der Turmrest auf Memmert gesprengt.' + q('leucht')),
+  ('2014', 'Nach einer Sanierung leuchtet das Memmertfeuer seit Mai wieder.' + q('leucht')),
+ ], 'Der Takt des Feuers wird meist mit 13 Sekunden angegeben' + q('feuer') + ', in den technischen Daten einer anderen Seite mit 14 Sekunden' + q('leucht') + '.'),
+ ('seezeichen', 'Seezeichen', 'Seezeichen', 'Der weiße Turm in Segelform steht am Ende der Seebrücke. Von seiner Plattform blickt man auf Watt, Ort und Hafen.' + q('see'), [
+  ('2005', 'Die Wahl fällt auf den Entwurf des Büros Droste aus Oldenburg.' + q('chronik')),
+  ('2007', 'Am 7. Mai beginnt der Bau der Seebrücke.' + q('see')),
+  ('2008', 'Am 9. April wird das Seezeichen montiert, ab 1. Mai ist es zugänglich, am 31. Mai wird der Segelhafen eingeweiht.' + q('see')),
+ ], 'Die Höhe wird mit 17' + q('see') + ' oder 16,5 Metern' + q('adac') + ' angegeben, die Länge der Seebrücke mit 335' + q('adac') + ' oder rund 350 Metern' + q('wiki') + '.'),
+ ('bill', 'Domäne Bill', 'Domäne Bill', 'Am Westende der Insel liegt das Ausflugslokal Domäne Bill, früher ein Bauernhof.' + q('wiki') + ' Der Name erinnert an ein verschwundenes Dorf.', [
+  ('1715', 'Nach einer Sturmflut trennen sich die Juister und gründen zwei Dörfer: Billdorf und Loogdorf.' + q('chronik')),
+  ('1717', 'Die Weihnachtsflut beschädigt Billdorf schwer. 28 Menschen sterben, das Dorf wird nicht wieder aufgebaut.' + q('chronik')),
+  ('1973', 'Ein gepflasterter Fußweg führt nun bis zur Bill.' + q('chronik')),
+  ('2006', 'Nach dem Orkan „Britta“ werden die Dünen an der Bill mit rund 200.000 Kubikmetern Sand verstärkt.' + q('wiki')),
+  ('2010/11', 'Im Winter wird das Lokal umgebaut und bekommt rund 50 zusätzliche Plätze.' + q('umbau')),
+ ], 'Seit wann das Haus ein Gasthaus ist, haben wir nicht herausgefunden.'),
+ ('flugplatz', 'Flugplatz', 'Flughafengebäude', 'Am Ostende der Insel landen kleine Flugzeuge. Im Modell stehen dort Tower, Landebahn und ein Inselflieger.', [
+  ('1928/29', 'Im Eiswinter wird Juist aus der Luft versorgt; kleine Flugzeuge landen am Nordstrand.' + q('chronik')),
+  ('1934', 'Der Flugplatz wird eingeweiht.' + q('chronik', 'flieger')),
+  ('1952', 'Nach dem Krieg wird der Platz am 14. Juli wieder zugelassen.' + q('chronik')),
+  ('1973–75', 'Der Platz bekommt eine befestigte Bahn und ein Betriebsgebäude mit Tower.' + q('chronik')),
+  ('1991', 'Eine neue Bahn von 700 × 20 Metern wird eingeweiht.' + q('chronik')),
+  ('2025', 'Der Linienflug der FLN endet; seit dem 14. Juli fliegt eine andere Gesellschaft.' + q('chronik')),
+ ], ''),
+ ('hafen', 'Fähre und Hafen', 'Fähre', 'Wer nach Juist will, richtet sich nach der Flut. Der Weg vom Schiff ins Dorf hat sich dabei mehrmals geändert: Pferdewagen im Watt, Steg, Inselbahn, Hafen.', [
+  ('1888', 'Der Dampfer „Ostfriesland“ fährt nach Juist. Die Gäste steigen vor der Insel in kleinere Boote um.' + q('chronik')),
+  ('1894', 'Die erste Landungsbrücke wird gebaut.' + q('chronik', 'hafen')),
+  ('1898', 'Eine Pferdebahn verbindet Anleger und Dorf.' + q('chronik')),
+  ('1899', 'Statt der Pferde zieht nun eine Lokomotive mit Benzolmotor.' + q('chronik')),
+  ('1947', 'Am 17. März zerstört ein Sturm Brücke und Gleise.' + q('chronik') + ' Im Mai 1949 steht eine neue Brücke.' + q('wiki', 'chronik')),
+  ('1982', 'Am 10. März fährt die Inselbahn zum letzten Mal. Die Schiffe legen jetzt im neuen, ortsnahen Hafen an.' + q('chronik')),
+  ('2008', 'Der Segelhafen wird eingeweiht.' + q('chronik')),
+ ], 'Die erste Brücke war nach der Chronik 800 Meter lang' + q('chronik') + ', nach Wikipedia etwa 300 Meter' + q('wiki') + '. Der Bau des neuen Hafens begann 1979' + q('wiki') + ' oder 1980' + q('chronik', 'hafen') + '.'),
+ ('name', 'Der Name „Juist“', 'Schriftzug JUIST', 'Der Schriftzug vor der Insel zeigt, worum es geht. Woher der Name kommt, ist nicht sicher: Vermutet wird das friesische Wort „güst“ für karg oder unfruchtbar.' + q('wiki'), [
+  ('1398', 'Juist wird zum ersten Mal in einer Urkunde erwähnt.' + q('chronik', 'wiki')),
+  ('1990er', 'Die Insel wirbt mit dem Beinamen „Töwerland“, plattdeutsch für Zauberland.' + q('wiki')),
+ ], ''),
+]
+plan = json.loads((W / 'quelle/plan.json').read_text())['pages']
+EN = {'Kurhaus': 'Kurhaus', 'Wasserturm': 'Wasserturm', 'Memmertfeuer': 'Memmertfeuer', 'Seezeichen': 'Seezeichen', 'Domäne Bill': 'Domäne Bill', 'Flughafengebäude': 'Terminal', 'Fähre': 'Ferry', 'Schriftzug JUIST': 'JUIST'}
+blatt = lambda a: next(i for i, g in enumerate(plan, 1) if g['name'] == EN[a])
+
+# Nicht freie Bilder: nur Verweise. Jahrzehnt, Beschriftung, Quelle
+LINKS = {
+ 'kurhaus': [(None, 'Historische Ansichten des Hauses (ohne Jahresangabe)', 'hotel')],
+ 'wasserturm': [(None, 'Fotos von innen und außen (ohne Jahresangabe)', 'blog')],
+ 'memmertfeuer': [],
+ 'bill': [(1900, 'Domäne Bill 1901', 'bill'), (1910, 'Meierei Bill 1911', 'bill'), (1950, 'Domäne Bill 1959', 'bill'), (1960, 'Domäne Bill 1967', 'bill'), (1970, 'Domäne Bill 1970', 'bill'), (1980, 'Stromversorgung zur Bill, um 1985', 'bill')],
+ 'hafen': [(1910, 'Inselbahn um 1913', 'gleis'), (1940, 'Inselbahn um 1948', 'gleis'), (1950, 'Ankunft und Kurplatz 1957', 'gleis'), (1960, 'Ankunft neuer Gäste am Bahnhof 1961', 'gleis')],
+}
+AB = {'kurhaus': 1890, 'wasserturm': 1920, 'memmertfeuer': 1990, 'seezeichen': 2000, 'bill': 1900, 'flugplatz': 1920, 'hafen': 1890, 'name': 1800}
+
+quellen = ''.join(f'<li id="q{NR[k]}"><a href="{e(u)}">{e(t)}</a></li>' for k, (t, u) in Q.items())
+FL = {  # Klickflächen auf bilder/modell.png (2100 × 840)
+ 'bill': ('315,250 360,165 460,162 508,225 500,280 330,262', 405, 215), 'name': ('545,425 580,362 945,430 905,508 545,425', 735, 440),
+ 'kurhaus': ('775,290 805,225 850,190 862,135 1010,160 1070,140 1145,165 1362,240 1350,390 1100,335 1000,330', 930, 235),
+ 'hafen': ('932,495 955,428 1002,432 985,505', 966, 468), 'memmertfeuer': ('1070,445 1085,345 1125,345 1130,445', 1102, 385),
+ 'seezeichen': ('1160,560 1205,500 1245,455 1285,465 1320,560 1270,610 1165,585', 1250, 545),
+ 'wasserturm': ('1375,365 1395,225 1430,212 1470,230 1485,350 1440,375', 1430, 290), 'flugplatz': ('1530,480 1585,400 1650,375 1765,440 1835,515 1800,570 1530,505', 1660, 470)}
+NAMEN = {o[0]: o[1] for o in ORTE}; nummer = {o[0]: i for i, o in enumerate(ORTE, 1)}
+def karte(ort='Der Name „Juist“'):
+    ziel, name = '', {**NAMEN, 'name': ort}
+    fl = ''.join(f'<a href="{ziel}#{k}" aria-label="{e(name[k])}"><title>{e(name[k])}</title><polygon points="{p}"/><circle cx="{x}" cy="{y}" r="25"/><text x="{x}" y="{y}">{nummer[k]}</text></a>' for k, (p, x, y) in FL.items())
+    li = ''.join(f'<li><a href="{ziel}#{o[0]}"><b>{i}</b>{e(name[o[0]])}</a></li>' for i, o in enumerate(ORTE, 1))
+    return f'<div class="modellkarte"><svg viewBox="130 100 1840 590" role="group" aria-label="Modell mit anklickbaren Bauwerken"><image href="bilder/modell.png" width="2100" height="840"/>{fl}</svg><ol>{li}</ol></div>'
+
+def bild(b):
+    u = 'Urheber unbekannt' if b['urheber'] is None else e(b['urheber'])
+    lz = f'<a href="{e(b["lizenz_url"])}">{e(b["lizenz"])}</a>' if b['lizenz_url'] else e(b['lizenz'])
+    return (f'<figure class="foto"><a href="{e(b["seite"])}"><img loading="lazy" src="bilder/historisch/{b["datei"]}" width="{b["b"]}" height="{b["h"]}" alt="{e(b["alt"])}"></a>'
+            f'<figcaption><strong>{e(b["jahr"])}</strong> {e(b["text"])}<small>„{e(b["titel"])}“, {u}, {lz}, <a href="{e(b["seite"])}">Wikimedia Commons</a>, verkleinert</small></figcaption></figure>')
+
+def abschnitt(o):
+    k, n, bau, intro, daten, streit = o
+    dl = ''.join(f'<dt>{e(j)}</dt><dd>{t}</dd>' for j, t in daten)
+    b = next((b for b in reversed(BILDER) if b['ort'] == k), None)
+    return (f'<section id="{k}" class="ort"><h2>{e(n)}</h2><p>{intro}</p><dl class="daten">{dl}</dl>' + (f'<p class="klein"><strong>Offen:</strong> {streit}</p>' if streit else '') +
+            f'<div class="knoepfe"><a class="knopf" href="zeitreise.html#{k}">Bilder aus den Jahrzehnten</a><a class="knopf" href="anleitung.html#blatt-{blatt(bau)}">Im Modell bauen</a></div></section>')
+
+def zeitleiste(o):
+    k, n = o[:2]
+    zeilen, leer = '', []
+    def spuele():
+        nonlocal leer
+        r = ''
+        if leer: r = f'<div class="jahrzehnt leer"><h3>{leer[0]}er' + (f' bis {leer[-1]}er' if len(leer) > 1 else '') + '</h3><p>Noch kein freies oder verlinkbares Bild gefunden.</p></div>'
+        leer = []
+        return r
+    for d in range(AB[k], 2030, 10):
+        bs = [b for b in BILDER if b['ort'] == k and b['jahrzehnt'] == d]; ls = [l for l in LINKS.get(k, []) if l[0] == d]
+        if not bs and not ls: leer.append(d); continue
+        zeilen += spuele() + f'<div class="jahrzehnt"><h3>{d}er</h3><div class="fotos">' + ''.join(map(bild, bs)) + ''.join(f'<p class="verweis"><a href="{e(Q[s][1])}">{e(t)}</a><small>Nicht frei lizenziert, daher nur als Link: {e(Q[s][0])}</small></p>' for _, t, s in ls) + '</div></div>'
+    zeilen += spuele()
+    rest = [l for l in LINKS.get(k, []) if l[0] is None]
+    if rest: zeilen += '<p class="klein">Außerdem: ' + ', '.join(f'<a href="{e(Q[s][1])}">{e(t)}</a>' for _, t, s in rest) + '.</p>'
+    titel = 'Insel und Ort' if k == 'name' else n
+    return f'<section id="{k}" class="ort"><h2>{e(titel)}</h2><p><a href="sehenswertes.html#{k}">Geschichte und Quellen</a></p>{zeilen}</section>'
+
+(W / 'quelle/seiten/sehenswertes.html').write_text(f'''<!-- Sehenswertes im Juist-Modell | Geschichte der Bauwerke und Orte im Juist-Modell, mit Jahreszahlen und Quellen. -->
+<main id="inhalt" class="text">
+<h1>Was im Modell steht</h1>
+<p>Tippe im Bild auf ein Bauwerk oder wähle es aus der Liste.</p>
+{karte()}
+{''.join(map(abschnitt, ORTE))}
+<h2>Quellen</h2>
+<p class="klein">Alle Seiten abgerufen am 25. Dezember 2026. Wo Quellen sich widersprechen, nennen wir beide Angaben.</p>
+<ol class="quellen">{quellen}</ol>
+</main>
+''')
+(W / 'quelle/seiten/zeitreise.html').write_text(f'''<!-- Zeitreise: Juist durch die Jahrzehnte | Bilder von Juist und den Bauwerken des Modells, nach Jahrzehnten geordnet. -->
+<main id="inhalt" class="text">
+<h1>Juist durch die Jahrzehnte</h1>
+<p>Wie sahen die Bauwerke des Modells früher aus? Tippe auf eines und sieh dir die Bilder nach Jahrzehnten an. Hier stehen nur Bilder mit freier Lizenz oder abgelaufenem Urheberrecht. Andere sind verlinkt.</p>
+{karte('Insel und Ort')}
+{''.join(map(zeitleiste, ORTE))}
+</main>
+''')
+print(len(BILDER), 'Bilder,', len(Q), 'Quellen')

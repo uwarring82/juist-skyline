@@ -14,6 +14,7 @@ drehbarer 3D-Ansicht des Modells nach jedem Schritt. Privates, nicht-kommerziell
 | `werkzeuge/` | Skripte zum Erzeugen und Prüfen |
 
 ```sh
+python3 werkzeuge/geschichte.py  # Sehenswertes und Zeitreise aus quelle/bilder.json
 python3 werkzeuge/seiten.py      # HTML-Seiten
 node werkzeuge/bauen.mjs         # Plan, 3D-Lagen, Listen, Service Worker (immer zuletzt)
 node werkzeuge/pruefen.mjs       # jedes Teil genau einmal, 193 Schritte, Verweise, Markenhinweis

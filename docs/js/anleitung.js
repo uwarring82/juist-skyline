@@ -18,6 +18,10 @@ const TIPPS = {
   'Wasserturm': 'Beginne auf der Düne. Wechsle bei den Steinen 1 × 3 die Richtung von Lage zu Lage. Der sandgrüne Rand hält die Ecksäulen zusammen.',
   'Kurhaus': 'Baue direkt auf der Promenade. Prüfe Farbe und Höhe jedes Fensterbands, bevor du die nächste Lage aufsetzt.',
 };
+const ORTE = {
+  'Schriftzug JUIST': 'name', 'Domäne Bill': 'bill', 'Flughafengebäude': 'flugplatz', 'Flugzeug': 'flugplatz', 'Fähre': 'hafen',
+  'Memmertfeuer': 'memmertfeuer', 'Seezeichen': 'seezeichen', 'Wasserturm': 'wasserturm', 'Kurhaus': 'kurhaus',
+};
 function hinweis(g, i) {
   if (g.roof) return g.n === 0
     ? 'Lege diese untere Platte beiseite. Sie hängt an den nächsten Teilen. Mit „Weiter“ siehst du, wie sie verbunden wird.'
@@ -109,6 +113,8 @@ function zeige() {
   $('stand').textContent = `Schritt ${g.s}${g.m === 1 ? '' : String.fromCharCode(65 + g.n)} von ${SCHRITTE} · Blatt ${blatt + 1} von ${seiten.length}`;
   $('titel').textContent = g.name;
   $('hinweis').textContent = hinweis(g, blatt);
+  $('frueher').hidden = !ORTE[g.name];
+  if (ORTE[g.name]) $('frueher').href = 'zeitreise.html#' + ORTE[g.name];
   $('lage').textContent = unten ? 'Unterseite: Hafen oben, Noppen zeigen in die blauen Platten' : 'Hafen unten, Westen (Domäne Bill) links. 1 Kästchen = 1 Noppe';
   $('menge').textContent = g.items.length + (g.items.length === 1 ? ' Teil' : ' Teile');
   const n = new Map();
