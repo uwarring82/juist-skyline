@@ -34,6 +34,7 @@ for (const f of seitenHtml) {
   const tot = [...t.matchAll(/(?:href|src)="([^"#:]+?)(?:#[^"]*)?"/g)].map(m => m[1]).filter(z => !fs.existsSync(path.join(W, 'docs', z)));
   pruefe(f + ': interne Verweise', tot.length === 0, tot.join(', '));
 }
+pruefe('Bauabschnitt steht in der festen Kopfzeile', /<div class="baustand">.*<h1 id="titel">.*<\/div>\n<main/.test(lies('docs/anleitung.html')) && /\.baustand\{position:sticky;top:0/.test(lies('docs/stil.css')));
 const sw = lies('docs/sw.js');
 pruefe('Service Worker: Dateien vorhanden', JSON.parse(/DATEIEN = (\[.*\]);/.exec(sw)[1]).every(f => fs.existsSync(path.join(W, 'docs', f))));
 const kopie = ['docs/daten/juist.ldr', 'quelle/juist.ldr'].map(f => crypto.createHash('sha256').update(lies(f)).digest('hex'));

@@ -110,7 +110,7 @@ function zeige() {
   $('regler').setAttribute('aria-valuetext', `Schritt ${g.s}, ${g.name}`);
   $('zurueck').disabled = blatt === 0;
   $('weiter').disabled = blatt === seiten.length - 1;
-  $('stand').textContent = `Schritt ${g.s}${g.m === 1 ? '' : String.fromCharCode(65 + g.n)} von ${SCHRITTE} · Blatt ${blatt + 1} von ${seiten.length}`;
+  $('stand').textContent = `Schritt ${g.s}${g.m === 1 ? '' : String.fromCharCode(65 + g.n)} von ${SCHRITTE}\u00a0· Blatt ${blatt + 1} von ${seiten.length}`;
   $('titel').textContent = g.name;
   $('hinweis').textContent = hinweis(g, blatt);
   $('frueher').hidden = !ORTE[g.name];
