@@ -1,5 +1,8 @@
 const $ = id => document.getElementById(id);
 const { seiten, teile } = await (await fetch('daten/plan.json')).json();
+// Kurztexte sind Beiwerk: fehlen sie, läuft die Anleitung trotzdem
+const kurz = await fetch('daten/kurz.json').then(a => a.json()).catch(() => ({}));
+let kurzOffen = '';
 const SCHRITTE = seiten.at(-1).s;
 const anfang = new Map();
 seiten.forEach((g, i) => { if (!anfang.has(g.name)) anfang.set(g.name, i); });
@@ -113,6 +116,11 @@ function zeige() {
   $('stand').textContent = `Schritt ${g.s}${g.m === 1 ? '' : String.fromCharCode(65 + g.n)} von ${SCHRITTE}\u00a0· Blatt ${blatt + 1} von ${seiten.length}`;
   $('titel').textContent = g.name;
   $('hinweis').textContent = hinweis(g, blatt);
+  if (kurzOffen !== g.name) kurzOffen = '';
+  $('mehr').hidden = !kurz[g.name];
+  $('mehr').setAttribute('aria-expanded', !!kurzOffen);
+  $('kurz').hidden = !kurzOffen;
+  if ($('kurz').dataset.name !== g.name) { $('kurz').dataset.name = g.name; $('kurz').innerHTML = kurz[g.name] || ''; }
   $('frueher').hidden = !ORTE[g.name];
   if (ORTE[g.name]) $('frueher').href = 'zeitreise.html#' + ORTE[g.name];
   $('lage').textContent = unten ? 'Unterseite: Hafen oben, Noppen zeigen in die blauen Platten' : 'Hafen unten, Westen (Domäne Bill) links. 1 Kästchen = 1 Noppe';
@@ -143,6 +151,7 @@ $('zurueck').onclick = () => gehe(blatt - 1);
 $('weiter').onclick = () => gehe(blatt + 1);
 $('regler').oninput = e => gehe(+e.target.value - 1);
 $('abschnitt').onchange = e => gehe(+e.target.value);
+$('mehr').onclick = () => { kurzOffen = kurzOffen ? '' : seiten[blatt].name; zeige(); };
 $('teile').onclick = e => {
   const id = e.target.closest('button')?.dataset.id;
   if (!id) return;

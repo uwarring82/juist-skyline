@@ -2,7 +2,8 @@
 <div class="baustand"><p id="stand" role="status">Anleitung wird geladen …</p><h1 id="titel">Bauanleitung</h1></div>
 <main id="inhalt" class="bau">
 <div class="oben"><input type="range" id="regler" min="1" value="1" aria-label="Blatt der Anleitung">
-<select id="abschnitt" aria-label="Abschnitt wählen"></select></div>
+<select id="abschnitt" aria-label="Abschnitt wählen"></select><button id="mehr" aria-expanded="false" aria-controls="kurz" hidden>Geschichte</button></div>
+<section id="kurz" class="tafel" aria-label="Geschichte zu diesem Bauabschnitt" hidden></section>
 <p id="hinweis"></p>
 <div class="flaeche">
 <section class="tafel" aria-label="Modell nach diesem Schritt">

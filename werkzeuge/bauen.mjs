@@ -112,6 +112,16 @@ const gesamt = new Map();
 for (const g of seiten) for (const [id] of g.items) gesamt.set(id, (gesamt.get(id) || 0) + 1);
 schreib('daten/teileliste.csv', csv([['Elementnummer', 'Teil', 'Farbe', 'Bezeichnung', 'Anzahl'], ...[...gesamt].sort(ordnung).map(([id, n]) => [id, teile[id][3], teile[id][1], teile[id][0], n])]));
 
+// --- Seite teileliste.html: eine Zeile je Element, data-n = Anzahl je Bauabschnitt
+const h = t => String(t).replace(/[&<>"]/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[z]);
+const namen = [...jeAbschnitt.keys()];
+const zeilen = [...gesamt].sort(ordnung).map(([id, n]) => {
+  const [name, farbe, hex, nr] = teile[id], je = namen.map(a => jeAbschnitt.get(a).n.get(id) || 0).join(' ');
+  return `<tr data-n="${je}"><td><span>${n}</span>×</td><td><i style="background:${hex}"></i>${h(name)}<small>${h(farbe)} · Teil ${nr} · Element ${id}</small></td><td><a href="https://www.lego.com/de-de/pick-and-build/pick-a-brick?query=${id}" target="_blank" rel="noopener noreferrer" aria-label="Element ${id} bei Pick a Brick suchen, neuer Tab">Suchen</a></td></tr>`;
+}).join('\n');
+const seite = path.join(docs, 'teileliste.html');
+fs.writeFileSync(seite, fs.readFileSync(seite, 'utf8').replace('<!--ABSCHNITTE-->', () => namen.map((a, k) => `<option value="${k}">${h(a)}</option>`).join('')).replace('<!--ZEILEN-->', () => zeilen));
+
 // --- Teileformen: Eckpunkte in 1/100 LDraw-Einheit, Dreiecke indiziert
 const i = process.argv.indexOf('--bibliothek');
 if (i > 0) {

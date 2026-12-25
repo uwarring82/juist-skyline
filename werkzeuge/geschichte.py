@@ -21,6 +21,9 @@ Q = {  # Quellen, Zugriff 25.12.2026
  'adac': ('Seezeichen Juist, ADAC Maps', 'https://maps.adac.de/poi/seezeichen-juist-juist'),
  'umbau': ('Domäne Bill wurde durch Umbau vergrößert, Juist-News, 20.07.2011', 'https://juistnews.de/artikel/2011/7/20/domane-bill-wurde-durch-umbau-vergrosert/'),
  'flieger': ('Flugplatz Juist – EDWJ, fliegermagazin', 'https://www.fliegermagazin.de/flugplaetze/flugplatz-juist-edwj/'),
+ 'insel': ('Die Insel Juist, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/die-insel-juist'),
+ 'hammer': ('Hammersee, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/poi/detail/hammersee'),
+ 'lokal': ('Domäne Bill, Kurverwaltung Juist', 'https://www.juist.de/auf-der-insel/poi/detail/domaene-bill'),
  'bill': ('Ein Ausflugsziel seit Zeiten: die Domäne Bill, juist-meer-und-mehr', 'https://juist-meer-und-mehr.jimdoweb.com/ut-olle-un-niege-tieden/ein-ausflugsziel-seit-zeiten-die-dom%C3%A4ne-bill/'),
  'gleis': ('Geschichte der Juister Inselbahn, juist-meer-und-mehr', 'https://juist-meer-und-mehr.jimdoweb.com/geschichte-der-juister-inselbahn/'),
 }
@@ -53,7 +56,7 @@ ORTE = [
   ('2007', 'Am 7. Mai beginnt der Bau der Seebrücke.' + q('see')),
   ('2008', 'Am 9. April wird das Seezeichen montiert, ab 1. Mai ist es zugänglich, am 31. Mai wird der Segelhafen eingeweiht.' + q('see')),
  ], 'Die Höhe wird mit 17' + q('see') + ' oder 16,5 Metern' + q('adac') + ' angegeben, die Länge der Seebrücke mit 335' + q('adac') + ' oder rund 350 Metern' + q('wiki') + '.'),
- ('bill', 'Domäne Bill', 'Domäne Bill', 'Am Westende der Insel liegt das Ausflugslokal Domäne Bill, früher ein Bauernhof.' + q('wiki') + ' Der Name erinnert an ein verschwundenes Dorf.', [
+ ('bill', 'Domäne Bill', 'Domäne Bill', 'Am Westende der Insel liegt das Ausflugslokal Domäne Bill,' + q('lokal') + ' früher ein Bauernhof.' + q('wiki') + ' Der Name erinnert an ein verschwundenes Dorf.', [
   ('1715', 'Nach einer Sturmflut teilen sich die Juister auf zwei neue Dörfer auf: Billdorf und Loogdorf.' + q('chronik')),
   ('1717', 'Die Weihnachtsflut beschädigt Billdorf schwer. 28 Menschen sterben, das Dorf wird nicht wieder aufgebaut.' + q('chronik')),
   ('1973', 'Ein gepflasterter Fußweg führt nun bis zur Bill.' + q('chronik')),
@@ -77,11 +80,63 @@ ORTE = [
   ('1982', 'Am 10. März fährt die Inselbahn zum letzten Mal. Die Schiffe legen jetzt im neuen, ortsnahen Hafen an.' + q('chronik')),
   ('2008', 'Der Segelhafen wird eingeweiht.' + q('chronik')),
  ], 'Die erste Brücke war nach der Chronik 800 Meter lang' + q('chronik') + ', nach Wikipedia etwa 300 Meter' + q('wiki') + '. Der Bau des neuen Hafens begann 1979' + q('wiki') + ' oder 1980' + q('chronik', 'hafen') + '.'),
- ('name', 'Der Name „Juist“', 'Schriftzug JUIST', 'Der Schriftzug vor der Insel zeigt, worum es geht. Woher der Name kommt, ist nicht sicher: Vermutet wird das friesische Wort „güst“ für karg oder unfruchtbar.' + q('wiki'), [
-  ('1398', 'Juist wird zum ersten Mal in einer Urkunde erwähnt.' + q('chronik', 'wiki')),
+ ('name', 'Der Name „Juist“', 'Schriftzug JUIST', 'Der Schriftzug vor der Insel zeigt, worum es geht. Woher der Name kommt, ist nicht sicher: Vermutet wird das friesische Wort „güst“ für karg oder unfruchtbar.' + q('insel', 'wiki'), [
+  ('1398', 'Juist wird zum ersten Mal in einer Urkunde erwähnt.' + q('insel', 'chronik')),
+  ('1651', 'Die Petriflut teilt die Insel in zwei Teile.' + q('hammer', 'chronik')),
+  ('1928–32', 'Ein Deich verbindet die Inselteile wieder. Während des Baus bricht eine Sturmflut durch, und der Hammersee entsteht.' + q('hammer', 'chronik')),
   ('1990er', 'Die Insel wirbt mit dem Beinamen „Töwerland“, plattdeutsch für Zauberland.' + q('wiki')),
  ], ''),
 ]
+# Kurztexte in der Anleitung: Bauabschnitt -> (Ort, Überschrift, [(Satz, Quellen)]). Jeder Satz wurde am 25.12.2026 an den genannten Seiten geprüft.
+KURZQ = {'chronik': 'Inselmuseum', 'hafen': 'Kurverwaltung', 'feuer': 'Kurverwaltung', 'see': 'Kurverwaltung', 'turm': 'Kurverwaltung', 'insel': 'Kurverwaltung', 'hammer': 'Kurverwaltung', 'lokal': 'Kurverwaltung',
+         'leucht': 'Deutsche Leuchtfeuer', 'hotel': 'Strandhotel Kurhaus', 'blog': 'juist.de-Blog', 'umbau': 'Juist-News', 'flieger': 'fliegermagazin'}
+KURZ = {
+ 'Landschaft': ('name', 'Eine Insel, einmal geteilt', [
+  ('1651 riss die Petriflut Juist in zwei Teile.', ['hammer', 'chronik']),
+  ('Von 1928 bis 1932 entstand dort ein Deich. Während des Baus brach eine Sturmflut durch, und zurück blieb der Hammersee.', ['chronik', 'hammer']),
+  ('Er ist heute der größte Süßwassersee der Ostfriesischen Inseln.', ['hammer'])]),
+ 'Schriftzug JUIST': ('name', 'Der Name „Juist“', [
+  ('1398 wurde die Insel zum ersten Mal in einer Urkunde erwähnt.', ['insel', 'chronik']),
+  ('Der Name wird auf das ostfriesische Wort „güst“ zurückgeführt. Es bedeutet karg oder unfruchtbar.', ['insel'])]),
+ 'Domäne Bill': ('bill', 'Domäne Bill', [
+  ('Das Ausflugslokal am Westende der Insel ist für seinen Rosinenstuten bekannt.', ['lokal']),
+  ('Billdorf, eines der beiden früheren Inseldörfer, wurde 1717 von der Weihnachtsflut schwer beschädigt und nicht wieder aufgebaut.', ['chronik']),
+  ('Im Winter 2010/11 wurde das Lokal umgebaut und bekam rund 50 Plätze mehr.', ['umbau'])]),
+ 'Flughafengebäude': ('flugplatz', 'Der Flugplatz', [
+  ('1934 wurde der Flugplatz eingeweiht.', ['chronik', 'flieger']),
+  ('Seit 1973 hat er eine befestigte Start- und Landebahn.', ['chronik', 'flieger']),
+  ('Das Betriebsgebäude mit Tower wurde 1974 und 1975 in zwei Abschnitten gebaut.', ['chronik'])]),
+ 'Flugzeug': ('flugplatz', 'Fliegen nach Juist', [
+  ('Im strengen Winter 1928/29 wurde die Insel aus der Luft versorgt. Kleine Flugzeuge landeten am Nordstrand.', ['chronik']),
+  ('Ab 1970 flog die Frisia-Luftverkehr zwischen Norddeich und Juist. Zum 1. März 2025 stellte sie den Betrieb ein, seit dem 14. Juli 2025 fliegt eine andere Gesellschaft.', ['chronik'])]),
+ 'Fähre': ('hafen', 'Fähre und Hafen', [
+  ('Schon seit 1888 fuhr der Dampfer „Ostfriesland“ nach Juist.', ['chronik']),
+  ('Eine Landungsbrücke gab es erst 1894, ab 1898 fuhr eine Pferdebahn.', ['chronik', 'hafen']),
+  ('Am 10. März 1982 fuhr die Inselbahn zum letzten Mal, und die Schiffe legten nun im neuen Hafen an.', ['chronik', 'hafen'])]),
+ 'Memmertfeuer': ('memmertfeuer', 'Das Memmertfeuer', [
+  ('Die Laterne leuchtete bis 1986 auf der Nachbarinsel Memmert.', ['leucht', 'feuer']),
+  ('Am 29. Dezember 1992 wurde der neue Turm am Juister Hafen eingeweiht.', ['leucht', 'feuer']),
+  ('Der Schifffahrt darf das Feuer nicht dienen. Sein Licht ist deshalb nur in Längsrichtung der Insel zu sehen.', ['feuer', 'leucht'])]),
+ 'Seezeichen': ('seezeichen', 'Das Seezeichen', [
+  ('Der rund 17 Meter hohe Turm steht am Ende der Seebrücke.', ['see']),
+  ('2005 fiel die Wahl auf den Entwurf des Oldenburger Büros Droste.', ['chronik']),
+  ('Im Mai 2007 begann der Bau der Seebrücke, seit Mai 2008 ist das Seezeichen zugänglich.', ['see'])]),
+ 'Wasserturm': ('wasserturm', 'Der Wasserturm', [
+  ('1926 stürzte eine Mauer des alten Wasserspeichers ein. Danach musste schnell ein größerer her.', ['blog']),
+  ('1927/28 wurde der Turm gebaut, und er versorgt die Insel bis heute mit.', ['turm', 'blog']),
+  ('Die Juister nennen ihn „Doornkaatbuddel“, weil er einer Schnapsflasche ähnelt.', ['turm', 'blog'])]),
+ 'Kurhaus': ('kurhaus', 'Das Strandhotel Kurhaus', [
+  ('Das Haus wurde 1898 nach nur neun Monaten Bauzeit eröffnet.', ['hotel']),
+  ('1983 endete der Hotelbetrieb, und das Gebäude verfiel.', ['hotel']),
+  ('1998 wurde es nach aufwendigem Umbau wiedereröffnet. Die Glaskuppel kam dabei neu dazu.', ['hotel', 'chronik'])]),
+}
+def kurz(k, titel, saetze):
+    link = lambda x: f'<a href="{e(Q[x][1])}">{KURZQ[x]}</a>'
+    t = ' '.join(f'{e(s)} <small>(' + ', '.join(map(link, qs)) + ')</small>' for s, qs in saetze)
+    bilder = 'Bilder der Insel' if k == 'name' else 'Bilder von früher'
+    return f'<h2>{e(titel)}</h2><p>{t}</p><p class="weiter"><a class="knopf" href="sehenswertes.html#{k}">Mehr dazu</a><a class="knopf" href="zeitreise.html#{k}">{bilder}</a></p>'
+(W / 'docs/daten/kurz.json').write_text(json.dumps({a: kurz(*v) for a, v in KURZ.items()}, ensure_ascii=False))
+
 plan = json.loads((W / 'quelle/plan.json').read_text())['pages']
 EN = {'Kurhaus': 'Kurhaus', 'Wasserturm': 'Wasserturm', 'Memmertfeuer': 'Memmertfeuer', 'Seezeichen': 'Seezeichen', 'Domäne Bill': 'Domäne Bill', 'Flughafengebäude': 'Terminal', 'Fähre': 'Ferry', 'Schriftzug JUIST': 'JUIST'}
 blatt = lambda a: next(i for i, g in enumerate(plan, 1) if g['name'] == EN[a])

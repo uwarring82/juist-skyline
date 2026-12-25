@@ -1,8 +1,8 @@
 """Setzt die HTML-Seiten in docs/ aus quelle/seiten/*.html und dem gemeinsamen Rahmen zusammen."""
 import pathlib, re
 W = pathlib.Path(__file__).resolve().parent.parent
-MENUE = [('index.html', 'Start'), ('anleitung.html', 'Anleitung'), ('sortierliste.html', 'Sortierliste'),
-         ('sehenswertes.html', 'Sehenswertes'), ('zeitreise.html', 'Zeitreise'), ('skyline.html', 'Skyline-Modelle'), ('projekt.html', 'Über das Projekt')]
+MENUE = [('index.html', 'Start'), ('anleitung.html', 'Anleitung'), ('sortierliste.html', 'Sortierliste'), ('teileliste.html', 'Teileliste'),
+         ('sehenswertes.html', 'Sehenswertes'), ('zeitreise.html', 'Zeitreise'), ('skyline.html', 'Skylines'), ('projekt.html', 'Projekt')]
 quellen = {p.name: p.read_text() for p in (W / 'quelle/seiten').glob('*.html')}
 for name, text in quellen.items():
     titel, beschreibung, koerper = re.match(r'<!-- (.*?) \| (.*?) -->\n(.*)', text, re.S).groups()

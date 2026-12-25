@@ -35,6 +35,13 @@ for (const f of seitenHtml) {
   pruefe(f + ': interne Verweise', tot.length === 0, tot.join(', '));
 }
 pruefe('Bauabschnitt steht in der festen Kopfzeile', /<div class="baustand">.*<h1 id="titel">.*<\/div>\n<main/.test(lies('docs/anleitung.html')) && /\.baustand\{position:sticky;top:0/.test(lies('docs/stil.css')));
+const zeilen = [...lies('docs/teileliste.html').matchAll(/<tr data-n="([\d ]+)"><td><span>(\d+)<\/span>.*?Element (\d+)<\/small>.*?<a href="([^"]+)" target="_blank" rel="noopener noreferrer"/g)];
+const csvZeilen = new Map(lies('docs/daten/teileliste.csv').trim().split(/\r?\n/).slice(1).map(z => [z.split(';')[0], Number(z.slice(z.lastIndexOf(';') + 1))]));
+pruefe('Teileliste: 195 Zeilen, 1803 Teile, Mengen wie CSV und je Abschnitt', zeilen.length === 195 && zeilen.reduce((s, z) => s + Number(z[2]), 0) === 1803 && zeilen.every(z => csvZeilen.get(z[3]) === Number(z[2]) && z[1].split(' ').length === 12 && z[1].split(' ').reduce((s, v) => s + Number(v), 0) === Number(z[2])));
+pruefe('Teileliste: 195 Links mit passender Elementnummer', new Set(zeilen.map(z => z[3])).size === 195 && zeilen.every(z => z[4] === 'https://www.lego.com/de-de/pick-and-build/pick-a-brick?query=' + z[3]));
+const kurz = JSON.parse(lies('docs/daten/kurz.json')), ohne = ['Blaue Grundplatte', 'Unterseite'];
+pruefe('Kurztext mit Quelle für jeden Ort-Abschnitt', JSON.stringify([...new Set(seiten.map(g => g.name))].filter(n => !ohne.includes(n)).sort()) === JSON.stringify(Object.keys(kurz).sort()) && Object.values(kurz).every(t => t.includes('<small>(<a href="https://')));
+pruefe('Kurztexte: Sprungziele vorhanden', Object.values(kurz).every(t => [...t.matchAll(/href="(\w+\.html)#(\w+)"/g)].length === 2 && [...t.matchAll(/href="(\w+\.html)#(\w+)"/g)].every(m => lies('docs/' + m[1]).includes(`id="${m[2]}"`))));
 const sw = lies('docs/sw.js');
 pruefe('Service Worker: Dateien vorhanden', JSON.parse(/DATEIEN = (\[.*\]);/.exec(sw)[1]).every(f => fs.existsSync(path.join(W, 'docs', f))));
 const kopie = ['docs/daten/juist.ldr', 'quelle/juist.ldr'].map(f => crypto.createHash('sha256').update(lies(f)).digest('hex'));
