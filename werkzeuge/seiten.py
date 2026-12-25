@@ -7,6 +7,14 @@ quellen = {p.name: p.read_text() for p in (W / 'quelle/seiten').glob('*.html')}
 for name, text in quellen.items():
     titel, beschreibung, koerper = re.match(r'<!-- (.*?) \| (.*?) -->\n(.*)', text, re.S).groups()
     nav = ''.join(f'<a href="{d}"{" aria-current=page" if d == name else ""}>{t}</a>' for d, t in MENUE if d in quellen)
+    rundgang = name == 'sehenswertes.html'
+    zusatz = '\n<link rel="stylesheet" href="rundgang.css">' if rundgang else ''
+    kopf = f'<a class="marke" href="index.html">JUIST</a><nav aria-label="Seiten">{nav}</nav>'
+    if rundgang:
+        kopf = f'''<a class="marke" href="index.html"><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M13 34l3-17h10l3 17M13 17h16m-13-1V9h10v7m-12-7 7-5 7 5M21 1v3M5 8l6 3M3 16l8-2M37 8l-6 3m8 5-8-2M2 36q5-4 10 0t10 0 10 0 8 0M5 42q4-3 8 0t9 0 9 0 6 0M20 22v3"/></svg>JUIST</a>
+<nav id="seiten" aria-label="Seiten">{nav}</nav>
+<div class="kopfrechts"><button id="zeit" hidden aria-controls="licht" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="phase"/></svg><span><time></time><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button hidden id="menue" aria-label="Menü" aria-expanded="false" aria-controls="seiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>'''
     (W / 'docs' / name).write_text(f'''<!doctype html>
 <html lang="de">
 <head>
@@ -15,11 +23,11 @@ for name, text in quellen.items():
 <title>{titel}</title>
 <meta name="description" content="{beschreibung}">
 <link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css">{zusatz}
 </head>
-<body>
+<body{' class="tour"' if rundgang else ''}>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-<header class="kopf"><a class="marke" href="index.html">JUIST</a><nav aria-label="Seiten">{nav}</nav></header>
+<header class="kopf">{kopf}</header>
 {koerper.strip()}
 <footer class="fuss">
 <p>LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.</p>

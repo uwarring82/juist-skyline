@@ -1,6 +1,6 @@
 // Aus werkzeuge/sw.vorlage.js erzeugt. Speichert die Seite, damit sie nach dem ersten Laden ohne Netz läuft.
-const VERSION = 'juist-e949517fab64';
-const DATEIEN = ["./","anleitung.html","bilder/modell-oben.png","bilder/modell.png","bilder/zeichen.svg","daten/formen.bin","daten/formen.json","daten/juist.ldr","daten/kurz.json","daten/lagen.json","daten/plan.json","daten/sortierliste.csv","daten/teileliste.csv","index.html","js/anleitung.js","js/offline.js","js/raum.js","js/sortierliste.js","js/teileliste.js","projekt.html","sehenswertes.html","skyline.html","sortierliste.html","stil.css","teileliste.html","vendor/LICENSE.three","vendor/OrbitControls.js","vendor/three.module.min.js","zeitreise.html"];
+const VERSION = 'juist-c6ab038ce57f';
+const DATEIEN = ["./","anleitung.html","bilder/modell-oben.png","bilder/modell.png","bilder/zeichen.svg","daten/formen.bin","daten/formen.json","daten/juist.ldr","daten/kurz.json","daten/lagen.json","daten/plan.json","daten/sortierliste.csv","daten/teileliste.csv","index.html","js/anleitung.js","js/insel.js","js/nordsee.js","js/oberflaeche.js","js/offline.js","js/raum.js","js/rundgang.js","js/sonne.mjs","js/sortierliste.js","js/steine.js","js/teileliste.js","projekt.html","rundgang.css","sehenswertes.html","skyline.html","sortierliste.html","stil.css","teileliste.html","vendor/LICENSE.three","vendor/OrbitControls.js","vendor/three.module.min.js","zeitreise.html"];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(VERSION)

@@ -42,6 +42,13 @@ pruefe('Teileliste: 195 Links mit passender Elementnummer', new Set(zeilen.map(z
 const kurz = JSON.parse(lies('docs/daten/kurz.json')), ohne = ['Blaue Grundplatte', 'Unterseite'];
 pruefe('Kurztext mit Quelle für jeden Ort-Abschnitt', JSON.stringify([...new Set(seiten.map(g => g.name))].filter(n => !ohne.includes(n)).sort()) === JSON.stringify(Object.keys(kurz).sort()) && Object.values(kurz).every(t => t.includes('<small>(<a href="https://')));
 pruefe('Kurztexte: Sprungziele vorhanden', Object.values(kurz).every(t => [...t.matchAll(/href="(\w+\.html)#(\w+)"/g)].length === 2 && [...t.matchAll(/href="(\w+\.html)#(\w+)"/g)].every(m => lies('docs/' + m[1]).includes(`id="${m[2]}"`))));
+const tour = lies('docs/sehenswertes.html');
+const orte = [...tour.matchAll(/<section id="(\w+)" class="ort">/g)].map(t => t[1]);
+pruefe('Rundgang: acht Orte mit Bild, Quelle und Einstieg in die Anleitung', new Set(orte).size === 8 &&
+  orte.every(k => tour.includes('data-ort="' + k + '"') && tour.includes('zeitreise.html#' + k + '"')) &&
+  tour.match(/class="wissen"/g)?.length === 8 && tour.match(/class="foto"/g)?.length === 8 &&
+  tour.match(/anleitung.html#blatt-/g)?.length === 8);
+pruefe('Rundgang: alle Fragmente vorhanden', [...tour.matchAll(/href="#([^"]+)"/g)].every(t=>tour.includes('id="' + t[1] + '"')));
 const sw = lies('docs/sw.js');
 pruefe('Service Worker: Dateien vorhanden', JSON.parse(/DATEIEN = (\[.*\]);/.exec(sw)[1]).every(f => fs.existsSync(path.join(W, 'docs', f))));
 const kopie = ['docs/daten/juist.ldr', 'quelle/juist.ldr'].map(f => crypto.createHash('sha256').update(lies(f)).digest('hex'));

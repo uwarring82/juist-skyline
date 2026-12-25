@@ -1,0 +1,60 @@
+<!-- Juist im Modell · Sehenswertes | Entdecke acht Orte auf Juist im drehbaren 3D-Modell mit Sonnenstand nach UTC, Fotos, Geschichte und Bauanleitung. -->
+<main id="inhalt">
+<div id="licht" hidden>
+  <div class="zeitzeile"><label for="stunden">Licht im Tagesverlauf</label><button id="schliessen" aria-label="Zeitfenster schließen">×</button></div>
+  <div class="zeitzeile"><output for="stunden" id="zeitwert"></output><button id="jetzt">Jetzt</button></div>
+  <input id="stunden" type="range" min="0" max="1439" step="1">
+  <div class="zeitzeile zeitskala" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 UTC</span></div>
+  <div id="phasen" role="group" aria-label="Sonnenzeiten in UTC">
+    <button>Aufgang<span></span></button><button>Mittag<span></span></button><button>Untergang<span></span></button>
+  </div>
+  <p id="sonnenstand"></p>
+  <p id="ortszeit"></p>
+</div>
+<section class="buehne" aria-labelledby="titel">
+  <div class="titelzeile"><h1 id="titel">Juist im Modell</h1><p id="untertitel">Acht Orte aus 1.803 Steinen</p></div>
+  <div id="meer">
+    {karte}
+    <div id="marken" hidden></div>
+    <div id="werkzeug" hidden>
+      <button id="pins" aria-pressed="false" aria-label="Orte markieren" title="Orte markieren"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Orte</span></button>
+      <div class="zoom">
+        <button id="kleiner" title="Verkleinern" aria-label="Verkleinern"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="groesser" title="Vergrößern" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="reset" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.6 7"/></svg></button>
+      </div>
+      <button id="vollbild" aria-label="Großansicht öffnen" title="Großansicht" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+    <div id="rose" hidden><span>N</span><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21"/><path d="M22 1v4m0 34v4M1 22h4m34 0h4"/><path d="M22 7l5 15H17Z" fill="currentColor"/><path d="M22 37l5-15H17Z"/></svg></div>
+    <div id="hilfe" hidden><svg viewBox="0 0 28 24"><path d="M11 17c-6-.6-10-2.6-10-5s6-5 13-5 13 2 13 5-4 4.5-10 5m3-4-4 4 4 3"/></svg><span>Ziehen zum Drehen · Ort antippen</span></div>
+    <div id="wechsel" hidden><button aria-label="Voriger Ort" id="zurueck"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="alle">Ganze Insel</button><button aria-label="Nächster Ort" id="weiter"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+  <p id="meldung" role="status">Wähle einen Ort im Bild oder in der Fotoleiste.</p>
+</section>
+<div class="land">
+  <nav class="stationen" aria-labelledby="stationstitel">
+    <div class="reihe"><h2 id="stationstitel">Inselrundgang</h2><div id="pfeile" hidden>
+      <button id="links" aria-label="Vorige Fotos"><svg viewBox="0 0 24 24"><path d="M3 12h18M10 5l-7 7 7 7"/></svg></button>
+      <button id="rechts" aria-label="Weitere Fotos"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+    </div></div>
+    <ol id="auswahl">{motive}</ol>
+  </nav>
+  <div id="geschichten">{orte}</div>
+  <div class="anhang">
+    <details id="methode"><summary>Modell und Licht</summary>
+      <p>Die Insel ist 78 cm lang, 23 cm tief und 12 cm hoch. Für das Regal wurde sie quer gedehnt, der Hafen vergrößert und die Schauseite der Gebäude nach vorn gedreht. Norden liegt in der Ausgangsansicht hinter dem Kurhaus. <a href="projekt.html">Mehr zum Bauplan</a></p>
+      <p>Die Uhr zeigt Weltzeit (UTC). Die Ortszeit auf Juist berücksichtigt Sommer- und Winterzeit. Mit dem Regler lässt sich der laufende UTC-Tag erkunden. „Jetzt“ stellt die Uhr wieder auf die Gerätezeit.</p>
+      <p>Für die Ortsmitte von Juist berechnen wir Höhe und Richtung der Sonnenmitte ohne atmosphärische Brechung. Bei Tag folgt das direkte Licht diesem Sonnenstand. Für <a href="https://aa.usno.navy.mil/faq/RST_defs">Aufgang und Untergang</a> setzen wir die Sonnenmitte 50 Bogenminuten unter dem freien Horizont an. Die Zeiten sind auf eine Minute gerundet.</p>
+      <p>Die Messingplatte am <a href="#seezeichen">Seezeichen</a> markiert 7° Ost. Pro Längengrad geht die mittlere Sonnenzeit dort vier Minuten gegenüber Greenwich vor, insgesamt also 28 Minuten. Den Meridian passiert die Sonne im Jahresmittel gegen 11:32 UTC. Warum das von Tag zu Tag schwankt, erklärt die <a href="https://aa.usno.navy.mil/faq/eqtime">Zeitgleichung</a>.</p>
+      <p>Himmel, Wasser, Nachtbeleuchtung und leuchtende Fenster sind gestalterische Annahmen. Wetter und Gezeiten werden nicht gemessen. In der Bildansicht ohne 3D bleibt das Licht auf den Steinen unverändert.</p>
+      <p>Ortsmitte bei 53,678° N und 6,996° O nach <a href="https://www.geonames.org/2894569/juist.html">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>). Berechnung nach dem U.S. Naval Observatory für <a href="https://aa.usno.navy.mil/faq/sun_approx">Sonnenkoordinaten</a> und <a href="https://aa.usno.navy.mil/faq/alt_az">Höhe und Azimut</a>.</p>
+    </details>
+    <details id="quellen"><summary>Quellen und Bildnachweise</summary>
+      <p>Stand vom 25. Dezember 2026. Abweichende Angaben sind beim jeweiligen Ort vermerkt. Die letzten beiden Textquellen gehören zur <a href="zeitreise.html">Zeitreise</a>.</p>
+      <ol class="quellen">{quellen}</ol>
+      <h3>Fotos im Inselrundgang</h3><ol class="quellen">{nachweise}</ol>
+    </details>
+  </div>
+</div>
+</main>
+<script type="module" src="js/rundgang.js"></script>

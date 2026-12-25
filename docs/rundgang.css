@@ -1,0 +1,233 @@
+/* Eigene Farbskala für den Rundgang. Helligkeit und Abendrot folgen der Sonnenhöhe. */
+.tour {
+  --tag:100%; --gold:0%; --rand:clamp(18px,4.2vw,88px); --kopf:76px;
+  --grund:#0c1c2a; --karte:#152d41; --tinte:#f5f5ee; --linie:#ffffff30;
+  --leise:#b4c7d4; --akzent:#a4dcec; --sand:#efc589;
+  --grund:color-mix(in srgb, color-mix(in srgb,#0b1a28,#203348 var(--tag)),#382c38 var(--gold));
+  --serif:Georgia,'Times New Roman',serif;
+  --glas:rgba(9,28,44,.68);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--grund);color:var(--tinte);color-scheme:dark;
+}
+.tour.hell,.tour:not(.bereit) {
+  --grund:#f7f6f1; --karte:white; --tinte:#102e41; --linie:#1738492e; --leise:#495d6e; --akzent:#00606b; --sand:#845422;
+  --grund:color-mix(in srgb,#f6f6f0,#ffefdf var(--gold));color-scheme:light;
+}
+.tour :target {background:none}
+.tour button,.tour a { -webkit-tap-highlight-color:transparent }
+.tour button {border:none;background:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;line-height:1.2}
+.tour a {text-underline-offset:.2em}
+.tour :focus-visible {outline:3px solid #ee9e48;outline-offset:3px}
+.tour .sprung:focus {color:#09314e}
+.tour :where(button,#rose,#hilfe,.marke) svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tour .kopf {min-height:var(--kopf);padding:0 var(--rand);gap:10px;display:flex;align-items:center;flex-wrap:nowrap;position:relative;z-index:5}
+.bereit .kopf {position:absolute;inset:0 0 auto;color:white;background:linear-gradient(#04132554,transparent);border-color:#ffffff30}
+.tour .marke {font-size:21px;letter-spacing:.23em;display:flex;align-items:center;gap:12px;padding:0;color:inherit}
+.tour .marke svg {width:36px;height:42px;stroke-width:1.8}
+.tour .kopf nav {gap:clamp(12px,1.9vw,38px);align-items:stretch}
+.tour .kopf nav a {color:inherit;display:flex;align-items:center;padding:0;font-size:14px;min-height:44px;box-shadow:none;position:relative}
+.tour .kopf nav a[aria-current]:after,.tour .kopf nav a:hover:after {content:"";position:absolute;bottom:2px;left:0;right:0;height:2px;background:currentColor}
+.kopfrechts,#zeit {display:flex;align-items:center;gap:10px}
+#zeit {font-size:14px;font-weight:600;letter-spacing:.05em;font-variant-numeric:tabular-nums;text-align:left}
+#zeit svg:first-child {color:#ffe0a2;width:24px;height:24px}
+#zeit svg:last-child {width:16px}
+#zeit small {display:block;font-size:12px;letter-spacing:0;font-weight:400;margin-top:3px}
+.vorschau #zeit small {color:#ffdc91}
+#licht {position:absolute;z-index:4;right:var(--rand);top:calc(var(--kopf) + 10px);width:min(360px,100% - 2*var(--rand));background:var(--karte);border:1px solid var(--linie);box-shadow:0 14px 54px #00152752;border-radius:14px;padding:10px 20px 20px;font-variant-numeric:tabular-nums}
+.zeitzeile {display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:8px}
+.zeitzeile label {font-weight:650;font-size:17px}
+#schliessen {font-size:26px;margin-right:-10px}
+#zeitwert {white-space:nowrap}
+#jetzt {text-decoration:underline;text-underline-offset:3px;color:var(--akzent)}
+#stunden {width:100%;height:28px;cursor:pointer;margin:0;accent-color:var(--akzent)}
+.zeitskala,#licht p {color:var(--leise);font-size:13px;margin:6px 0 0}
+.zeitskala {font-size:11px;margin:-6px 0 12px}
+.buehne {position:relative;text-align:center;isolation:isolate;color:white;background:#143850}
+.bereit .buehne {background:linear-gradient(color-mix(in srgb,#081529,#1f6189 var(--tag)),color-mix(in srgb,#385672,#d1dedb var(--tag)) 40%,#264a5f 41%,#102939)}
+.buehne:before {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#000e2091,rgba(0,22,44,.48) 26%,transparent 41%,transparent 77%,#04121f82)}
+.buehne .titelzeile {position:relative;z-index:2;pointer-events:none;padding:26px 12px 0;text-shadow:0 2px 18px #01182f66}
+.bereit .titelzeile {position:absolute;inset:var(--kopf) 0 auto;padding-top:clamp(16px,3.8vh,56px)}
+.tour h1,.tour h2,.tour h3 {font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.03em}
+#titel {font-size:clamp(38px,4.3vw,74px);margin:0;outline:none}
+#untertitel {font-size:15px;margin:7px 0 0;letter-spacing:.03em}
+#meer {position:relative;height:clamp(500px,75vh,940px);height:clamp(500px,75svh,940px);overflow:hidden}
+#meer canvas {display:block;width:100%;height:100%;cursor:grab}
+#meer canvas:active {cursor:grabbing}
+#meer canvas:focus-visible {outline-offset:-4px}
+.tour .modellkarte {position:absolute;left:5%;width:90%;top:55%;transform:translateY(-50%);max-height:58%;display:flex;justify-content:center;z-index:2}
+.tour .modellkarte svg {max-height:38vh;width:auto;max-width:100%;border:0}
+#meldung {position:absolute;left:0;right:0;bottom:13px;pointer-events:none;margin:0;font-size:15px;z-index:2}
+.raum .modellkarte,.raum #meldung,.bereit.detail .stationen {display:none}
+#werkzeug,#wechsel,#hilfe,#rose {display:flex;gap:8px;align-items:center;position:absolute;z-index:2;bottom:24px}
+#werkzeug {right:var(--rand)}
+#werkzeug button,#wechsel button {color:white;font-size:14px;font-weight:500;min-height:44px;border-radius:0}
+#werkzeug>button,.zoom,#wechsel {background:var(--glas);border:1px solid #ffffff47;border-radius:26px;backdrop-filter:blur(16px)}
+.zoom,#wechsel {display:flex;align-items:center;overflow:hidden;gap:0}
+#werkzeug #pins {padding:0 15px;gap:6px;min-height:46px}
+#werkzeug #vollbild {border-radius:50%;width:46px;height:46px}
+.zoom button+button,#wechsel button+button {border-left:1px solid #ffffff38}
+#werkzeug button:is(:hover,[aria-pressed=true]),#wechsel button:hover {background:#f5f5ed;color:#153548}
+#werkzeug button:focus-visible,#wechsel button:focus-visible {outline-offset:-4px}
+#wechsel,#hilfe {left:50%;transform:translateX(-50%);white-space:nowrap}
+#alle {padding:0 14px}
+#hilfe {font-size:14px;color:#fff;text-shadow:0 1px 5px #042039;pointer-events:none;bottom:34px}
+#hilfe svg {width:29px;height:26px}
+#rose {left:var(--rand);bottom:26px;pointer-events:none;filter:drop-shadow(0 1px 3px #112c45bb)}
+#rose svg {width:43px;height:43px;stroke-width:1.1}
+#rose span {position:absolute;inset:-18px 0 auto;font-size:11px;font-weight:700}
+#marken {position:absolute;inset:0;pointer-events:none;z-index:2}
+#marken a {position:absolute;top:-16px;left:-16px;width:32px;height:32px;display:grid;place-items:center;background:#112738;color:white;border:2px solid #fff;box-shadow:0 2px 7px #02182666;border-radius:50%;text-decoration:none;font-size:14px;font-weight:700;pointer-events:auto}
+#marken a:after {content:"";position:absolute;top:100%;height:10px;width:1px;background:white}
+#marken a:is(:hover,:focus-visible) {background:#ffcf80;color:#142e44;z-index:2}
+#marken a:is(:hover,:focus-visible):before {content:attr(aria-label);position:absolute;bottom:calc(100% + 6px);background:#102638;color:white;white-space:nowrap;border-radius:5px;padding:3px 8px;font-size:13px}
+.tour.gross {overflow:hidden}
+.gross #meer {height:100dvh}
+.gross .land,.gross .fuss {display:none}
+.land {max-width:1880px;margin:0 auto;padding:0 var(--rand)}
+.reihe {display:flex;align-items:center;justify-content:space-between;margin:26px 0 18px;gap:12px}
+.reihe h2 {font-size:clamp(28px,2.4vw,40px);margin:0}
+#pfeile {display:flex;gap:8px}
+#pfeile button {border:1px solid var(--linie);border-radius:50%}
+#pfeile button:enabled:hover {background:var(--karte)}
+#auswahl {list-style:none;padding:5px;margin:-5px;display:grid;grid-template-columns:repeat(8,minmax(158px,1fr));gap:clamp(12px,1.25vw,24px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+#auswahl li {min-width:0;scroll-snap-align:start}
+#auswahl a {display:block;color:inherit;text-decoration:none}
+#auswahl img {width:100%;display:block;aspect-ratio:1.42;object-fit:cover;border-radius:6px}
+#auswahl a:hover img {filter:brightness(1.12)}
+#auswahl a:hover span {text-decoration:underline;text-underline-offset:4px}
+#auswahl span {display:flex;gap:8px;align-items:baseline;font-size:15px;font-weight:600;line-height:1.35;margin-top:10px}
+#auswahl small,.nummer {font:500 12px/1.5 ui-monospace,monospace;color:var(--sand);letter-spacing:.04em}
+.ort {display:grid;grid-template-columns:1.3fr 1fr;gap:32px 6%;max-width:1140px;margin:46px auto 0;padding-top:40px;align-items:start}
+.bereit.detail .ort {margin-top:0;border:0}
+.ort .nummer {margin:0 0 8px;text-transform:uppercase;letter-spacing:.12em}
+.ort h2,.ort:target h2 {font-size:clamp(34px,3vw,48px);margin:0;color:inherit}
+.ort h3 {font-size:28px;margin:0 0 20px}
+.vorspann {font-size:19px}
+.wissen {border-left:2px solid var(--sand);padding-left:16px}
+.wissen a {display:block;font-size:13px;margin-top:6px}
+.wege {display:flex;gap:12px 26px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.ort .foto {border-radius:6px;background:none;border:0}
+.ort .foto img {border-radius:6px;max-height:360px;background:var(--karte)}
+.ort figcaption {padding:10px 0;font-size:14px}
+.chronik {grid-column:1/-1;max-width:78ch}
+.daten dt {color:var(--sand)}
+.daten {margin:0 0 24px;row-gap:14px}
+.zurueck {display:inline-block;margin:24px 0}
+.anhang {margin:40px auto 30px}
+.anhang details {margin:0}
+.anhang details p,.anhang ol {max-width:80ch}
+.anhang summary {font-weight:500}
+.anhang summary:hover {color:var(--akzent)}
+.anhang li {padding:4px 0}
+.anhang li:target {background:var(--karte);outline:2px solid var(--akzent)}
+.tour .fuss {padding:20px var(--rand);font-size:13px}
+@media(max-width:1120px) {
+  .tour {--kopf:66px}
+  .tour:not(.bereit) .kopf {flex-wrap:wrap}
+  .bereit .kopf nav {display:none}
+  .bereit.navigation .kopf nav {display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;position:absolute;right:var(--rand);top:calc(100% + 10px);background:var(--karte);color:var(--tinte);padding:12px 20px;border-radius:12px;box-shadow:0 10px 40px #00142555}
+  .bereit .kopf nav a {font-size:16px}
+  #menue {margin-right:-10px}
+}
+@media(min-width:1121px) {#menue {display:none}}
+@media(max-width:930px) {
+  #hilfe {left:var(--rand);transform:none}
+  #rose {display:none}
+  #wechsel {left:var(--rand);transform:none}
+  .ort {grid-template-columns:1fr;gap:20px}
+  .ort .foto {max-width:600px}
+}
+@media(max-width:680px) {
+  .tour {--kopf:62px}
+  .tour .marke {font-size:18px;gap:7px;letter-spacing:.18em}
+  .tour .marke svg {height:34px;width:28px}
+  #zeit {font-size:13px;gap:7px}
+  #zeit small {font-size:11px}
+  #zeit svg:first-child {width:20px}
+  .kopfrechts {gap:5px}
+  #meer {height:clamp(468px,68svh,690px)}
+  .gross #meer {height:100dvh}
+  .bereit .titelzeile {padding-top:22px}
+  #titel {font-size:clamp(29px,8.8vw,42px)}
+  #untertitel {margin-top:5px;font-size:14px}
+  #werkzeug {right:50%;transform:translateX(50%);bottom:16px}
+  #hilfe,#wechsel {left:50%;transform:translateX(-50%);bottom:72px;font-size:13px}
+  .detail #werkzeug #pins {display:none}
+  .detail #wechsel {bottom:15px;left:var(--rand);transform:none}
+  .detail #werkzeug {right:var(--rand);transform:none}
+  .detail .zoom button,.detail #wechsel button {min-width:39px}
+  #alle {padding:0 6px;font-size:13px}
+  .reihe {margin:17px 0 10px}
+  #auswahl {margin-right:calc(0px - var(--rand));padding-right:var(--rand);grid-template-columns:repeat(8,145px)}
+  #auswahl span {font-size:14px}
+  .ort {padding-top:23px}
+  .daten {display:block}
+  .daten dt {margin-top:14px}
+  .vorspann {font-size:17px}
+  #licht {padding:8px 14px 14px}
+  .zeitzeile {font-size:14px}
+  #meldung {font-size:14px;padding:0 16px}
+}
+@media(max-width:460px) {
+  .detail #reset {display:none}
+}
+@media(max-width:410px) {
+  .detail #werkzeug {right:10px}
+  .detail #wechsel {left:10px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .tour {--kopf:50px}
+  #meer {height:100svh;min-height:320px}
+  .bereit .titelzeile {padding-top:6px}
+  #titel {font-size:26px}
+  #untertitel,#hilfe,#rose {display:none}
+  #werkzeug,#wechsel {bottom:8px}
+  #licht,.bereit.navigation .kopf nav {max-height:76svh;overflow:auto}
+}
+@media(prefers-reduced-motion:no-preference) {#auswahl {scroll-behavior:smooth}}
+@media print {
+ .tour {--tinte:#111;--akzent:#14374e;--leise:#444;--sand:#865222;background:white;color:#111}
+ .tour .kopf,.buehne,.stationen,.wege,.zurueck {display:none}
+ #geschichten[hidden],.ort[hidden] {display:block!important}
+ .ort {break-before:page}
+}
+.raum.detail .buehne:before {background:linear-gradient(#000e20cf,rgba(0,18,37,.69) 26%,transparent 45%,transparent 76%,#04121fab)}
+.bereit.detail:not(.raum) #meldung {bottom:86px}
+.gross #meer canvas {touch-action:none!important}
+#titel,#untertitel {text-shadow:0 2px 6px #04162391}
+@media(min-width:1200px) {#auswahl {grid-template-columns:repeat(8,minmax(0,1fr))}}
+
+@media(max-width:350px) {
+  .detail #wechsel {bottom:63px;left:50%;transform:translateX(-50%)}
+  .detail #werkzeug {right:50%;transform:translateX(50%)}
+  .detail #reset {display:flex}
+  .tour {--rand:12px}
+  .tour .marke {font-size:16px;gap:4px}
+  .tour .marke svg {width:23px}
+  #zeit {font-size:12px;gap:4px}
+  .bereit.detail:not(.raum) #meldung {bottom:12px}
+}
+@media(max-width:680px) {
+  .bereit .kopf {padding-top:env(safe-area-inset-top)}
+  .gross #werkzeug,.gross.detail #wechsel {margin-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-height:780px) and (min-width:681px) and (min-height:521px) {
+  .bereit .titelzeile {padding-top:12px}
+  #titel {font-size:clamp(34px,5.6vh,45px)}
+}
+@media(max-width:680px) and (min-height:521px) {
+  #licht {top:auto;bottom:auto;position:fixed;inset:auto var(--rand) max(10px,env(safe-area-inset-bottom));width:auto}
+}
+
+#phasen {display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 16px}
+#phasen button {display:block;font-size:12px;color:var(--akzent);border-radius:0}
+#phasen button+button {border-left:1px solid var(--linie)}
+#phasen button:hover {text-decoration:underline}
+#phasen span {display:block;font-weight:650;font-size:16px;margin-top:3px}
+@media(max-width:680px) and (max-height:730px) and (orientation:portrait) {
+  #licht {padding:6px 12px 12px}
+  .zeitskala,#ortszeit {display:none}
+  #phasen {margin:0 0 8px}
+  #licht p {font-size:12px;text-align:center}
+}
+.bereit:not(.bildansicht) .ort {scroll-margin-top:110vh}

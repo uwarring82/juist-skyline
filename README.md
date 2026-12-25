@@ -5,6 +5,12 @@ drehbarer 3D-Ansicht des Modells nach jedem Schritt. Privates, nicht-kommerziell
 
 **Seite:** <https://uwarring82.github.io/juist-skyline/>
 
+## [Juist im Modell](https://uwarring82.github.io/juist-skyline/sehenswertes.html)
+
+Das Modell lässt sich drehen und vergrößern. Ein Klick auf eine Sehenswürdigkeit oder ein Foto öffnet die Nahansicht mit Geschichte, Bildnachweis und Einstieg in die Anleitung. Die UTC-Uhr öffnet die Lichtvorschau. „Jetzt“ kehrt zum aktuellen Sonnenstand zurück.
+
+Die Sonnenrichtung bezieht sich auf Juist. Das Modell ist quer gedehnt, die Fassaden stehen in Schauansicht. Die Schattensimulation gilt für dieses Modell. Die Nordsee, das Himmelsbild und die Beleuchtung bei Nacht sind illustrativ. Alle Berechnungen laufen lokal. Bei fehlendem WebGL bleibt die Bildkarte verfügbar.
+
 ## Aufbau
 
 | Ordner | Inhalt |
@@ -18,6 +24,8 @@ python3 werkzeuge/geschichte.py  # Sehenswertes und Zeitreise aus quelle/bilder.
 python3 werkzeuge/seiten.py      # HTML-Seiten
 node werkzeuge/bauen.mjs         # Plan, 3D-Lagen, Listen, Service Worker (immer zuletzt)
 node werkzeuge/pruefen.mjs       # jedes Teil genau einmal, 193 Schritte, Verweise, Markenhinweis
+node werkzeuge/sonnentest.mjs   # Sonnenstand gegen NREL SPA und Tageszeiten prüfen
+python3 werkzeuge/rundgang_test.py  # optional, mit Python Playwright und Chromium, --live für Pages
 python3 -m http.server -d docs   # Vorschau
 ```
 

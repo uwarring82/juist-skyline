@@ -2,12 +2,13 @@
 import * as T from '../vendor/three.module.min.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 
-const hole = async f => { const a = await fetch('daten/' + f); if (!a.ok) throw new Error(f + ': ' + a.status); return a; };
+import { baueModell } from './steine.js';
 const BLASS = new T.Color('#dfe6e8');
 
 export async function baueRaum(ort, seiten, teile) {
-  const [lagen, formen, roh] = await Promise.all([
-    hole('lagen.json').then(a => a.json()), hole('formen.json').then(a => a.json()), hole('formen.bin').then(a => a.arrayBuffer())]);
+  const { modell, gruppen, exemplare } = await baueModell(seiten, teile,
+    (_, __, klar) => klar,
+    (_, klar) => new T.MeshLambertMaterial({ flatShading: true, side: T.DoubleSide, transparent: klar, opacity: klar ? .55 : 1 }));
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   ort.append(renderer.domElement);
@@ -19,32 +20,7 @@ export async function baueRaum(ort, seiten, teile) {
   const sonne = new T.DirectionalLight('#ffffff', 2.2);
   sonne.position.set(-.45, 1, .75);
   szene.add(sonne);
-  const modell = new T.Group();
   szene.add(modell);
-
-  // Exemplare nach Form (und durchsichtig/fest) ordnen; die Reihenfolge folgt den Blättern
-  const gruppen = new Map(), exemplare = [];
-  let k = 0;
-  seiten.forEach((g, blatt) => g.items.forEach(([id]) => {
-    const [, farbe, hex, nr] = teile[id], klar = farbe === 'Transparent', key = nr + klar;
-    if (!gruppen.has(key)) gruppen.set(key, { nr, klar, stuecke: [] });
-    const [x, y, z, a, b, c, d, e, f, p, q, r] = lagen[k++];
-    const ex = { id, blatt, farbe: new T.Color(hex), matrix: new T.Matrix4().set(a, b, c, x, d, e, f, y, p, q, r, z, 0, 0, 0, 1) };
-    gruppen.get(key).stuecke.push(ex);
-    exemplare.push(ex);
-  }));
-  for (const gr of gruppen.values()) {
-    const [po, pn, io, inn] = formen[gr.nr];
-    const form = new T.BufferGeometry();
-    form.setAttribute('position', new T.BufferAttribute(Float32Array.from(new Int16Array(roh, po, pn), v => v / 100), 3));
-    form.setIndex(new T.BufferAttribute(new Uint16Array(roh, io, inn), 1));
-    form.computeBoundingBox();
-    const stoff = new T.MeshLambertMaterial({ flatShading: true, side: T.DoubleSide, transparent: gr.klar, opacity: gr.klar ? .55 : 1 });
-    gr.netz = new T.InstancedMesh(form, stoff, gr.stuecke.length);
-    gr.netz.frustumCulled = false;
-    gr.stuecke.forEach((ex, i) => { gr.netz.setMatrixAt(i, ex.matrix); gr.netz.setColorAt(i, ex.farbe); ex.kasten = form.boundingBox; });
-    modell.add(gr.netz);
-  }
   const rahmen = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: '#ee7000', depthTest: false, transparent: true }));
   rahmen.renderOrder = 2;
   rahmen.frustumCulled = false;
