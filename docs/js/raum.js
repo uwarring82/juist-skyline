@@ -61,6 +61,7 @@ export async function baueRaum(ort, seiten, teile) {
     griff.target.copy(mitte);
     griff.update();
   }
+  let bauGroesse = null;
   function groesse() {
     const { clientWidth: b, clientHeight: h } = ort;
     if (!b || !h) return;
@@ -68,6 +69,7 @@ export async function baueRaum(ort, seiten, teile) {
     kamera.aspect = b / h;
     kamera.updateProjectionMatrix();
     if (stand) richte();
+    if (bauGroesse) bauGroesse();
     male();
   }
   new ResizeObserver(groesse).observe(ort);
@@ -97,5 +99,128 @@ export async function baueRaum(ort, seiten, teile) {
     male();
   }
   groesse();
-  return { zeige, zaehle: () => [...gruppen.values()].reduce((s, g) => s + g.netz.count, 0) };
+  return { zeige, zaehle: () => [...gruppen.values()].reduce((s, g) => s + g.netz.count, 0),
+    bauraum: () => bauAnsicht({ gruppen, exemplare, modell, kamera, griff, renderer, male, ecken, KANTEN, insel,
+      beiGroesse: f => { bauGroesse = f; } }) };
+}
+
+function bauAnsicht({ gruppen, exemplare, modell, kamera, griff, renderer, male, ecken, KANTEN, insel, beiGroesse }) {
+  let stand, ziele = [], flug = 0;
+  const reduziert = matchMedia('(prefers-reduced-motion: reduce)');
+  const geister = new T.Group();
+  modell.add(geister);
+  const stoff = new T.MeshBasicMaterial({ color: '#edf2f2', transparent: true, opacity: .48, depthTest: false, depthWrite: false, side: T.DoubleSide });
+  const rand = new T.LineBasicMaterial({ color: '#ee7000', depthTest: false, depthWrite: false, transparent: true });
+  const kanten = new Map();
+  for (const gr of gruppen.values()) {
+    kanten.set(gr, new T.EdgesGeometry(gr.netz.geometry));
+    gr.stuecke.forEach(ex => { ex.gruppe = gr; });
+  }
+  const jeBlatt = new Map();
+  for (const ex of exemplare) {
+    if (!jeBlatt.has(ex.blatt)) jeBlatt.set(ex.blatt, []);
+    ex.item = jeBlatt.get(ex.blatt).length;
+    jeBlatt.get(ex.blatt).push(ex);
+  }
+  function rahme(weich = true) {
+    if (!stand) return;
+    cancelAnimationFrame(flug);
+    const box = new T.Box3();
+    if (stand.ganz) box.copy(insel);
+    else for (const ex of jeBlatt.get(stand.blatt)) for (const p of ecken(ex.kasten)) box.expandByPoint(p.applyMatrix4(ex.matrix));
+    box.expandByScalar(stand.ganz ? 0 : 60);
+    modell.updateMatrixWorld(true);
+    const mitte = box.getCenter(new T.Vector3()).applyMatrix4(modell.matrixWorld);
+    const richtung = kamera.position.clone().sub(griff.target).normalize();
+    if (!richtung.lengthSq()) richtung.set(-.12, .8, 1).normalize();
+    const probe = kamera.clone();
+    probe.position.copy(mitte).add(richtung); probe.lookAt(mitte);
+    const q = probe.quaternion.clone().invert(), h = Math.tan(kamera.fov * Math.PI / 360), w = h * kamera.aspect;
+    let abstand = 60;
+    for (const p of ecken(box)) {
+      p.applyMatrix4(modell.matrixWorld).sub(mitte).applyQuaternion(q);
+      abstand = Math.max(abstand, p.z + Math.abs(p.x) / w, p.z + Math.abs(p.y) / h);
+    }
+    const ziel = mitte.clone().addScaledVector(richtung, abstand * 1.04), von = kamera.position.clone(), alt = griff.target.clone(), zeit = performance.now();
+    const lauf = jetzt => {
+      const t = !weich || reduziert.matches ? 1 : Math.min(1, (jetzt - zeit) / 280), s = t * t * (3 - 2 * t);
+      kamera.position.lerpVectors(von, ziel, s); griff.target.lerpVectors(alt, mitte, s); griff.update(); male();
+      if (t < 1) flug = requestAnimationFrame(lauf);
+    };
+    lauf(zeit);
+  }
+  griff.addEventListener('start', () => cancelAnimationFrame(flug));
+  beiGroesse(() => rahme(false));
+  function zeige(neu) {
+    const wechsel = !stand || stand.blatt !== neu.blatt || stand.ganz !== neu.ganz;
+    stand = neu;
+    modell.rotation.x = neu.unten ? 0 : Math.PI;
+    // Die sichtbaren Instanzen werden gepackt: innerhalb eines Blatts ist die Reihenfolge frei.
+    for (const gr of gruppen.values()) {
+      let n = 0;
+      for (const ex of gr.stuecke) if (ex.blatt < neu.blatt || (ex.blatt === neu.blatt && neu.gesetzt.includes(ex.item))) {
+        gr.netz.setMatrixAt(n, ex.matrix); gr.netz.setColorAt(n++, ex.farbe);
+      }
+      gr.netz.count = n; gr.netz.visible = n > 0;
+      gr.netz.instanceMatrix.needsUpdate = true; gr.netz.instanceColor.needsUpdate = true;
+    }
+    geister.clear();
+    ziele = jeBlatt.get(neu.blatt).filter(ex => ex.id === neu.gewaehlt && !neu.gesetzt.includes(ex.item));
+    for (const ex of ziele) {
+      const mesh = new T.Mesh(ex.gruppe.netz.geometry, stoff), linie = new T.LineSegments(kanten.get(ex.gruppe), rand);
+      mesh.userData.item = ex.item;
+      for (const obj of [mesh, linie]) { obj.matrixAutoUpdate = false; obj.matrix.copy(ex.matrix); obj.renderOrder = obj === mesh ? 3 : 4; geister.add(obj); }
+    }
+    if (wechsel) rahme(!!kamera.position.lengthSq());
+    male();
+  }
+  function projiziere() {
+    modell.updateMatrixWorld(true); kamera.updateMatrixWorld(true);
+    const r = renderer.domElement.getBoundingClientRect();
+    const punkt = p => { p.applyMatrix4(modell.matrixWorld).project(kamera); return { x: r.left + (p.x + 1) * r.width / 2, y: r.top + (1 - p.y) * r.height / 2, z: p.z }; };
+    return ziele.map(ex => {
+      const p = punkt(ex.kasten.getCenter(new T.Vector3()).applyMatrix4(ex.matrix));
+      const e = ecken(ex.kasten).map(v => punkt(v.applyMatrix4(ex.matrix)));
+      return { item: ex.item, ...p, links: Math.min(...e.map(v => v.x)), rechts: Math.max(...e.map(v => v.x)), oben: Math.min(...e.map(v => v.y)), unten: Math.max(...e.map(v => v.y)) };
+    }).filter(p => p.z >= -1 && p.z <= 1 && p.rechts > r.left && p.links < r.right && p.unten > r.top && p.oben < r.bottom);
+  }
+  const strahl = new T.Raycaster();
+  function strahle(x, y) {
+    const r = renderer.domElement.getBoundingClientRect();
+    strahl.setFromCamera(new T.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), kamera);
+  }
+  function trifft(x, y) {
+    modell.updateMatrixWorld(true); kamera.updateMatrixWorld(true); strahle(x, y);
+    return strahl.intersectObjects(geister.children.filter(o => o.isMesh), false)[0]?.object.userData.item;
+  }
+  function lagen() {
+    const aus = [], m = new T.Matrix4(), c = new T.Color();
+    for (const gr of gruppen.values()) for (let i = 0; i < gr.netz.count; i++) {
+      gr.netz.getMatrixAt(i, m); gr.netz.getColorAt(i, c);
+      const e = m.elements;
+      aus.push([gr.nr, '#' + c.getHexString(), e[12], e[13], e[14], e[0], e[4], e[8], e[1], e[5], e[9], e[2], e[6], e[10]]);
+    }
+    return aus;
+  }
+  let getragen = null;
+  function trage(id, x, y) {
+    if (!id) { if (getragen) { modell.remove(getragen); getragen.material.dispose(); getragen = null; male(); } return; }
+    const ex = ziele.find(e => e.id === id);
+    if (!ex) return;
+    if (!getragen) {
+      getragen = new T.Mesh(ex.gruppe.netz.geometry, stoff.clone());
+      getragen.material.color.copy(ex.farbe); getragen.matrixAutoUpdate = false; getragen.renderOrder = 5; modell.add(getragen);
+    }
+    strahle(x, y);
+    const ebene = new T.Plane().setFromNormalAndCoplanarPoint(kamera.getWorldDirection(new T.Vector3()), griff.target), p = new T.Vector3();
+    if (strahl.ray.intersectPlane(ebene, p)) {
+      modell.worldToLocal(p);
+      const mitte = ex.kasten.getCenter(new T.Vector3()).applyMatrix4(ex.matrix);
+      getragen.matrix.copy(ex.matrix); getragen.matrix.elements[12] += p.x - mitte.x;
+      getragen.matrix.elements[13] += p.y - mitte.y; getragen.matrix.elements[14] += p.z - mitte.z;
+      male();
+    }
+  }
+  return { zeige, projiziere, trifft, lagen, trage, canvas: renderer.domElement,
+    werte: () => ({ aufrufe: renderer.info.render.calls, dreiecke: renderer.info.render.triangles, geometrien: renderer.info.memory.geometries, texturen: renderer.info.memory.textures }) };
 }

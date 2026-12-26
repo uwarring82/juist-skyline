@@ -161,7 +161,7 @@
 .startzeile h2,.erzaehlung h2 {margin:0;font-size:clamp(29px,2.4vw,40px)}
 .startzeile p {margin:0;font-size:15px;color:var(--leise)}
 .startzeile span {padding:0 6px}
-.einstiege {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--linie);padding:26px 0}
+.einstiege {display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--linie);padding:26px 0}
 .einstiege a {display:flex;align-items:flex-start;gap:clamp(12px,1.3vw,24px);text-decoration:none;color:inherit;padding-inline:clamp(12px,2.4vw,40px)}
 .einstiege a+a {border-left:1px solid var(--linie)}
 .einstiege a:first-child {padding-left:0}
@@ -171,6 +171,13 @@
 .einstiege h3:after {content:" →";font:16px sans-serif;color:var(--akzent)}
 .einstiege a:hover h3 {color:var(--akzent);text-decoration:underline}
 .einstiege p {font-size:15px;line-height:1.5;margin:6px 0 0;color:var(--leise)}
+@media(min-width:681px) and (max-width:1120px) {
+  .einstiege {grid-template-columns:1fr 1fr;padding:0}
+  .einstiege a {padding-block:24px}
+  .einstiege a:nth-child(odd) {border-left:0;padding-left:0}
+  .einstiege a:nth-child(even) {padding-right:0}
+  .einstiege a:nth-child(n+3) {border-top:1px solid var(--linie)}
+}
 .erzaehlung {display:grid;grid-template-columns:1fr 1fr;gap:32px 8%;margin:48px 0}
 @media(max-width:1090px) {
   .index #rose {display:none}

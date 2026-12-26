@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import * as K from '../docs/js/baukern.js';
 const W = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lies = f => fs.readFileSync(path.join(W, f), 'utf8');
 let fehler = 0;
@@ -27,7 +28,7 @@ pruefe('Teileliste ergibt 1803 in 195 Positionen', zahl('teileliste.csv') === 18
 const formen = JSON.parse(lies('docs/daten/formen.json'));
 pruefe('Form für jedes Teil', Object.values(teile).every(t => formen[t[3]]?.[3] > 0));
 const seitenHtml = fs.readdirSync(path.join(W, 'docs')).filter(f => f.endsWith('.html'));
-pruefe('Acht Seiten', seitenHtml.length === 8);
+pruefe('Neun Seiten', seitenHtml.length === 9);
 const MARKE = 'LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.';
 for (const f of seitenHtml) {
   const t = lies('docs/' + f);
@@ -70,4 +71,33 @@ pruefe('Offline: alle Seiten, Skripte und Stile', [...seitenHtml,
 pruefe('Service Worker: Dateien vorhanden', offline.every(f => fs.existsSync(path.join(W, 'docs', f))));
 const kopie = ['docs/daten/juist.ldr', 'quelle/juist.ldr'].map(f => crypto.createHash('sha256').update(lies(f)).digest('hex'));
 pruefe('LDraw-Datei = Quelle', kopie[0] === kopie[1]);
+const bau = lies('docs/bauraum.html');
+pruefe('Bauraum: Seite und Navigation', seitenHtml.includes('bauraum.html') && seitenHtml.every(f => /href="anleitung.html"[^>]*>Anleitung<\/a><a href="bauraum.html"[^>]*>Bauraum<\/a>/.test(lies('docs/' + f))));
+pruefe('Bauraum: Links von Start und Anleitung', ['index', 'anleitung'].every(f => lies('docs/' + f + '.html').replace(/<nav id="seiten".*?<\/nav>/, '').includes('href="bauraum.html"')));
+const ids = ['stand', 'titel', 'abschnitt', 'rueckkehr', 'raum', 'raummeldung', 'ablage', 'zeig', 'zurueck', 'vonvorn', 'frage', 'frage-ja', 'frage-nein', 'blick', 'meldung', 'ohne3d'];
+pruefe('Bauraum: Vertrags-IDs genau einmal', ids.every(id => bau.split(`id="${id}"`).length === 2) && /id="meldung" role="status"/.test(bau));
+pruefe('Bauraum: offline enthalten', ['bauraum.html', 'js/bauraum.js', 'js/baukern.js', 'js/raum.js'].every(f => offline.includes(f)));
+let zustand = K.start(), gesetzt = new Set(), doppelt = false, gespeichert = true;
+while (!zustand.fertig) {
+  const frei = K.offen(zustand, seiten);
+  if (!frei.length) { zustand = K.weiter(zustand, seiten); continue; }
+  // Absichtlich rückwärts setzen, damit die Reihenfolge innerhalb eines Blatts frei bleibt.
+  const item = frei.at(-1), key = zustand.blatt + ':' + item;
+  if (gesetzt.has(key)) doppelt = true;
+  gesetzt.add(key); zustand = K.setze(zustand, seiten, item);
+  gespeichert &&= JSON.stringify(K.lade(K.speichere(zustand, seiten), seiten)) === JSON.stringify(zustand);
+  gespeichert &&= JSON.stringify(K.setze(zustand, seiten, item)) === JSON.stringify(zustand);
+}
+pruefe('Bauraum: alle 1803 Teile genau einmal, Speichern und doppelte Eingaben', gesetzt.size === 1803 && !doppelt && gespeichert);
+let schritte = 0;
+while ((zustand.blatt || zustand.gesetzt.length) && schritte < 1804) { zustand = K.zurueck(zustand, seiten); schritte++; }
+pruefe('Bauraum: 1803-mal Zurück ergibt leeren Anfang', schritte === 1803 && JSON.stringify(zustand) === JSON.stringify(K.start()));
+const kaputt = [null, [], {}, { ...K.start(), v: 2 }, { ...K.start(), blatt: -1 }, { ...K.start(), blatt: 220 }, { ...K.start(), blatt: .5 },
+  { ...K.start(), gesetzt: [0, 0] }, { ...K.start(), gesetzt: [-1] }, { ...K.start(), gesetzt: [999] }, { ...K.start(), gesetzt: ['0'] },
+  { ...K.start(), gesetzt: null }, { ...K.start(), fertig: true }, { ...K.start(), fertig: 0 }, { ...K.start(), fremd: true }];
+pruefe('Bauraum: beschädigte und fremde Speicherstände abgewiesen', kaputt.every(z => !K.gueltig(z, seiten) && JSON.stringify(K.lade(JSON.stringify(z), seiten)) === JSON.stringify(K.start())) && JSON.stringify(K.lade('{', seiten)) === JSON.stringify(K.start()));
+pruefe('Bauraum: Sprung und austauschbare Teile', seiten.every((g, blatt) => {
+  const z = K.springe(blatt, seiten), id = g.items[0][0], frei = K.offen(z, seiten, id), neu = K.setze(z, seiten, frei.at(-1));
+  return z.blatt === blatt && !z.gesetzt.length && K.offen(neu, seiten, id).length === frei.length - 1;
+}));
 process.exit(fehler ? 1 : 0);

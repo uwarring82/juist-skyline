@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 from rundgang_test import adresse
 
 SEITEN = ('index.html', 'sehenswertes.html', 'zeitreise.html', 'skyline.html',
-          'anleitung.html', 'teileliste.html', 'sortierliste.html', 'projekt.html')
+          'anleitung.html', 'bauraum.html', 'teileliste.html', 'sortierliste.html', 'projekt.html')
 
 
 def zeit(p, utc):
@@ -112,7 +112,7 @@ def seiten(browser, url, breite):
     zeit(p, '22:32')
     assert not fehler, fehler
     p.close()
-    print(f'{breite} px · Alle acht Seiten, Navigation, UTC, 3D, Fotoalben und Listen geprüft.')
+    print(f'{breite} px · Alle neun Seiten, Navigation, UTC, 3D, Fotoalben und Listen geprüft.')
 
 
 if __name__ == '__main__':

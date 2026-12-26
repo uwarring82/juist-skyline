@@ -1,0 +1,15 @@
+<!-- Virtueller Bauraum | Baue das Juist-Modell Teil für Teil direkt in deinem Browser. -->
+<div class="baustand"><p id="stand">Bauraum wird geladen …</p><h1 id="titel">Virtueller Bauraum</h1></div>
+<main id="inhalt" class="bau">
+<div id="bauknopfe" hidden><div class="leiste"><select id="abschnitt" aria-label="Bauabschnitt wählen"></select><button id="rueckkehr" hidden></button><button id="blick">Ganze Insel</button></div></div>
+<div class="flaeche" id="bauflaeche">
+<section class="tafel szene" aria-label="Dein Modell"><div id="raum"><p id="raummeldung" role="status">3D-Ansicht wird geladen …</p></div></section>
+<aside class="tafel ablagetafel" id="bauablage" aria-label="Teileablage" hidden><strong>Ablage</strong><div id="ablage"></div></aside>
+</div>
+<p id="meldung" role="status">Wähle ein Teil und tippe auf seinen Platz. Ziehen dreht die Ansicht, zwei Finger oder das Mausrad zoomen.</p>
+<div class="leiste aktionen" id="bauaktionen" hidden><button id="zurueck">Zurück</button><button id="zeig" class="haupt">Zeig es mir</button><button id="vonvorn">Von vorn</button></div>
+<div id="ohne3d" class="tafel" hidden><p>Die 3D-Ansicht ist hier nicht verfügbar.</p><a class="knopf" href="anleitung.html">Zur Bauanleitung</a></div>
+<dialog id="frage" aria-labelledby="fragetitel"><h2 id="fragetitel">Von vorn anfangen?</h2><p>Dein bisheriger Baustand wird gelöscht.</p><div class="knoepfe"><button id="frage-nein" autofocus>Behalten</button><button id="frage-ja">Neu anfangen</button></div></dialog>
+<noscript><p>Der Bauraum braucht JavaScript. <a href="anleitung.html">Zur Bauanleitung</a></p></noscript>
+</main>
+<script type="module" src="js/bauraum.js"></script>
