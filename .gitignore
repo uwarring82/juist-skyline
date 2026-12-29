@@ -2,3 +2,7 @@
 node_modules/
 
 __pycache__/
+
+# Private Bestellungen und lokale Prüfberichte
+/privat/
+/ausgabe/

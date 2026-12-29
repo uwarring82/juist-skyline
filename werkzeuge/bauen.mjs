@@ -23,11 +23,7 @@ const FARBEN = {
   'Reddish Brown': 'Rotbraun', 'Sand Blue': 'Sandblau', 'Sand Green': 'Sandgrün', 'Tan': 'Beige',
   'Trans Clear': 'Transparent', 'White': 'Weiß', 'Yellow': 'Gelb',
 };
-const LDRAWFARBE = {
-  'Black': 0, 'Blue': 1, 'Dark Azure': 321, 'Dark Blue': 272, 'Dark Bluish Grey': 72, 'Dark Green': 288, 'Dark Red': 320,
-  'Dark Tan': 28, 'Green': 2, 'Light Bluish Grey': 71, 'Medium Azure': 322, 'Red': 4, 'Reddish Brown': 70,
-  'Sand Blue': 379, 'Sand Green': 378, 'Tan': 19, 'Trans Clear': 47, 'White': 15, 'Yellow': 14,
-};
+const LDRAWFARBE = JSON.parse(lies('werkzeuge/skyline/ldrawfarben.json'));
 const SONDERNAMEN = {
   'Brick 1 × 1 Round with Hollow Stud': 'Rundstein 1 × 1, hohle Noppe',
   'Brick 1 × 1 × 0.667 with Curved Top': 'Stein 1 × 1 × ⅔, oben gerundet',
@@ -111,6 +107,12 @@ schreib('daten/sortierliste.csv', csv(sortier));
 const gesamt = new Map();
 for (const g of seiten) for (const [id] of g.items) gesamt.set(id, (gesamt.get(id) || 0) + 1);
 schreib('daten/teileliste.csv', csv([['Elementnummer', 'Teil', 'Farbe', 'Bezeichnung', 'Anzahl'], ...[...gesamt].sort(ordnung).map(([id, n]) => [id, teile[id][3], teile[id][1], teile[id][0], n])]));
+
+// Eigene maschinenlesbare Bestellliste, unabhängig von Such- und Abschnittsfiltern.
+if (gesamt.size > 200 || [...gesamt.values()].some(n => n > 999))
+  throw new Error('Bestellung aufteilen (max. 200 Sorten, je 999 Stück)');
+schreib('daten/pick-a-brick.csv', 'elementId,quantity\n' +
+  [...gesamt.keys()].sort().map(id => `${id},${gesamt.get(id)}\n`).join(''));
 
 // --- Seite teileliste.html: eine Zeile je Element, data-n = Anzahl je Bauabschnitt
 const h = t => String(t).replace(/[&<>"]/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[z]);

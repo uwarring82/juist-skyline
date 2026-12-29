@@ -53,6 +53,19 @@
 .treffer,.liste td,.sorte input,.gruppenkopf h2 {scroll-margin-top:106px}
 
 /* Gesamtliste */
+#bestellung {border:1px solid var(--linie);border-radius:14px;padding:0 clamp(12px,2vw,24px);background:var(--karte);margin:18px 0 0}
+#bestellung summary {color:var(--akzent)}
+#bestellung p {margin:0 0 14px;overflow-wrap:anywhere}
+#bestellung :is(#format,small) {color:var(--leise);font-size:14px}
+#bestellung :is(label,#ergebnis,li) {font-weight:600}
+#bestellung :is(textarea,input) {display:block;width:100%;max-width:42rem;margin:6px 0 12px;color:inherit;font-size:16px}
+#bestellung input::file-selector-button {min-height:44px;background:var(--grund);color:inherit;border:1px solid var(--linie);border-radius:12px;padding:0 12px}
+#bestellung textarea {padding:10px;background:var(--grund);border:1px solid var(--linie);border-radius:10px;resize:vertical}
+#bestellung .knoepfe {margin:12px 0;gap:6px 16px}
+#abweichungen h2 {font-size:24px;margin:20px 0 8px}
+#abweichungen ul {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 18px;list-style:none;padding:0;margin:0 0 16px}
+#abweichungen li {border-top:1px solid var(--linie);padding-top:8px;font-variant-numeric:tabular-nums}
+#abweichungen small {display:block;font-weight:400}
 .liste {overflow:hidden}
 .liste table {min-width:0;background:none;border:0;border-collapse:collapse}
 .liste :is(th,td) {padding:13px var(--listenrand);font-size:16px;line-height:1.35}
@@ -127,6 +140,7 @@
   .treffer,.liste td,.sorte input,.gruppenkopf h2 {scroll-margin-top:12px}
 }
 @media print {
+  #bestellung {display:none}
   .seite:is(.teileliste,.sortierliste) main {
     --grund:white;--karte:white;--leise:#444;--akzent:#111;--tinte:#111;--linie:#bbb;--sand:black;
     --bildbreite:34px;--bildabstand:8px;--listenrand:6px;color:black;

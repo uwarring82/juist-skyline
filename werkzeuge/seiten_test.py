@@ -1,7 +1,7 @@
 """Alle Seiten mit Playwright prüfen. Ohne --live werden die Dateien aus docs/ verwendet."""
 import os
 from playwright.sync_api import sync_playwright
-from rundgang_test import adresse
+from rundgang_test import DOCS, adresse
 
 SEITEN = ('index.html', 'sehenswertes.html', 'zeitreise.html', 'skyline.html',
           'anleitung.html', 'bauraum.html', 'teileliste.html', 'sortierliste.html', 'projekt.html')
@@ -42,6 +42,24 @@ def listen(p, name):
         assert zeilen.count() == alle
         p.fill('#suche', '4159553')
         assert zeilen.count() == 1 and '4159553' in zeilen.inner_text()
+        # Die Suche blendet die grünen Platten aus. Der Abgleich muss sie dennoch zählen.
+        p.click('#bestellung summary')
+        csv = (DOCS / 'daten/pick-a-brick.csv').read_text(encoding='utf-8')
+        bestand = csv.replace('346028,24\n', '')
+        p.set_input_files('#datei', {'name': 'bestand.csv', 'mimeType': 'text/csv', 'buffer': bestand.encode()})
+        p.click('#vergleichen')
+        assert p.inner_text('#ergebnis') == '24 Teile fehlen.'
+        assert p.locator('#abweichungen li').count() == 1 and '346028' in p.inner_text('#abweichungen')
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        with p.expect_download() as datei:
+            p.click('#fehlteile')
+        assert datei.value.path().read_text().splitlines() == ['elementId,quantity', '346028,24']
+        p.fill('#eingabe', 'elementId,quantity,error\n346028,24,unavailable')
+        assert p.is_hidden('#fehlteile') and not p.inner_text('#abweichungen')
+        p.click('#vergleichen')
+        assert 'Kopfzeile' in p.inner_text('#ergebnis') and p.is_hidden('#fehlteile')
+        p.click('#verwerfen')
+        assert not p.input_value('#eingabe') and not p.input_value('#datei')
     if name == 'sortierliste.html':
         haken = p.locator('#liste input[type=checkbox]').first
         haken.check()

@@ -1,0 +1,50 @@
+{
+  "hinweis": "Synthetische Ibiza-Skizze mit Bucht, Pinien und weißen Häusern. Keine Geodaten und kein maßstäbliches Inselmodell.",
+  "farben": {"M": "Dark Blue", "S": "Tan", "P": "Green", "H": "White", "D": "Dark Red"},
+  "lagen": [
+    {
+      "name": "Mittelmeer", "art": "Plate",
+      "zeilen": [
+        "MMMMMMMMMM",
+        "MMMMMMMMMM",
+        "MMMMMMMMMM",
+        "MMMMMMMMMM",
+        "MMMMMMMMMM",
+        "MMMMMMMMMM"
+      ]
+    },
+    {
+      "name": "Sandbucht", "art": "Plate",
+      "zeilen": [
+        "..........",
+        "...SSSSSS.",
+        "..SSSSSSS.",
+        ".SSSSSSS..",
+        ".SSS..SS..",
+        ".........."
+      ]
+    },
+    {
+      "name": "Pinien und Altstadt", "art": "Brick",
+      "zeilen": [
+        "..........",
+        "...PPPP...",
+        "..PPPHHH..",
+        "..PP.HHH..",
+        "..........",
+        ".........."
+      ]
+    },
+    {
+      "name": "Dach", "art": "Plate",
+      "zeilen": [
+        "..........",
+        "..........",
+        ".....DDD..",
+        ".....DDD..",
+        "..........",
+        ".........."
+      ]
+    }
+  ]
+}

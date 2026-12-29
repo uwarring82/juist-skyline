@@ -9,6 +9,7 @@ const lies = f => fs.readFileSync(path.join(W, f), 'utf8');
 let fehler = 0;
 const pruefe = (name, ok, info = '') => { if (!ok) fehler++; console.log((ok ? 'ok     ' : 'FEHLER ') + name + (info !== '' ? ': ' + info : '')); };
 const { seiten, teile } = JSON.parse(lies('docs/daten/plan.json')), quelle = JSON.parse(lies('quelle/plan.json')), lagen = JSON.parse(lies('docs/daten/lagen.json'));
+const farbcodes = JSON.parse(lies('werkzeuge/skyline/ldrawfarben.json'));
 const ldr = [[]];
 for (const z of lies('docs/daten/juist.ldr').split(/\r?\n/)) { if (z.startsWith('0 STEP')) ldr.push([]); else if (z.startsWith('1 ')) ldr.at(-1).push(z.trim().split(/\s+/)); }
 const alle = seiten.flatMap(g => g.items.map(i => ({ s: g.s, i })));
@@ -18,9 +19,9 @@ pruefe('220 Blätter, 12 Abschnitte', seiten.length === 220 && new Set(seiten.ma
 pruefe('Teile je Blatt wie im Original', seiten.every((g, i) => JSON.stringify(g.items) === JSON.stringify(quelle.pages[i].items) && g.s === quelle.pages[i].s && g.n === quelle.pages[i].n));
 pruefe('193 Schritte und 1803 Teile im LDraw-Modell', ldr.length === 193 && ldr.flat().length === 1803);
 // Teil + Lage beider Datensätze müssen je Schritt als Mengen übereinstimmen
-const a = alle.map(({ s, i }, k) => [s, teile[i[0]][3], ...lagen[k]].join(' ')).sort();
-const b = ldr.flatMap((st, i) => st.map(f => [i + 1, f.slice(14).join(' ').replace('.dat', ''), ...f.slice(2, 14).map(Number)].join(' '))).sort();
-pruefe('3D-Lagen = LDraw-Zeilen, jedes Teil genau einmal', a.length === 1803 && JSON.stringify(a) === JSON.stringify(b));
+const a = alle.map(({ s, i }, k) => [s, teile[i[0]][3], farbcodes[quelle.parts[i[0]][1]], ...lagen[k]].join(' ')).sort();
+const b = ldr.flatMap((st, i) => st.map(f => [i + 1, f.slice(14).join(' ').replace('.dat', ''), Number(f[1]), ...f.slice(2, 14).map(Number)].join(' '))).sort();
+pruefe('3D-Lagen und Farben = LDraw-Zeilen, jedes Teil genau einmal', a.length === 1803 && JSON.stringify(a) === JSON.stringify(b));
 pruefe('keine doppelte Lage', new Set(a).size === 1803);
 const zahl = f => lies('docs/daten/' + f).trim().split(/\r?\n/).slice(1).reduce((s, z) => s + Number(z.slice(z.lastIndexOf(';') + 1)), 0);
 pruefe('Sortierliste ergibt 1803', zahl('sortierliste.csv') === 1803);
@@ -46,6 +47,17 @@ pruefe('Bauabschnitt steht in der festen Kopfzeile', /<div class="baustand">.*<h
 const zeilen = [...lies('docs/teileliste.html').matchAll(/<tr data-n="([\d ]+)"><td><span>(\d+)<\/span>.*?Element (\d+)<\/small>.*?<a href="([^"]+)" target="_blank" rel="noopener noreferrer"/g)];
 const csvZeilen = new Map(lies('docs/daten/teileliste.csv').trim().split(/\r?\n/).slice(1).map(z => [z.split(';')[0], Number(z.slice(z.lastIndexOf(';') + 1))]));
 pruefe('Teileliste: 195 Zeilen, 1803 Teile, Mengen wie CSV und je Abschnitt', zeilen.length === 195 && zeilen.reduce((s, z) => s + Number(z[2]), 0) === 1803 && zeilen.every(z => csvZeilen.get(z[3]) === Number(z[2]) && z[1].split(' ').length === 12 && z[1].split(' ').reduce((s, v) => s + Number(v), 0) === Number(z[2])));
+const gruppen = [...new Set(seiten.map(g => g.name))];
+const jeGruppe = gruppen.map(name => {
+  const mengen = new Map();
+  for (const seite of seiten.filter(g => g.name === name))
+    for (const [id] of seite.items) mengen.set(id, (mengen.get(id) || 0) + 1);
+  return mengen;
+});
+pruefe('Teileliste: jede Elementnummer im richtigen Abschnitt',
+  zeilen.every(z => z[1] === jeGruppe.map(m => m.get(z[3]) || 0).join(' ')));
+pruefe('Teileliste: Bestell-CSV verlinkt und offline verfügbar',
+  lies('docs/teileliste.html').includes('href="daten/pick-a-brick.csv"') && lies('docs/sw.js').includes('"daten/pick-a-brick.csv"'));
 pruefe('Teileliste: 195 Links mit passender Elementnummer', new Set(zeilen.map(z => z[3])).size === 195 && zeilen.every(z => z[4] === 'https://www.lego.com/de-de/pick-and-build/pick-a-brick?query=' + z[3]));
 const kurz = JSON.parse(lies('docs/daten/kurz.json')), ohne = ['Blaue Grundplatte', 'Unterseite'];
 pruefe('Kurztext mit Quelle für jeden Ort-Abschnitt', JSON.stringify([...new Set(seiten.map(g => g.name))].filter(n => !ohne.includes(n)).sort()) === JSON.stringify(Object.keys(kurz).sort()) && Object.values(kurz).every(t => t.includes('<small>(<a href="https://')));

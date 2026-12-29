@@ -68,6 +68,26 @@
   <h1>Teileliste</h1>
   <p>Für die Juister Skyline brauchst du 1.803 Teile in 195 Sorten. Hier findest du die passenden Formen, Farben und Elementnummern.</p>
 </header>
+<details id="bestellung">
+  <summary>Bestellung prüfen und Pick-a-Brick-Liste laden</summary>
+  <p><a download href="daten/pick-a-brick.csv">Einkaufsliste für das ganze Modell laden (CSV)</a></p>
+  <div id="abgleich" hidden>
+    <p><strong>Was hast du tatsächlich?</strong> Prüfe entweder die bestätigte Bestellung oder deinen Bestand einschließlich bereits verbauter Teile. Die Einkaufsliste oben zeigt nur den Bedarf. Der Abgleich gilt immer für das ganze Modell, unabhängig vom Filter.</p>
+    <p id="format">Lade eine CSV oder füge zwei Spalten mit der Kopfzeile <code>elementId,quantity</code> oder <code>Elementnummer;Anzahl</code> ein. Trage je Element eine positive ganze Menge ein. Bei Bestand null lass die Zeile weg. Die Seite verarbeitet deine Eingaben lokal und speichert sie nicht.</p>
+    <label for="datei">CSV-Datei laden</label>
+    <input id="datei" type="file" accept=".csv,.txt,text/csv,text/plain" aria-describedby="format">
+    <label for="eingabe">Liste einfügen oder Mengen bearbeiten</label>
+    <textarea id="eingabe" rows="5" placeholder="elementId,quantity&#10;346028,24" aria-describedby="format" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+    <div class="knoepfe">
+      <button type="button" class="knopf haupt" id="vergleichen">Liste prüfen</button>
+      <button type="button" class="entfernen" id="verwerfen">Eingaben löschen</button>
+    </div>
+    <p id="ergebnis" role="status"></p>
+    <a class="knopf" id="fehlteile" download="juist-fehlteile.csv" hidden>Fehlteile als CSV laden</a>
+    <div id="abweichungen"></div>
+  </div>
+  <noscript>Für den Abgleich auf diesem Gerät ist JavaScript erforderlich.</noscript>
+</details>
 <div class="listenleiste">
   <div id="suchfelder" hidden>
     <label class="suchfeld">

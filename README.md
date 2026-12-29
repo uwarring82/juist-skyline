@@ -5,6 +5,16 @@ drehbarer 3D-Ansicht des Modells nach jedem Schritt. Privates, nicht-kommerziell
 
 **Seite:** <https://uwarring82.github.io/juist-skyline/>
 
+## Bestellen, prüfen und entwerfen
+
+Die [Bestell-CSV für Pick a Brick](docs/daten/pick-a-brick.csv) enthält den Gesamtbedarf. Auf der Teileliste lässt sich eine bestätigte Bestellung oder der tatsächlich gezählte Bestand lokal abgleichen. Für Juist werden 24 grüne Platten 1 × 8 benötigt (Element 346028).
+
+Der [Prüfbericht](berichte/juist.md) verlinkt die betroffenen Bauschritte und gibt Vorschläge für größere Platten und Steine. Die [Werkzeuganleitung](werkzeuge/skyline/README.md) zeigt den Abgleich mehrerer Lieferungen und den Entwurf eines weiteren Modells anhand einer kleinen [Ibiza-Skizze](beispiele/ibiza.json).
+
+```sh
+bash werkzeuge/ci.sh  # Listen, Verbund, Entwurf und reproduzierbare Website
+```
+
 ## [Virtueller Bauraum](https://uwarring82.github.io/juist-skyline/bauraum.html)
 
 Baut das Modell im Browser in der Reihenfolge der Anleitung: Teil in der Ablage wählen, Platz antippen oder das Teil dorthin ziehen. „Zeig es mir“ setzt ein Teil von selbst. Der Stand bleibt im lokalen Speicher des Browsers. Ohne WebGL führt die Seite zur Anleitung.
