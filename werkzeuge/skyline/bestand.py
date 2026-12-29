@@ -88,6 +88,32 @@ def bestell_csv(mengen):
     return "\n".join(zeilen) + "\n"
 
 
+def bestellungen(mengen):
+    """Große Modelle verlustfrei auf mehrere vollständige Aufträge verteilen."""
+    if not mengen:
+        return {}
+    if any(type(n) is not int or n <= 0 for n in mengen.values()):
+        raise ValueError("Alle Bestellmengen müssen positive ganze Zahlen sein")
+    lose = [(n + 998) // 999 for n in mengen.values()]
+    anzahl = max(max(lose), (sum(lose) + 199) // 200)
+    auftraege = [{} for _ in range(anzahl)]
+    # Aufeinanderfolgende Lose desselben Elements landen in verschiedenen
+    # Aufträgen. Der Rundlauf balanciert zugleich die Anzahl der Positionen.
+    index = 0
+    for e, n in sorted(mengen.items()):
+        for start in range(0, n, 999):
+            auftraege[index % anzahl][e] = min(999, n - start)
+            index += 1
+    dateien, gelesen = {}, Counter()
+    for i, auftrag in enumerate(auftraege, 1):
+        name = "pick-a-brick.csv" if anzahl == 1 else f"pick-a-brick-{i:03d}.csv"
+        dateien[name] = bestell_csv(auftrag)
+        gelesen.update(importiere(dateien[name]))
+    if gelesen != mengen:
+        raise ValueError("Gesamtbedarf nach Aufteilung nicht vollständig")
+    return dateien
+
+
 def abgleich(plan, ist):
     """Bei einer Teilmenge die vorhandenen Stücke in Baureihenfolge zuweisen."""
     je = bedarf(plan)

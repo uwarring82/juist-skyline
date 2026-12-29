@@ -125,8 +125,14 @@ def _kandidaten(gruppen, raum, angebote):
                 if not teile:
                     continue
                 fugen, durchgehend = _fugen(feld, raum, rand, oben, _HOEHE[art])
+                schritte = sorted({p.schritt for p in teile})
+                # Nur belegte Noppen auf bereits gesetzten Standardteilen zählen.
+                # Die Reihenfolge innerhalb eines Schrittes ist nicht garantiert.
+                schicht = oben - _HOEHE[art] - 1
+                unten = (raum.get((i, j, schicht)) for i, j in _zellen(*rand))
+                auflage = sum(1 for p in unten if p and p.schritt < schritte[0])
                 yield {
-                    "abschnitt": abschnitt, "schritte": sorted({p.schritt for p in teile}),
+                    "abschnitt": abschnitt, "schritte": schritte, "auflage": auflage,
                     "farbe": farbe, "art": art, "x": x, "y": y, "oben": oben,
                     "breite": b, "tiefe": t, "ersatz": ersatz,
                     "teile": [p._asdict() for p in teile],

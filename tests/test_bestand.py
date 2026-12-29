@@ -1,12 +1,13 @@
 """Regressionen aus dem Probebau und manipulierter Stücklistenexport."""
 
+from collections import Counter
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
 
-from werkzeuge.skyline.bestand import abgleich, bedarf, bestell_csv, importiere, lesen, summen
+from werkzeuge.skyline.bestand import abgleich, bedarf, bestell_csv, bestellungen, importiere, lesen, summen
 from werkzeuge.skyline.pruefung import pruefe_csv, pruefe_juist, pruefe_ldraw
 from werkzeuge.skyline.verbund import analysiere
 
@@ -111,3 +112,18 @@ class BestandTest(unittest.TestCase):
             selbst.write_text("Manuelle Bearbeitung")
             self.assertEqual(cli(*args).returncode, 2)
             self.assertEqual(selbst.read_text(), "Manuelle Bearbeitung")
+
+    def test_grosse_modelle_aufteilen_und_wieder_einlesen(self):
+        for sorten, menge, erwartet in [(200, 999, 1), (201, 1, 2), (1, 1999, 3), (201, 1000, 3)]:
+            soll = {str(100000 + i): menge for i in range(sorten)}
+            auftraege = bestellungen(soll)
+            self.assertEqual(len(auftraege), erwartet)
+            ist = Counter()
+            for inhalt in auftraege.values():
+                posten = importiere(inhalt)
+                self.assertLessEqual(len(posten), 200)
+                self.assertLessEqual(max(posten.values()), 999)
+                ist.update(posten)
+            self.assertEqual(ist, soll)
+        self.assertEqual(bestellungen(SOLL), {"pick-a-brick.csv": bestell_csv(SOLL)})
+        self.assertEqual(bestellungen({}), {})

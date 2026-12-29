@@ -10,12 +10,17 @@ URL = "https://uwarring82.github.io/juist-skyline/anleitung.html#blatt-"
 def kurzbericht(r):
     quer = sum(len(k["schritte"]) > 1 for k in r["kandidaten"])
     wahl = [r["kandidaten"][i] for i in r["auswahl"]]
+    if not r["kandidaten"]:
+        return (f"{r['geprueft']} Standardteile geprüft, {r['uebersprungen']} ausgenommen. "
+                "Keine Zusammenlegung mit dem gewählten Katalog gefunden.")
+    voll = sum(k["auflage"] == k["breite"] * k["tiefe"] for k in wahl)
     return (f"{r['geprueft']} Standardteile geprüft, {r['uebersprungen']} ausgenommen. "
             f"{len(r['kandidaten'])} Möglichkeiten, davon {quer} über Schrittgrenzen. "
             f"{len(wahl)} Vorschläge im jeweiligen Schritt ohne doppelte Verwendung "
             f"von Originalteilen. Damit wären es {r['eingespart']} Teile weniger. "
             f"Bei {sum(k['durchgehend'] > 0 for k in wahl)} Vorschlägen entfällt mindestens "
-            "eine Fuge, die sich in einer Nachbarlage fortsetzt.")
+            "eine Fuge, die sich in einer Nachbarlage fortsetzt. "
+            f"{voll} der {len(wahl)} Vorschläge haben bereits vor dem Schritt volle Auflage auf Standardteilen.")
 
 
 def _zeile(k, teile):
@@ -26,12 +31,16 @@ def _zeile(k, teile):
     vorher = " + ".join(f"{n} × {e}" for e, n in sorted(alt.items()))
     nr = k["ersatz"]
     form, farbe = teile[nr][:2]
+
     def bereich(start, laenge):
         return str(start + 1) if laenge == 1 else f"{start + 1}–{start + laenge}"
+
+    flaeche = k["breite"] * k["tiefe"]
+    auflage = "voll" if k["auflage"] == flaeche else f"**{k['auflage']} von {flaeche}**"
     spalten = bereich(k["x"], k["breite"])
     reihen = bereich(k["y"], k["tiefe"])
     return (f"| {schritte} | {links} | {spalten} / {reihen} / {k['oben']} | {vorher} | "
-            f"{form}, {farbe} ({nr}) | {k['durchgehend']} / {k['fugen']} |")
+            f"{form}, {farbe} ({nr}) | {k['durchgehend']} / {k['fugen']} | {auflage} |")
 
 
 def juist_bericht(plan, web, r):
@@ -66,6 +75,9 @@ def juist_bericht(plan, web, r):
         "Fugenlänge. Die Werte einzelner Varianten lassen sich wegen gemeinsamer Nachbarlagen "
         "nicht zu einem Festigkeitsgewinn addieren. Spalten und Reihen entsprechen den Zahlen "
         "der Anleitung ab 1. Die Höhe ist die Oberkante in Plattenhöhen.", "",
+        "**Auflage** zählt ausschließlich Noppen direkt unter der Ersatzfläche auf Standardteilen "
+        "aus früheren Schritten. Bei einer Teilauflage können z. B. auch Dachgruppen tragen. "
+        "Fett gesetzte Werte erfordern deshalb eine Sichtprüfung.", "",
         "Zuerst die Varianten mit übereinanderliegenden Fugen probebauen. Dabei Auflage, "
         "Reihenfolge, Zugänglichkeit und sichtbare Fugen prüfen. "
         "[Methode und Grenzen](../werkzeuge/skyline/README.md)", "",
@@ -79,8 +91,8 @@ def juist_bericht(plan, web, r):
         if treffer is quer:
             text.extend(["Diese Alternativen können dieselben Teile beanspruchen. Sie sind von der "
                          "Auswahl und der errechneten Einsparung ausgeschlossen.", ""])
-        text.extend(["| Schritt | Blatt | Spalten / Reihen / Höhe | Bisherige Elemente | Ein Ersatz | Fugen |",
-                     "|---|---|---|---|---|---|"])
+        text.extend(["| Schritt | Blatt | Spalten / Reihen / Höhe | Bisherige Elemente | Ein Ersatz | Fugen | Auflage |",
+                     "|---|---|---|---|---|---|---|"])
         text.extend(_zeile(k, web["teile"]) for k in treffer)
         text.append("")
     return "\n".join(text)

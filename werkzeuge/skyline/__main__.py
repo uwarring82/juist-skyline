@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from .bestand import abgleich, bedarf, bestell_csv, importiere, lesen, summen
+from .bestand import abgleich, bedarf, bestell_csv, bestellungen, importiere, lesen, summen
 from .bericht import juist_bericht, kurzbericht
 from .entwurf import entwerfe, ldraw
 from .pruefung import pruefe_juist, pruefe_ldraw
@@ -25,8 +25,11 @@ def argumente():
     pruefen.add_argument("--aktualisieren", action="store_true", help="Verbundbericht neu schreiben")
     vergleichen = befehle.add_parser("abgleich", help="Bestellung oder Bestand mit dem Bauplan vergleichen")
     vergleichen.add_argument("dateien", type=Path, nargs="+", help="getrennte Lieferungen werden addiert")
-    vergleichen.add_argument("--fehlteile", type=Path, help="nur Fehlmengen als Bestell-CSV ausgeben")
+    ziel = vergleichen.add_mutually_exclusive_group()
+    ziel.add_argument("--pakete", type=Path, help="Fehlmengen in neuen Ordner aufteilen")
+    ziel.add_argument("--fehlteile", type=Path, help="nur Fehlmengen als Bestell-CSV ausgeben")
     export = befehle.add_parser("export", help="vollständige Bestell-CSV auf stdout ausgeben")
+    export.add_argument("--pakete", type=Path, help="Bestelllisten in neuen Ordner aufteilen")
     verbund = befehle.add_parser("verbund", help="Fugen und mögliche Zusammenlegungen prüfen")
     verbund.add_argument("--json", type=Path, help="alle Varianten mit Koordinaten speichern")
     verbund.add_argument("--ohne", action="append", default=[], help="Element als Ersatz ausschließen (wiederholbar)")
@@ -45,6 +48,18 @@ def schreibe(ziel, text, *, ersetzen=False):
     ziel.parent.mkdir(parents=True, exist_ok=True)
     with ziel.open("w" if ersetzen else "x", encoding="utf-8") as f:
         f.write(text)
+
+
+def ordner(ziel, dateien):
+    if ziel.exists() or ziel.is_symlink():
+        raise ValueError("Bitte einen neuen Zielordner wählen")
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=ziel.parent) as tmp:
+        for name, inhalt in dateien.items():
+            schreibe(Path(tmp) / name, inhalt)
+        Path(tmp).rename(ziel)
+    n = sum(name.endswith(".csv") for name in dateien)
+    print(f"{n} {'Bestelldatei' if n == 1 else 'Bestelldateien'} in {ziel}")
 
 
 def als_json(daten):
@@ -71,6 +86,8 @@ def vergleiche_dateien(plan, args):
         print(f"{z['element']} · {z['name']} · {z['farbe']} · Soll {z['soll']}, Ist {z['ist']} · {text}")
     if args.fehlteile:
         schreibe(args.fehlteile, bestell_csv(fehlt))
+    if args.pakete:
+        ordner(args.pakete, bestellungen(fehlt))
     return int(bool(diff))
 
 
@@ -96,21 +113,19 @@ def main(args):
         modell = ldraw(plan, farben)
         pruefe_ldraw(plan, modell, farben)
         mengen = summen(bedarf(plan))
-        dateien = {"plan.json": als_json(plan), "modell.ldr": modell, "pick-a-brick.csv": bestell_csv(mengen)}
-        if args.ziel.exists() or args.ziel.is_symlink():
-            raise ValueError("Für den Entwurf bitte einen neuen Zielordner wählen")
-        args.ziel.parent.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(dir=args.ziel.parent) as tmp:
-            for name, inhalt in dateien.items():
-                schreibe(Path(tmp) / name, inhalt)
-            Path(tmp).rename(args.ziel)
+        dateien = {"plan.json": als_json(plan), "modell.ldr": modell, **bestellungen(mengen)}
+        ordner(args.ziel, dateien)
         print(f"{args.ziel} · {len(plan['pages'])} Schritte, {sum(mengen.values())} Teile in {len(mengen)} Sorten.")
         return 0
     plan = lesen(args.plan)
     if args.befehl == "abgleich":
         return vergleiche_dateien(plan, args)
     if args.befehl == "export":
-        sys.stdout.write(bestell_csv(summen(bedarf(plan))))
+        mengen = summen(bedarf(plan))
+        if args.pakete:
+            ordner(args.pakete, bestellungen(mengen))
+        else:
+            sys.stdout.write(bestell_csv(mengen))
         return 0
     bedarf(plan)
     r = analysiere(plan, katalog, ohne=args.ohne)

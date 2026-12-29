@@ -97,6 +97,16 @@ class VerbundTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Falsches Maß"):
             analysiere(plan(blatt(eins(id_="b"))))
 
+    def test_auflage_nur_direkt_und_vor_schrittbeginn(self):
+        for unten, erwartet in [((), 0), ((eins(), eins(1)), 2),
+                                 ((eins(), eins(1, z=0)), 1)]:
+            p = plan(blatt(*unten), blatt(eins(z=2), eins(1, z=2), s=2))
+            r = analysiere(p)
+            oben = next(k for k in r["kandidaten"] if k["oben"] == 2)
+            self.assertEqual(oben["auflage"], erwartet)
+        p = plan(blatt(eins(), eins(1), eins(z=2), eins(1, z=2)))
+        self.assertTrue(all(k["auflage"] == 0 for k in analysiere(p)["kandidaten"]))
+
     def test_juist(self):
         pfad = Path(__file__).resolve().parents[1] / "quelle/plan.json"
         p = json.loads(pfad.read_text(encoding="utf-8"))
@@ -122,5 +132,6 @@ class VerbundTest(unittest.TestCase):
         self.assertTrue(any(k["schritte"] == [33] and k["ersatz"] == "4113988"
                             and k["durchgehend"] == 4 for k in auswahl))
         self.assertTrue(any(k["schritte"] == [43, 44] and k["ersatz"] == "303428"
+                            and k["auflage"] == 16
                             and [t["element"] for t in k["teile"]] == ["346028", "346028"]
                             for k in r["kandidaten"]))
