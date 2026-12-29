@@ -11,6 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          path: juist-skyline
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: open-brick-atlas/skyline-toolset
+          ref: 47fceff7d874f90c299e91e2c82eb8f9a1c878c8
+          path: skyline-toolset
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -18,5 +25,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Listen, Verbund, Entwurf und reproduzierbare Website prüfen
+      - name: Juister Listen, Verbund und reproduzierbare Website prüfen
+        working-directory: juist-skyline
         run: bash werkzeuge/ci.sh

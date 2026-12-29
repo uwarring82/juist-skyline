@@ -2,12 +2,19 @@
 # Lokaler Prüflauf und GitHub Actions verwenden dieselben Schritte.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-programm=(python3 -m werkzeuge.skyline)
+toolset=${SKYLINE_TOOLSET:-../skyline-toolset}
+if [[ ! -f "$toolset/skyline/__init__.py" ]]; then
+  echo "skyline-toolset fehlt in $toolset. Siehe README.md oder SKYLINE_TOOLSET setzen." >&2
+  exit 2
+fi
+export SKYLINE_TOOLSET="$(cd "$toolset" && pwd)"
+export PYTHONPATH="$SKYLINE_TOOLSET${PYTHONPATH:+:$PYTHONPATH}"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # Erst die unveränderten Ausgaben prüfen. Ein Neubau könnte einen Fehler verdecken.
-"${programm[@]}" pruefen | tee "$tmp/befund"
+diff -u "$SKYLINE_TOOLSET/web/bestellung.mjs" docs/js/bestellung.mjs
+python3 -m werkzeuge.skyline pruefen | tee "$tmp/befund"
 if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
   cat "$tmp/befund" >> "$GITHUB_STEP_SUMMARY"
 fi
@@ -15,11 +22,6 @@ node werkzeuge/pruefen.mjs
 python3 -m unittest discover -s tests -v
 node --test tests/*.test.mjs
 node werkzeuge/sonnentest.mjs
-
-# Kleiner, eigenständiger Entwurf ohne feste Juist-Zahlen.
-"${programm[@]}" entwurf beispiele/ibiza.json --ziel "$tmp/ibiza"
-"${programm[@]}" verbund --plan "$tmp/ibiza/plan.json" --katalog quelle/plan.json --streng
-"${programm[@]}" abgleich --plan "$tmp/ibiza/plan.json" "$tmp/ibiza/pick-a-brick.csv"
 
 # Auch lokal keine noch nicht eingecheckten Dateien überschreiben.
 cp -R docs quelle werkzeuge "$tmp/"

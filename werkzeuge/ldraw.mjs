@@ -2,6 +2,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+const toolset = path.resolve(import.meta.dirname, '..', process.env.SKYLINE_TOOLSET || '../skyline-toolset');
+export const farbcodes = JSON.parse(fs.readFileSync(path.join(toolset, 'skyline/ldrawfarben.json'), 'utf8'));
+
 export function teilflaechen(ordner) {
   const index = JSON.parse(fs.readFileSync(path.join(ordner, 'index.json'), 'utf8'));
   const buendel = new Map();

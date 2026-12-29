@@ -5,15 +5,21 @@ drehbarer 3D-Ansicht des Modells nach jedem Schritt. Privates, nicht-kommerziell
 
 **Seite:** <https://uwarring82.github.io/juist-skyline/>
 
-## Bestellen, prüfen und entwerfen
+## Bestellen und prüfen
 
 Die [Bestell-CSV für Pick a Brick](docs/daten/pick-a-brick.csv) enthält den Gesamtbedarf. Auf der Teileliste lässt sich eine bestätigte Bestellung oder der tatsächlich gezählte Bestand lokal abgleichen. Für Juist werden 24 grüne Platten 1 × 8 benötigt (Element 346028).
 
-Der [Prüfbericht](berichte/juist.md) verlinkt die betroffenen Bauschritte und gibt Vorschläge für größere Platten und Steine. Die [Werkzeuganleitung](werkzeuge/skyline/README.md) zeigt den Abgleich mehrerer Lieferungen und den Entwurf eines weiteren Modells anhand einer kleinen [Ibiza-Skizze](beispiele/ibiza.json).
+Der [Prüfbericht](berichte/juist.md) verlinkt die betroffenen Bauschritte und gibt Vorschläge für größere Platten und Steine. Die [Werkzeuganleitung](werkzeuge/skyline/README.md) zeigt den Abgleich mehrerer Lieferungen und erklärt die Auswahl der Varianten. [Ibiza](https://github.com/open-brick-atlas/ibiza-skyline) verwendet dieselben Modellwerkzeuge in einem eigenen Repository.
+
+Für den lokalen Prüflauf mit Python 3.12 und Node.js 24 das [Skyline-Toolset](https://github.com/open-brick-atlas/skyline-toolset) neben diesem Projekt auschecken. Die folgenden Befehle im Juist-Projekt verwenden dieselbe Version wie die [CI](.github/workflows/skyline.yml).
 
 ```sh
-bash werkzeuge/ci.sh  # Listen, Verbund, Entwurf und reproduzierbare Website
+git clone https://github.com/open-brick-atlas/skyline-toolset.git ../skyline-toolset
+git -C ../skyline-toolset checkout --detach "$(awk '/^ +ref:/ {print $2; exit}' .github/workflows/skyline.yml)"
+bash werkzeuge/ci.sh
 ```
+
+Ist das Toolset bereits vorhanden, genügt der letzte Befehl. Über `SKYLINE_TOOLSET` lässt sich ein anderer Pfad angeben. Die veröffentlichte Website funktioniert eigenständig und behält den lokalen Bestellabgleich auch offline.
 
 ## [Virtueller Bauraum](https://uwarring82.github.io/juist-skyline/bauraum.html)
 

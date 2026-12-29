@@ -3,13 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { farbcodes } from './ldraw.mjs';
 import * as K from '../docs/js/baukern.js';
 const W = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lies = f => fs.readFileSync(path.join(W, f), 'utf8');
 let fehler = 0;
 const pruefe = (name, ok, info = '') => { if (!ok) fehler++; console.log((ok ? 'ok     ' : 'FEHLER ') + name + (info !== '' ? ': ' + info : '')); };
 const { seiten, teile } = JSON.parse(lies('docs/daten/plan.json')), quelle = JSON.parse(lies('quelle/plan.json')), lagen = JSON.parse(lies('docs/daten/lagen.json'));
-const farbcodes = JSON.parse(lies('werkzeuge/skyline/ldrawfarben.json'));
 const ldr = [[]];
 for (const z of lies('docs/daten/juist.ldr').split(/\r?\n/)) { if (z.startsWith('0 STEP')) ldr.push([]); else if (z.startsWith('1 ')) ldr.at(-1).push(z.trim().split(/\s+/)); }
 const alle = seiten.flatMap(g => g.items.map(i => ({ s: g.s, i })));

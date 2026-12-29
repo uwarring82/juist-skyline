@@ -1,1 +1,1 @@
-"""Bausteinmodelle entwerfen, Bedarf vergleichen und Fugen prüfen."""
+"""Juister Veröffentlichungsvergleich und Prüfbericht."""

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { farbcodes, teilflaechen } from './ldraw.mjs';
 
 const wurzel = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const docs = path.join(wurzel, 'docs');
@@ -23,7 +24,6 @@ const FARBEN = {
   'Reddish Brown': 'Rotbraun', 'Sand Blue': 'Sandblau', 'Sand Green': 'Sandgrün', 'Tan': 'Beige',
   'Trans Clear': 'Transparent', 'White': 'Weiß', 'Yellow': 'Gelb',
 };
-const LDRAWFARBE = JSON.parse(lies('werkzeuge/skyline/ldrawfarben.json'));
 const SONDERNAMEN = {
   'Brick 1 × 1 Round with Hollow Stud': 'Rundstein 1 × 1, hohle Noppe',
   'Brick 1 × 1 × 0.667 with Curved Top': 'Stein 1 × 1 × ⅔, oben gerundet',
@@ -74,7 +74,7 @@ for (const g of plan.pages) for (const [id, x, r, w, h, oben] of g.items) {
   const [, farbe, , nr] = plan.parts[id];
   let bester = null, abstand = Infinity;
   for (const z of schritte[g.s - 1]) {
-    if (!z.frei || z.nr !== nr || z.farbe !== LDRAWFARBE[farbe]) continue;
+    if (!z.frei || z.nr !== nr || z.farbe !== farbcodes[farbe]) continue;
     const v = VERSATZ[nr] || 0;
     const d = Math.hypot(z.lage[0] / 20 + 1 - v * z.lage[5] - x - w / 2, z.lage[2] / 20 + 3 - v * z.lage[11] - r - h / 2, -z.lage[1] / 8 + (TIEFER[nr] || 0) - oben);
     if (d < abstand) { abstand = d; bester = z; }
@@ -128,7 +128,6 @@ fs.writeFileSync(seite, fs.readFileSync(seite, 'utf8').replace('<!--ABSCHNITTE--
 const i = process.argv.indexOf('--bibliothek');
 if (i > 0) {
   const bib = process.argv[i + 1];
-  const { teilflaechen } = await import('./ldraw.mjs');
   const flaechen = teilflaechen(bib);
   const stuecke = [], formen = {};
   let ort = 0;
