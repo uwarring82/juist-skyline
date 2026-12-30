@@ -226,10 +226,10 @@ def zeitleiste(o):
 
 buehne = (W / 'werkzeuge/buehne.html').read_text()
 start = (W / 'werkzeuge/start.html').read_text()
-startlinks = ('<div class="startlinks"><a href="anleitung.html">Zur Bauanleitung <span aria-hidden="true">→</span></a>'
-              '<a href="sehenswertes.html">Insel erkunden</a></div>')
+startlinks = ('<div class="startlinks"><a href="1x/">Inselkarte 1× <span aria-hidden="true">→</span></a>'
+              '<a href="anleitung.html">Bestand bauen</a></div>')
 (W / 'quelle/seiten/index.html').write_text(start.format(anzahl=len(BILDER), buehne=buehne.format(
-    titel="Juist als Skyline", untertitel="1.803 Steine · 193 Schritte", startlinks=startlinks,
+    titel="Juist als Skyline", untertitel="Bestandsmodell · 1.803 Steine · 193 Schritte", startlinks=startlinks,
     karte=karte(nur_bild=True, ziel="sehenswertes.html"))))
 vorlage = (W / 'werkzeuge/rundgang.html').read_text()
 (W / 'quelle/seiten/sehenswertes.html').write_text(vorlage.format(

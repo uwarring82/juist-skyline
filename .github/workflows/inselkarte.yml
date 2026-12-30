@@ -1,0 +1,51 @@
+name: Juist – Maßstab und Baupläne
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: open-brick-atlas/skyline-toolset
+          ref: 10bf923bfba0f1caafb5c3788b31eb5302546de5
+          path: .ci/skyline-toolset
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Gleicher horizontaler und vertikaler Maßstab, Noppen und Einkaufsliste
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.ci/skyline-toolset
+        run: |
+          python3 werkzeuge/juist_test.py -v
+          python3 -m skyline massstab --plan docs/1x/plan.json
+          python3 -m skyline pruefen --plan docs/1x/plan.json --ldraw docs/1x/juist-1x.ldr
+          python3 -m skyline abgleich --plan docs/1x/plan.json docs/1x/pick-a-brick.csv
+          python3 -m skyline verbund --plan docs/1x/plan.json --katalog quelle/plan.json --streng
+          python3 -m skyline stabilitaet --plan docs/1x/plan.json --zusammenhaengend --volle-auflage --max-fugen 0 --max-engstellen 0
+          python3 -m skyline stabilitaet --plan docs/1x/plan.json --gesamt --zusammenhaengend --volle-auflage --max-fugen 71 --max-engstellen 38 --max-abtrennbar 1
+      - name: Reproduzierbarkeit, Cache und Bestandsmodell
+        run: |
+          python3 werkzeuge/geschichte.py
+          python3 werkzeuge/seiten.py
+          node werkzeuge/bauen.mjs
+          git diff --exit-code -- docs quelle
+          node werkzeuge/pruefen.mjs
+          node werkzeuge/sonnentest.mjs
+      - name: 1×-Karte mit WebGL und ohne WebGL
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --only-shell chromium
+          python3 werkzeuge/juist_browser.py

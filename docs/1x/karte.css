@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+:root{--ink:#123348;--paper:#f7f6f1;--line:#c6d6d5;--sea:#00606b;--muted:#435f6f}
+body{background:var(--paper);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;width:min(93%,1300px);margin:auto}
+[hidden]{display:none!important}
+a{color:var(--sea);text-underline-offset:.18em}
+header,.intro,.leiste,.dateien,nav,.regler,.wahl,.teil{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.intro,.leiste{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:14px 0}
+header a{color:inherit;text-decoration:none;font-weight:600;font-size:.95rem}
+.brand{font-size:22px;letter-spacing:.2em}
+nav a:hover{text-decoration:underline}
+h1,h2{font:400 2rem/1.04 Georgia,serif;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(54px,7vw,86px)}
+p{margin:.5em 0;max-width:70ch}
+.intro{margin:21px 0 15px;gap:6px;align-items:center}
+.intro>p{max-width:54ch}
+.label{font-size:13px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:var(--sea)}
+button{cursor:pointer;background:transparent;color:var(--ink);font:600 .92rem/1.15 system-ui;border:1px solid #8da6b1;border-radius:26px;min-height:44px;padding:8px 15px}
+button:hover:enabled{background:#d8e6e5}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);color:white}
+button:disabled{opacity:.55;cursor:default}
+#ufer[aria-pressed=true]:before{display:inline-block;content:'';margin-right:8px;border-top:3px solid #ffd478;width:1em;vertical-align:middle}
+.wahl{gap:4px}
+#ansicht{background:#143452;border-radius:5px;overflow:hidden;margin-top:12px}
+#plan{display:block;width:100%;height:auto}
+#linie{stroke:#ffd478;stroke-width:.124;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+#raum{height:clamp(245px,31vw,450px)}
+#raum canvas{width:100%;height:100%;display:block}
+#hinweis,#stand,#anleitung p{font-size:15px;color:var(--muted)}
+#bau{margin:20px 0 24px;padding-top:20px;border-top:1px solid var(--line)}
+.regler{padding:10px 0}
+#schritt{flex:1;min-width:60px;accent-color:var(--sea);margin:0;height:44px}
+#teile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:7px;margin:12px 0}
+.teil{justify-content:flex-start;border-radius:5px;gap:9px;text-align:left;line-height:1.45}
+.teil i{width:20px;height:20px;border-radius:4px}
+.teil small{display:block;font-weight:400;font-variant-numeric:tabular-nums}
+.dateien{gap:8px 20px;margin-top:8px;font-size:.95rem;font-weight:600}
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:26px 0}
+.infos,footer{border-top:1px solid var(--line)}
+footer{color:var(--muted);font-size:.82rem;padding:16px 0 25px}
+footer p{max-width:120ch}
+:focus-visible{outline:3px solid #ae5420;outline-offset:2px}
+@media(max-width:770px){
+  .infos{grid-template-columns:1fr;gap:14px}
+  .intro>p{max-width:none}
+  .wahl{gap:2px}
+  .regler,.leiste{gap:5px}
+  .regler #schritt{flex-basis:calc(100% - 114px)}
+  button{font-size:.86rem;padding-inline:10px}
+  .dateien{gap:8px 16px}
+  #plan{min-height:120px}
+  #linie{stroke-width:.24}
+  header nav{gap:4px 12px}
+}
+@media(max-width:365px){#ufer[aria-pressed=true]:before{display:none} button{padding-inline:7px;font-size:.82rem}}
+
+.intro strong{white-space:nowrap}
