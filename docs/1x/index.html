@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juist · Inselkarte 1× · Open Brick Atlas</title>
+<meta name="description" content="Juist ohne Überhöhung in 314 Teilen. Vergleiche die Küste mit dem Noppenraster und erkunde das 3D-Modell in 65 Schritten.">
+<link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="1x/karte.css">
+<script type="module" src="1x/karte.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">JUIST</a>
+  <nav aria-label="Projekt">
+    <a href="index.html#bestand">Bestandsmodell</a>
+    <a href="projekt.html#massstab">Methode</a>
+    <a href="https://github.com/uwarring82/juist-skyline">GitHub</a>
+  </nav>
+</header>
+<main>
+<section class="intro">
+  <div><p class="label">Ostfriesische Inseln · 1×</p><h1>Juist</h1></div>
+  <p>Der Inselumriss und die Dünen folgen demselben Maßstab von <strong>1 ∶ 22.500</strong>.
+  Eine Noppe entspricht 180&nbsp;m, eine Platte 72&nbsp;m. Selbst die höchste Düne bleibt nach dem Runden bündig mit dem Wasser.</p>
+</section>
+<div class="leiste">
+  <div role="group" aria-label="Ansicht" class="wahl">
+    <button id="karte" aria-pressed="true">Draufsicht</button>
+    <button id="modell" aria-pressed="false" disabled>3D-Modell</button>
+  </div>
+  <button id="ufer" aria-pressed="true">Küstenlinie</button>
+  <button id="reset" hidden>Ansicht zurücksetzen</button>
+</div>
+<noscript>Die Ansichten erfordern JavaScript. Bauplan und Bestellliste sind weiter unten direkt verlinkt.</noscript>
+<section aria-label="Modellansicht">
+  <div id="ansicht">
+    <svg id="plan" viewBox="0 0 98 24" role="img" aria-label="Juist in Draufsicht, Norden oben, die gelbe Linie zeigt den Inselumriss">
+      <defs><pattern id="noppen" patternUnits="userSpaceOnUse" width="1" height="1">
+        <circle cx=".52" cy=".54" r=".305" fill="#011938" fill-opacity=".29"/>
+        <circle cx=".48" cy=".47" r=".29" fill="white" fill-opacity=".1" stroke="#fefefc" stroke-opacity=".22" stroke-width=".038"/>
+      </pattern></defs>
+      <g id="platten"></g>
+      <path id="linie"></path>
+      <path id="nord" d="M94.5 22 V18 M93.85 19.2 94.5 18 95.15 19.2" stroke="#fff" stroke-width=".12" fill="none"/>
+      <text x="94.5" y="17.5" text-anchor="middle" fill="white" font-size="1.2">N</text>
+      <path d="M3 3.2 V3.7 H13 V3.2 M8 3.2 V3.7" fill="none" stroke="#fff" stroke-width=".14"/>
+      <text x="8" y="2.65" fill="white" text-anchor="middle" font-size="1.2">1,8 km</text>
+    </svg>
+    <div id="raum" hidden></div>
+  </div>
+  <p id="hinweis" aria-live="polite">Die gelbe Linie zeigt die vereinfachten Ufer aus ESA WorldCover 2021.</p>
+</section>
+<div id="bau">
+  <div class="leiste">
+    <h2 id="titel">Fertige Insel</h2>
+    <span id="stand" role="status">314 Teile · 98 × 24 Noppen · 78,4 × 19,2 cm</span>
+  </div>
+  <div class="regler">
+    <button id="minus" aria-label="Voriger Schritt">←</button>
+    <input id="schritt" type="range" min="1" max="66" value="66" aria-label="Bauschritt oder Gesamtansicht">
+    <button id="plus" aria-label="Nächster Schritt">→</button>
+    <button id="anfang">Schritt 1</button>
+    <button id="ende">Fertige Insel</button>
+  </div>
+  <div id="anleitung" hidden>
+    <p>Baue in der Reihenfolge der Liste, von unten nach oben. Zähle Spalten ab 1 von Westen und Reihen ab 1 von Norden. Tippe auf eine Platte für die Nahansicht.</p>
+    <div id="teile"></div>
+  </div>
+  <nav class="dateien" aria-label="Dateien der Inselkarte">
+    <a href="1x/pick-a-brick.csv" download>Bestellliste · 49 Sorten</a>
+    <a href="1x/juist-1x.ldr" download>LDraw-Modell</a>
+    <a href="1x/plan.json" download>Bauplan</a>
+    <a href="1x/stabilitaet.json" download>Verbundprüfung</a>
+  </nav>
+</div>
+<section class="infos">
+  <div>
+    <h2>Was wird sichtbar?</h2>
+    <p>Die <a href="https://www.juist.de/auf-der-insel/poi/detail/wasserturm">22&nbsp;m hohe Düne am Wasserturm</a> misst im Modell 0,98&nbsp;mm. Erst ab 36&nbsp;m ergibt die Rundung eine ganze Platte. Der Wasserturm selbst wäre nur 0,58&nbsp;mm hoch. In dieser Karte zeigen Farben die Landbedeckung. Das <a href="index.html#bestand">Bestandsmodell mit 1.803 Teilen</a> zeigt die vergrößerten Bauwerke.</p>
+    <p>Auf derselben Karte bei 1 ∶ 50.000 wie in <a href="https://open-brick-atlas.github.io/ibiza-skyline/">Ibiza</a> und <a href="https://open-brick-atlas.github.io/vancouver-skyline/">Vancouver</a> nähme die Insel in Ost-West-Richtung nur etwa 43 Noppen ein. Die Düne wäre 0,44&nbsp;mm hoch.</p>
+  </div>
+  <div>
+    <h2>Wie genau ist die Karte?</h2>
+    <p>Die 482 Landnoppen und die Landmaske aus dem 10-m-Raster haben eine Schnittfläche von 89,26&nbsp;% ihrer Vereinigungsfläche. Die Gezeiten und die veränderliche Form der Sandbänke begrenzen die Aussagekraft. Der Hafen und die Landspitzen erscheinen stark vereinfacht.</p>
+    <p>Die beiden Sockellagen überbrücken gegenseitig alle Fugen. Im Gesamtmodell hängen 38 einzelne Platten an jeweils einer Noppe. Ein Probebau steht aus. Die CSV gehört ausschließlich zu diesem Entwurf. Die Lieferbarkeit der Elemente ist offen.</p>
+    <p><a href="projekt.html#massstab">Projektion und Quellen</a> · <a href="1x/karte.json">Rasterdaten</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <p>Juist · uwarring82 · <a href="https://creativecommons.org/licenses/by/4.0/deed.de">Eigene Gestaltung CC BY 4.0</a> · <a href="projekt.html#lizenzen">Lizenzen, LDraw und three.js</a></p>
+  <p lang="en">© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium · <a href="https://doi.org/10.5281/zenodo.7254221">Zanaga et al. (2022)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  <p lang="en">Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+  <p lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
+  <p>LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt.</p>
+</footer>
+<script src="js/offline.js"></script>
+</body>
+</html>

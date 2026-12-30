@@ -5,10 +5,12 @@ import { OrbitControls } from '../vendor/OrbitControls.js';
 import { baueModell } from './steine.js';
 const BLASS = new T.Color('#dfe6e8');
 
-export async function baueRaum(ort, seiten, teile) {
+export async function baueRaum(ort, seiten, teile, referenz) {
   const { modell, gruppen, exemplare } = await baueModell(seiten, teile,
     (_, __, klar) => klar,
-    (_, klar) => new T.MeshStandardMaterial({ roughness: klar ? .24 : .54, flatShading: true, side: T.DoubleSide, transparent: klar, opacity: klar ? .55 : 1 }));
+    (_, klar) => new T.MeshStandardMaterial({ roughness: klar ? .24 : .54, flatShading: true, side: T.DoubleSide, transparent: klar, opacity: klar ? .55 : 1 }), referenz?.lagen);
+  // Bei der georeferenzierten Karte wächst die Zeilennummer nach Süden.
+  if (referenz?.nordenOben) modell.scale.z = -1;
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   ort.append(renderer.domElement);
@@ -39,11 +41,19 @@ export async function baueRaum(ort, seiten, teile) {
   const insel = new T.Box3();
   for (const ex of exemplare) for (const p of ecken(ex.kasten)) insel.expandByPoint(p.applyMatrix4(ex.matrix));
 
+  const auswahl = zustand => zustand.index >= 0
+    ? exemplare.filter(ex => ex.blatt === zustand.blatt)[zustand.index] : null;
   let stand = null, blick = '';
   function richte() {
     const box = new T.Box3();
     if (stand.ganz) box.copy(insel);
-    else for (const ex of exemplare) if (ex.blatt === stand.blatt && (!stand.gewaehlt || ex.id === stand.gewaehlt)) for (const p of ecken(ex.kasten)) box.expandByPoint(p.applyMatrix4(ex.matrix));
+    else {
+      const einzel = auswahl(stand);
+      for (const ex of exemplare) {
+        if (ex.blatt !== stand.blatt || (einzel ? einzel !== ex : stand.gewaehlt && ex.id !== stand.gewaehlt)) continue;
+        for (const p of ecken(ex.kasten)) box.expandByPoint(p.applyMatrix4(ex.matrix));
+      }
+    }
     if (!stand.ganz) box.expandByScalar(60);
     modell.updateMatrixWorld();
     const mitte = box.getCenter(new T.Vector3()).applyMatrix4(modell.matrixWorld);
@@ -79,11 +89,12 @@ export async function baueRaum(ort, seiten, teile) {
     // LDraw misst y nach unten. Für die Unterseite bleibt das Modell gewendet wie auf dem Tisch.
     modell.rotation.x = neu.unten ? 0 : Math.PI;
     const linien = [], farbe = new T.Color();
+    const einzel = auswahl(neu);
     for (const gr of gruppen.values()) {
       let n = 0;
       for (const ex of gr.stuecke) {
         if (ex.blatt > neu.blatt) break;
-        const jetzt = ex.blatt === neu.blatt && (!neu.gewaehlt || ex.id === neu.gewaehlt);
+        const jetzt = ex.blatt === neu.blatt && (einzel ? einzel === ex : !neu.gewaehlt || ex.id === neu.gewaehlt);
         gr.netz.setColorAt(n++, jetzt || neu.echt ? ex.farbe : farbe.copy(ex.farbe).lerp(BLASS, .27));
         if (jetzt) { const e = ecken(ex.kasten).map(p => p.applyMatrix4(ex.matrix)); for (const i of KANTEN) linien.push(e[i].x, e[i].y, e[i].z); }
       }
@@ -94,12 +105,12 @@ export async function baueRaum(ort, seiten, teile) {
     rahmen.geometry.dispose();
     rahmen.geometry = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(linien, 3));
     // Eine selbst gedrehte Ansicht bleibt beim Blättern erhalten, solange die ganze Insel gezeigt wird
-    const jetztBlick = [neu.ganz, neu.unten, neu.ganz ? '' : neu.blatt + neu.gewaehlt].join();
+    const jetztBlick = [neu.ganz, neu.unten, neu.ganz ? '' : [neu.blatt, neu.gewaehlt, neu.index].join('/')].join();
     if (jetztBlick !== blick) { blick = jetztBlick; richte(); }
     male();
   }
   groesse();
-  return { zeige, zaehle: () => [...gruppen.values()].reduce((s, g) => s + g.netz.count, 0),
+  return { zeige, reset: () => { richte(); male(); }, zaehle: () => [...gruppen.values()].reduce((s, g) => s + g.netz.count, 0),
     bauraum: () => bauAnsicht({ gruppen, exemplare, modell, kamera, griff, renderer, male, ecken, KANTEN, insel,
       beiGroesse: f => { bauGroesse = f; } }) };
 }

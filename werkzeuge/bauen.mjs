@@ -162,5 +162,5 @@ const vorab = dateien.filter(f => !f.startsWith('bilder/historisch/'));
 const summe = crypto.createHash('sha256').update(lies('werkzeuge/sw.vorlage.js'));
 for (const f of dateien) summe.update(f).update(fs.readFileSync(path.join(docs, f)));
 const version = summe.digest('hex').slice(0, 12);
-schreib('sw.js', lies('werkzeuge/sw.vorlage.js').replace('__VERSION__', version).replace('__DATEIEN__', JSON.stringify(['./', ...vorab])));
+schreib('sw.js', lies('werkzeuge/sw.vorlage.js').replace('__VERSION__', version).replace('__DATEIEN__', JSON.stringify(['./', '1x/', ...vorab])));
 console.log(`Service Worker ${version}: ${vorab.length} Dateien vorab`);

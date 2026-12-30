@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juist als Skyline-Modell</title>
-<meta name="description" content="Erkunde Juist aus 1.803 Klemmbausteinen im Licht der Insel oder baue die Skyline in 193 Schritten selbst.">
+<meta name="description" content="Entdecke die Inselkarte im Maßstab 1 ∶ 22.500 oder baue das Bestandsmodell mit 1.803 Teilen in 193 Schritten.">
 <link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="kueste.css">
@@ -30,7 +30,7 @@
 </div>
 <main id="inhalt" tabindex="-1">
 <section class="buehne" aria-labelledby="titel">
-  <div class="titelzeile"><h1 id="titel">Juist als Skyline</h1><p id="untertitel">1.803 Steine · 193 Schritte</p></div>
+  <div class="titelzeile"><h1 id="titel">Juist als Skyline</h1><p id="untertitel">Bestandsmodell · 1.803 Steine · 193 Schritte</p></div>
   <div id="meer">
     <div class="modellkarte"><svg viewBox="130 100 1840 590" role="group" aria-label="Modell mit anklickbaren Bauwerken"><image href="bilder/modell.png" width="2100" height="840"/><a href="sehenswertes.html#bill" aria-label="Domäne Bill"><title>Domäne Bill</title><polygon points="315,250 360,165 460,162 508,225 500,280 330,262"/><circle cx="405" cy="215" r="25"/><text x="405" y="215">5</text></a><a href="sehenswertes.html#name" aria-label="Der Name „Juist“"><title>Der Name „Juist“</title><polygon points="545,425 580,362 945,430 905,508 545,425"/><circle cx="735" cy="440" r="25"/><text x="735" y="440">8</text></a><a href="sehenswertes.html#kurhaus" aria-label="Strandhotel Kurhaus"><title>Strandhotel Kurhaus</title><polygon points="775,290 805,225 850,190 862,135 1010,160 1070,140 1145,165 1362,240 1350,390 1100,335 1000,330"/><circle cx="930" cy="235" r="25"/><text x="930" y="235">1</text></a><a href="sehenswertes.html#hafen" aria-label="Fähre und Hafen"><title>Fähre und Hafen</title><polygon points="932,495 955,428 1002,432 985,505"/><circle cx="966" cy="468" r="25"/><text x="966" y="468">7</text></a><a href="sehenswertes.html#memmertfeuer" aria-label="Memmertfeuer"><title>Memmertfeuer</title><polygon points="1070,445 1085,345 1125,345 1130,445"/><circle cx="1102" cy="385" r="25"/><text x="1102" y="385">3</text></a><a href="sehenswertes.html#seezeichen" aria-label="Seezeichen"><title>Seezeichen</title><polygon points="1160,560 1205,500 1245,455 1285,465 1320,560 1270,610 1165,585"/><circle cx="1250" cy="545" r="25"/><text x="1250" y="545">4</text></a><a href="sehenswertes.html#wasserturm" aria-label="Wasserturm"><title>Wasserturm</title><polygon points="1375,365 1395,225 1430,212 1470,230 1485,350 1440,375"/><circle cx="1430" cy="290" r="25"/><text x="1430" y="290">2</text></a><a href="sehenswertes.html#flugplatz" aria-label="Flugplatz"><title>Flugplatz</title><polygon points="1530,480 1585,400 1650,375 1765,440 1835,515 1800,570 1530,505"/><circle cx="1660" cy="470" r="25"/><text x="1660" y="470">6</text></a></svg></div>
     <div id="marken" hidden></div>
@@ -45,15 +45,20 @@
     </div>
     <div id="rose" hidden><span>N</span><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21"/><path d="M22 1v4m0 34v4M1 22h4m34 0h4"/><path d="M22 7l5 15H17Z" fill="currentColor"/><path d="M22 37l5-15H17Z"/></svg></div>
     <div id="hilfe" hidden><svg viewBox="0 0 28 24"><path d="M11 17c-6-.6-10-2.6-10-5s6-5 13-5 13 2 13 5-4 4.5-10 5m3-4-4 4 4 3"/></svg><span>Ziehen zum Drehen · Ort antippen</span></div>
-<div class="startlinks"><a href="anleitung.html">Zur Bauanleitung <span aria-hidden="true">→</span></a><a href="sehenswertes.html">Insel erkunden</a></div>
+<div class="startlinks"><a href="1x/">Inselkarte 1× <span aria-hidden="true">→</span></a><a href="anleitung.html">Bestand bauen</a></div>
     <div id="wechsel" hidden><button aria-label="Voriger Ort" id="zurueck"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="alle">Ganze Insel</button><button aria-label="Nächster Ort" id="weiter"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
   </div>
   <p id="meldung" role="status">Wähle einen Ort auf der Insel.</p>
 </section>
 
 <div class="land einstieg">
+  <section class="neukarte" aria-labelledby="massstab">
+    <div><h2 id="massstab"><a href="1x/">Juist im Maßstab 1 ∶ 22.500 →</a></h2>
+      <p>Die neue Inselkarte zeigt Küste und Geländehöhen im gleichen Maßstab. Bei Höhenfaktor 1× bleiben die Dünen nach dem Runden bündig mit dem Wasser.</p></div>
+    <a class="kartezugang" href="1x/">314 Teile · 65 Schritte</a>
+  </section>
   <div class="startzeile">
-    <h2>Juist zum Nachbauen</h2>
+    <h2 id="bestand">Das Bestandsmodell</h2>
     <p>78 × 23 × 12 cm <span>·</span> 12 Bauabschnitte</p>
   </div>
   <nav class="einstiege" aria-label="Bauen und entdecken">

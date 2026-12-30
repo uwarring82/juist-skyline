@@ -2,18 +2,22 @@
 <main id="inhalt" class="text">
 <header class="auftakt">
 <h1>Über das Projekt</h1>
-<p>Juist aus 1.803 Klemmbausteinen. Ein eigener Entwurf für ein privates, nicht kommerzielles Fanprojekt.</p>
+<p>Zwei Entwürfe für Juist. Die maßstäbliche Inselkarte und das Bestandsmodell mit Schaufassaden sind ein privates, nicht kommerzielles Fanprojekt.</p>
 </header>
 <div class="leseraum">
 <nav class="register" aria-label="Inhalt dieser Seite">
 <strong>Auf dieser Seite</strong>
-<a href="#entwurf"><span>01</span>Der Entwurf</a>
-<a href="#lizenzen"><span>02</span>Quellen &amp; Lizenzen</a>
-<a href="#dateien"><span>03</span>Dateien</a>
-<a href="#datenschutz"><span>04</span>Datenschutz</a>
+<a href="#massstab"><span>01</span>Inselkarte 1×</a>
+<a href="#entwurf"><span>02</span>Bestandsmodell</a>
+<a href="#lizenzen"><span>03</span>Quellen &amp; Lizenzen</a>
+<a href="#dateien"><span>04</span>Dateien</a>
+<a href="#datenschutz"><span>05</span>Datenschutz</a>
 </nav>
 <article>
-<h2 id="entwurf">Wie das Modell entstand</h2>
+<h2 id="massstab">Die Inselkarte bei 1×</h2>
+<p>Eine Noppe mit 8 mm Rasterabstand entspricht bei 1 ∶ 22.500 genau 180 m. Eine Platte von 3,2 mm steht für 72 m. Alle Landzellen runden auf null Platten über der Wasseroberfläche. Selbst die <a href="https://www.juist.de/auf-der-insel/poi/detail/wasserturm">22 m hohe Düne am Wasserturm</a> wäre im Modell nur 0,98 mm hoch.</p>
+<p>Auf der <a href="1x/">Inselkarte mit 314 Teilen</a> zeigt die gelbe Linie die vereinfachten Ufer aus ESA WorldCover 2021. Auf 98 × 24 Noppen bleibt Platz für die 17,01 km breite Landmaske und einen Wasserrand. Jede Noppe enthält 18 × 18 Rasterflächen von je 10 × 10 m. Mindestens 162 Landflächen ergeben eine Landnoppe. Die Karte folgt Gitternord in WGS 84 / UTM 32N. Die Oberfläche stammt aus Copernicus GLO-30 und umfasst auch Gebäude und Bewuchs. <a href="https://github.com/uwarring82/juist-skyline#inselkarte">Rechenschritte und Quellen</a></p>
+<h2 id="entwurf">Das Bestandsmodell mit 1.803 Teilen</h2>
 <p>Der Inselumriss folgt der Küstenlinie aus OpenStreetMap, die Höhen beruhen auf Geodaten des Landesamts für Geoinformation und Landesvermessung Niedersachsen (LGLN). Damit die Insel ins Regal passt, ist sie quer gedehnt, und der Hafen ist vergrößert. Die Gebäude zeigen ihre Schauseite und sind im Verhältnis zur Insel viel zu groß.</p>
 <figure class="draufsicht"><a href="bilder/modell-oben.png"><img src="bilder/modell-oben.png" width="2200" height="800" alt="Draufsicht auf das Modell mit Hammersee im Westen, Hafen im Süden und Flugplatz im Osten"></a><figcaption>Die Insel von oben. Norden liegt hinter dem Kurhaus. <a href="index.html">Modell drehen →</a></figcaption></figure>
 <p>Der Entwurf und diese Seite entstanden mit Hilfe von KI-Werkzeugen. Ein Prüfprogramm vergleicht Anleitung, 3D-Modell und Teileliste: 1.803 Teile, jedes genau einmal verbaut, in 193 Schritten.</p>
@@ -21,7 +25,8 @@
 
 <h2 id="lizenzen">Quellen und Lizenzen</h2>
 <ul>
-<li>Küstenlinie: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, Open Database License (ODbL) 1.0.</li>
+<li>Inselkarte 1×. <a href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover 2021 v200</a> · CC BY 4.0 und Copernicus GLO-30. <a href="1x/karte.json">Raster, Kacheln und Prüfsummen</a>. Die vollständigen Quellenhinweise stehen auf der <a href="1x/">Inselkarte</a>.</li>
+<li>Küstenlinie des Bestandsmodells. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, Open Database License (ODbL) 1.0.</li>
 <li>Höhen- und Gebäudedaten: © LGLN, <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>, bearbeitet. Bezug: <a href="https://opengeodata.lgln.niedersachsen.de">OpenGeoData.NI</a>.</li>
 <li>Teileformen der 3D-Ansicht: <a href="https://www.ldraw.org/">LDraw Parts Library</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> und <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, in Dreiecke umgerechnet. LDraw™ ist eine Marke des Nachlasses von James Jessiman.</li>
 <li>3D-Darstellung: <a href="https://threejs.org/">three.js</a>, <a href="vendor/LICENSE.three">MIT-Lizenz</a>.</li>
@@ -29,7 +34,7 @@
 <li>Eigener Programmcode: MIT-Lizenz. Eigene Texte und Computerbilder des Modells: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.</li>
 </ul>
 
-<h2 id="dateien">Dateien</h2>
+<h2 id="dateien">Dateien zum Bestandsmodell</h2>
 <ul class="dateien"><li><a download href="daten/juist.ldr">3D-Modell im LDraw-Format</a></li><li><a href="bilder/modell-oben.png">Ansicht von oben</a></li><li><a href="teileliste.html">Teileliste mit Links zu Pick a Brick</a></li><li><a download href="daten/sortierliste.csv">Sortierliste (CSV)</a></li><li><a download href="daten/teileliste.csv">Teileliste (CSV)</a></li></ul>
 
 <h2 id="datenschutz">Datenschutz</h2>

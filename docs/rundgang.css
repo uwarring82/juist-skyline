@@ -213,3 +213,10 @@
 @media(max-height:520px) and (max-width:485px) and (orientation:landscape) {
   .index:not(.gross) #werkzeug #pins,.index:not(.gross) #werkzeug #reset {display:none}
 }
+
+.neukarte {padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;border-bottom:1px solid var(--linie)}
+.neukarte h2 {margin:0;font-size:clamp(25px,2.4vw,36px)}
+.neukarte p {max-width:76ch;color:var(--leise);margin:7px 0 0}
+.neukarte a {text-decoration:none;color:var(--akzent)}
+.neukarte a:hover {text-decoration:underline}
+.neukarte .kartezugang {padding:10px 18px;font-size:15px;font-weight:600;border:1px solid var(--akzent);border-radius:26px}

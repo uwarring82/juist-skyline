@@ -3,9 +3,9 @@ import * as T from '../vendor/three.module.min.js';
 
 const hole = async f => { const a = await fetch('daten/' + f); if (!a.ok) throw new Error(f + ': ' + a.status); return a; };
 
-export async function baueModell(seiten, teile, materialart, material) {
+export async function baueModell(seiten, teile, materialart, material, eigeneLagen) {
   const [lagen, formen, roh] = await Promise.all([
-    hole('lagen.json').then(a => a.json()), hole('formen.json').then(a => a.json()), hole('formen.bin').then(a => a.arrayBuffer())]);
+    eigeneLagen ?? hole('lagen.json').then(a => a.json()), hole('formen.json').then(a => a.json()), hole('formen.bin').then(a => a.arrayBuffer())]);
   const modell = new T.Group();
 
   // Exemplare nach Form (und durchsichtig/fest) ordnen; die Reihenfolge folgt den Blättern
